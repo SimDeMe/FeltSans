@@ -36,15 +36,17 @@ SD-kort og vises live på smbi.dk. Se [`docs/plan.md`](docs/plan.md).
 
 ## Dokumenter
 
-* [`docs/indkob.md`](docs/indkob.md) — slank indkøbsliste til fase 1 (ca. 800 kr, ca. 970 kr med temperaturboard, ex moms)
+* [`docs/indkob.md`](docs/indkob.md) — slank indkøbsliste til fase 1, én ordre hos Ardustore (ca. 680 kr, ca. 890 kr med temperaturboard, ex moms og med fragt)
+* [`docs/priser.md`](docs/priser.md) — priser og lagerstatus fra butikkerne (opslag 21. november 2026)
 * [`docs/plan.md`](docs/plan.md) — udviklingsplan og designbeslutninger
 * [`docs/vision.md`](docs/vision.md) — den lange vision for FeltSans
 
 ## Platform
 
-DFRobot **FireBeetle 2 ESP32-C6** (mikrocontroller) til både central og noder: batteristik
-(PH2.0) med lader, solcelleindgang, batterispændingsmåling og ca. 36 µA i
-dyb søvn.
+**ESP32-C6** (mikrocontrollerchip). Fase 1 står indendørs og bruger et billigt
+ESP32-C6-bræt på USB-strøm. Fra fase 2 bruges DFRobot **FireBeetle 2 ESP32-C6**
+(mikrocontrollerbræt) til både central og noder: batteristik (PH2.0) med lader,
+solcelleindgang, batterispændingsmåling og ca. 36 µA i dyb søvn.
 
 ## Licens
 

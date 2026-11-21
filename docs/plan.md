@@ -9,7 +9,7 @@ potteplanter: to vægte måler, hvor meget vand der forlader potterne time for
 time, og sensorer viser hvorfor.
 
 ```
-   ┌──────── FireBeetle 2 ESP32-C6 (mikrocontrollerbræt) ────────┐
+   ┌─────────── ESP32-C6 (mikrocontrollerbræt) ──────────────────┐
    │  OLED (skærm) · SD-kort · DS3231 (ur) · USB-strøm            │
    └──┬───────────┬─────────────┬─────────────────┬──────────────┘
       │ I²C       │ 2 ben hver  │ analog          │ senere
@@ -19,7 +19,7 @@ time, og sensorer viser hvorfor.
          vejecelle A  vejecelle B
         (potte MED plante)  (kontrol: bar jord / anden plante)
 
-   Selvstændigt tillæg: FireBeetle + 3 × DS18B20 (temperaturprober)
+   Selvstændigt tillæg: ESP32-C6 + 3 × DS18B20 (temperaturprober)
 ```
 
 * **I²C** er en to-leder-forbindelse, som skærmen, uret og SHT40
@@ -37,7 +37,7 @@ kan følges hjemmefra.
 
 | Størrelse | Sensor | Bruges til |
 |---|---|---|
-| Masse, 2 potter | 2 × TAL220B 5 kg (vejecelle, metalbjælke der bøjer en my under vægt) + 2 × HX711 (vægtforstærker) | vandtab (g/h) = fordampning + transpiration |
+| Masse, 2 potter | 2 × YZC-133 10 kg (vejecelle, metalbjælke der bøjer en my under vægt) + 2 × HX711 (vægtforstærker) | vandtab (g/h) = fordampning + transpiration |
 | Lufttemperatur, luftfugtighed | SHT40 (lille temperatur- og fugtsensor) | damptryksunderskud (VPD; hvor tør luften er for planten) |
 | Jordfugtighed, 2 potter | kapacitiv sensor (pind, der måler fugt uden kontakt med vandet) | kalibreres mod vægten |
 | Temperatur flere steder | 3 × DS18B20 (vandtæt temperaturprobe) på eget board | jordtemperatur i begge potter og luften ved siden af |
@@ -126,9 +126,9 @@ W/m²-måler. Spektralt begrænset (Si: 400–1100 nm), ±5–10 %.
 
 | Emne | Valg | Begrundelse |
 |---|---|---|
-| Board | FireBeetle 2 ESP32-C6 (mikrocontrollerbræt) | Fås i Danmark (74 kr ex moms, 62 kr ved 6 stk.), batteristik + lader, solcelleindgang, batterimåling. C3 (en lidt enklere variant af samme chipfamilie) ville også kunne — boardet koster det samme. Fase 1 bruger to: plantevægten og temperaturboardet. |
-| Indkøb | Danske butikker | Ægte dele, 1–3 dages levering, faktura. AliExpress er 3–5× billigere på moduler, men med told (3 €/varetype fra 1/7-2026) og risiko for kopier er besparelsen lille ved små ordrer. Relevant senere til klassesæt. |
-| Budget | Slank liste først, ca. 800 kr plus ca. 175 kr til temperaturboardet (ex moms) | Det dyre springes over, til det er nødvendigt: AS7341 (lyssensor) venter til trin 5, og NAU7802 (vægtforstærker) kommer kun med, hvis afdriftstesten kræver det. Se [`indkob.md`](indkob.md). |
+| Board | Fase 1: billigt ESP32-C6-bræt (mikrocontrollerbræt) fra Ardustore. Fase 2: FireBeetle 2 ESP32-C6 (mikrocontrollerbræt med batteristik) | Fase 1 står indendørs på USB-strøm, så et almindeligt ESP32-C6-bræt (76 kr ex moms) er nok og kan købes i samme ordre som resten. Samme chip, så firmwaren kan flyttes. FireBeetle 2 ESP32-C6 (batteristik + lader, solcelleindgang, batterimåling; 62 kr ved 6 stk.) købes til geostationerne i fase 2. Fase 1 bruger to bræt: plantevægten og temperaturboardet. |
+| Indkøb | Danske butikker, helst én ordre (Ardustore i fase 1) | Hver ekstra butik koster ca. 40–60 kr i fragt. Ægte dele, 1–3 dages levering, faktura. AliExpress er 3–5× billigere på moduler, men med told (3 €/varetype fra 1/7-2026) og risiko for kopier er besparelsen lille ved små ordrer. Relevant senere til klassesæt. |
+| Budget | Slank liste først, ca. 680 kr plus ca. 210 kr til temperaturboardet (ex moms, med fragt) | Det dyre springes over, til det er nødvendigt: AS7341 (lyssensor) venter til trin 5, og NAU7802 (vægtforstærker) kommer kun med, hvis afdriftstesten kræver det. Se [`indkob.md`](indkob.md). |
 | Vægtforstærker | HX711 (billig vægtforstærker); NAU7802 (dyrere, mere støjsvag) som opgradering | HX711-chippen (vægtforstærker) kører på 2,6–5,5 V og virker normalt på 3,3 V, koster ca. en tiendedel og kræver ingen omskifter. NAU7802 (vægtforstærker) har mindre støj og læser hurtigere (80 mod 10 målinger i sekundet) — men kun afdriftstesten viser, om det er nødvendigt. Tjek, at det indkøbte HX711-modul kan køre på 3,3 V. |
 | Lys | PAR (lyssensor AS7341) og W/m² (solcelle) — ikke lux | Lux er vægtet efter øjet; omregning til W/m² (≈ lux/110) er usikker, især under trækroner. AS7341 (lyssensor) udsættes til trin 5. |
 | Til smbi.dk | Web Serial (USB) og Web Bluetooth | Live-graf uden app. Chrome/Edge på Windows, Mac, Chromebook, Android. iPhone kun via Bluefy. |
