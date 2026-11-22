@@ -33,6 +33,46 @@ Data: logges på SD-kort (CSV) og vises live på smbi.dk via USB (Web Serial)
 eller Bluetooth (Web Bluetooth). Senere evt. Wi-Fi til skyen, så målingen
 kan følges hjemmefra.
 
+### Gateway: Raspberry Pi (tillæg, trin 8)
+
+En Raspberry Pi 5 (lille Linux-computer) samler data fra begge ESP32-C6-bræt
+(mikrocontrollerbræt) over wifi og gemmer dem lokalt på skolen, uden cloud og
+uden konti hos eksterne tjenester.
+
+```
+  Plantevægt (ESP32-C6) ──────┐
+                              ├─ wifi / MQTT ─→ Raspberry Pi 5
+  Temperaturboard (ESP32-C6) ─┘                 Mosquitto → InfluxDB → Grafana
+                                                (også eget wifi, hvis skolens net driller)
+```
+
+* **Mosquitto**: MQTT-broker (et «postkontor», der modtager sensorbeskeder og
+  sender dem videre). MQTT er en let protokol til sensordata.
+* **InfluxDB**: tidsseriedatabase (database bygget til målinger med
+  tidsstempel). Gemmer hele vinterens historik.
+* **Grafana**: dashboard-værktøj (flotte, live grafer i browseren).
+* **Node-RED** (valgfrit): visuel programmering, hvor eleverne trækker kasser
+  og streger, fx «send besked, når jorden er for tør».
+
+**Hvorfor en Pi og ikke en ESP32 som gateway:** plantevægten står indendørs med
+strøm, så Pi'ens strømforbrug (2–5 W) er ligegyldigt. Til gengæld får man en
+rigtig database, færdige grafer og Python-programmering, og Pi'en klarer
+skolens wifi med personligt login (WPA2-Enterprise) langt nemmere end en
+ESP32. Ude i felten (fase 2) er en ESP32-gateway bedre, fordi den kan køre på
+batteri.
+
+**Skolens wifi:** spørg IT, om der er et IoT-net (net til udstyr med fælles
+adgangskode). Ellers kan Pi'en lave sit eget wifi-netværk, som ESP32-brættene
+forbinder til, og selv være forbundet til skolens net med kabel.
+
+**SD-kort og strømsvigt:** Pi'en kører fra et microSD-kort, som kan blive
+ødelagt, hvis strømmen pludselig forsvinder. Luk den ned ordentligt, og tag
+jævnligt en kopi af databasen. Senere kan den opgraderes med en SSD
+(solid state-drev, mere holdbart end SD-kort).
+
+**SD-loggen bliver:** ESP32-brættene logger stadig på eget SD-kort, så der
+ikke går data tabt, hvis wifi eller Pi'en er nede.
+
 ### Måler
 
 | Størrelse | Sensor | Bruges til |
@@ -91,6 +131,10 @@ VPD ud fra temperatur og RF (Magnus-formlen), vandindhold (vægt-%).
 6. smbi.dk-side: forbind via USB/Bluetooth, live-graf, hent log, eksport
    (også dansk Excel-venlig CSV: semikolon og decimalkomma).
 7. Første rigtige forsøg + vejledning til `smbi/Øvelser`.
+8. Raspberry Pi-gateway (lille Linux-computer, tillæg): ESP32-brættene sender
+   over wifi med MQTT (let protokol til sensordata) til Mosquitto
+   (MQTT-broker) på Pi'en; data gemmes i InfluxDB (tidsseriedatabase) og vises
+   i Grafana (dashboard-værktøj). Kan bygges sideløbende med trin 6–7.
 
 Hvis afdriftstesten i trin 2 viser for meget støj med HX711 (vægtforstærker), skiftes til
 NAU7802 (vægtforstærker) med TCA9548A (omskifter, der lader to ens sensorer dele I²C-ledninger).
@@ -117,8 +161,10 @@ W/m²-måler. Spektralt begrænset (Si: 400–1100 nm), ±5–10 %.
 
 * Noder med ESP-NOW (trådløs kommunikation mellem ESP32-bræt uden router)
   til en fælles central (én ESP32 pr. målested).
-* LoRa (langtrækkende radio med lavt strømforbrug) og Raspberry Pi-gateway
-  (lille computer, der samler data) til fjerne stationer.
+* LoRa (langtrækkende radio med lavt strømforbrug) til fjerne stationer, med
+  en ESP32-gateway i felten. Data ender i samme database på Raspberry Pi'en
+  (lille Linux-computer) fra fase 1. Pi'en kan ikke selv tale ESP-NOW, så
+  stationer med ESP-NOW kræver en ESP32 i Pi'ens USB-port som modtager.
 * Modulstandard (stik, EEPROM-ID), robuste kabinetter, solcelle.
 * Undervisningsmateriale og byggesæt.
 
@@ -127,8 +173,9 @@ W/m²-måler. Spektralt begrænset (Si: 400–1100 nm), ±5–10 %.
 | Emne | Valg | Begrundelse |
 |---|---|---|
 | Board | Fase 1: billigt ESP32-C6-bræt (mikrocontrollerbræt) fra Ardustore. Fase 2: FireBeetle 2 ESP32-C6 (mikrocontrollerbræt med batteristik) | Fase 1 står indendørs på USB-strøm, så et almindeligt ESP32-C6-bræt (76 kr ex moms) er nok og kan købes i samme ordre som resten. Samme chip, så firmwaren kan flyttes. FireBeetle 2 ESP32-C6 (batteristik + lader, solcelleindgang, batterimåling; 62 kr ved 6 stk.) købes til geostationerne i fase 2. Fase 1 bruger to bræt: plantevægten og temperaturboardet. |
-| Indkøb | Danske butikker, helst én ordre (Ardustore i fase 1) | Hver ekstra butik koster ca. 40–60 kr i fragt. Ægte dele, 1–3 dages levering, faktura. AliExpress er 3–5× billigere på moduler, men med told (3 €/varetype fra 1/7-2026) og risiko for kopier er besparelsen lille ved små ordrer. Relevant senere til klassesæt. |
-| Budget | Slank liste først, ca. 680 kr plus ca. 210 kr til temperaturboardet (ex moms, med fragt) | Det dyre springes over, til det er nødvendigt: AS7341 (lyssensor) venter til trin 5, og NAU7802 (vægtforstærker) kommer kun med, hvis afdriftstesten kræver det. Se [`indkob.md`](indkob.md). |
+| Indkøb | Danske butikker, helst én ordre (Ardustore i fase 1) | Hver ekstra butik koster 40–100 kr i fragt. Ægte dele, 1–3 dages levering, faktura. AliExpress er 3–5× billigere på moduler, men med told (3 €/varetype fra 1/7-2026) og risiko for kopier er besparelsen lille ved små ordrer. Relevant senere til klassesæt. |
+| Budget | Slank liste først, ca. 665 kr plus ca. 210 kr til temperaturboardet (ex moms, med fragt) | Det dyre springes over, til det er nødvendigt: AS7341 (lyssensor) venter til trin 5, og NAU7802 (vægtforstærker) kommer kun med, hvis afdriftstesten kræver det. Se [`indkob.md`](indkob.md). |
+| Gateway | Raspberry Pi 5 4 GB (lille Linux-computer) som tillæg til fase 1; ESP32 som gateway i felten i fase 2 | Pi'en giver lokal database (InfluxDB) og grafer (Grafana) uden cloud, og den klarer skolens wifi bedre. Ca. 1.050–1.210 kr ex moms (se [`indkob.md`](indkob.md)). Strømforbruget er uden betydning indendørs, men udelukker den i felten. |
 | Vægtforstærker | HX711 (billig vægtforstærker); NAU7802 (dyrere, mere støjsvag) som opgradering | HX711-chippen (vægtforstærker) kører på 2,6–5,5 V og virker normalt på 3,3 V, koster ca. en tiendedel og kræver ingen omskifter. NAU7802 (vægtforstærker) har mindre støj og læser hurtigere (80 mod 10 målinger i sekundet) — men kun afdriftstesten viser, om det er nødvendigt. Tjek, at det indkøbte HX711-modul kan køre på 3,3 V. |
 | Lys | PAR (lyssensor AS7341) og W/m² (solcelle) — ikke lux | Lux er vægtet efter øjet; omregning til W/m² (≈ lux/110) er usikker, især under trækroner. AS7341 (lyssensor) udsættes til trin 5. |
 | Til smbi.dk | Web Serial (USB) og Web Bluetooth | Live-graf uden app. Chrome/Edge på Windows, Mac, Chromebook, Android. iPhone kun via Bluefy. |

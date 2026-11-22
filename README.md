@@ -36,7 +36,7 @@ SD-kort og vises live på smbi.dk. Se [`docs/plan.md`](docs/plan.md).
 
 ## Dokumenter
 
-* [`docs/indkob.md`](docs/indkob.md) — slank indkøbsliste til fase 1, én ordre hos Ardustore (ca. 680 kr, ca. 890 kr med temperaturboard, ex moms og med fragt)
+* [`docs/indkob.md`](docs/indkob.md) — slank indkøbsliste til fase 1, én ordre hos Ardustore (ca. 665 kr, ca. 875 kr med temperaturboard, ex moms og med fragt)
 * [`docs/priser.md`](docs/priser.md) — priser og lagerstatus fra butikkerne (opslag 21. november 2026)
 * [`docs/plan.md`](docs/plan.md) — udviklingsplan og designbeslutninger
 * [`docs/vision.md`](docs/vision.md) — den lange vision for FeltSans
