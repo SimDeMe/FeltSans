@@ -10,7 +10,7 @@ time, og sensorer viser hvorfor.
 
 ```
    ┌─────────── ESP32-C6 (mikrocontrollerbræt) ──────────────────┐
-   │  OLED (skærm) · SD-kort · DS3231 (ur) · USB-strøm            │
+   │  OLED (skærm) · BMP280 (lufttryk) · data → Raspberry Pi 5    │
    └──┬───────────┬─────────────┬─────────────────┬──────────────┘
       │ I²C       │ 2 ben hver  │ analog          │ senere
     SHT40       HX711 A       2 × jordfugt        AS7341
@@ -22,28 +22,35 @@ time, og sensorer viser hvorfor.
    Selvstændigt tillæg: ESP32-C6 + 3 × DS18B20 (temperaturprober)
 ```
 
-* **I²C** er en to-leder-forbindelse, som skærmen, uret og SHT40
+* **I²C** er en to-leder-forbindelse, som skærmen og SHT40
   (temperatur- og fugtsensor) deler. HX711 (vægtforstærker, der omsætter
   vejecellens signal til et tal) bruger i stedet to almindelige ben
   (GPIO) hver, så ingen af dem skal deles via en I²C-omskifter.
 * **AS7341** (lyssensor, der måler flere farver hver for sig) er ikke med i
   første version. Den kommer til i trin 5.
 
-Data: logges på SD-kort (CSV) og vises live på smbi.dk via USB (Web Serial)
-eller Bluetooth (Web Bluetooth). Senere evt. Wi-Fi til skyen, så målingen
-kan følges hjemmefra.
+Data: brættene sender målingerne til en Raspberry Pi 5 (lille Linux-computer),
+som gemmer dem og sender dem online, så målingerne kan følges hjemmefra (se
+«Gateway» nedenfor). Brættene har derfor hverken SD-kort eller ur. Til en
+enkelt lektion uden Pi'en kan et bræt stadig vise data live på smbi.dk via
+USB (Web Serial) eller Bluetooth (Web Bluetooth).
 
-### Gateway: Raspberry Pi (tillæg, trin 8)
+> **Ændret 22. november 2026:** Pi'en blev købt, og SD-kort, SD-modul og
+> DS3231 (ur) på ESP32-brættet er droppet. Planen er vejledende, så nye veje
+> er velkomne undervejs.
+
+### Gateway: Raspberry Pi
 
 En Raspberry Pi 5 (lille Linux-computer) samler data fra begge ESP32-C6-bræt
-(mikrocontrollerbræt) over wifi og gemmer dem lokalt på skolen, uden cloud og
-uden konti hos eksterne tjenester.
+(mikrocontrollerbræt), gemmer dem lokalt på skolen og sender dem videre online
+(fx til smbi.dk). Den lokale kopi gør, at intet går tabt, hvis internettet er
+nede. Hvilken online-tjeneste data sendes til, er ikke besluttet.
 
 ```
-  Plantevægt (ESP32-C6) ──────┐
-                              ├─ wifi / MQTT ─→ Raspberry Pi 5
-  Temperaturboard (ESP32-C6) ─┘                 Mosquitto → InfluxDB → Grafana
-                                                (også eget wifi, hvis skolens net driller)
+  Plantevægt (ESP32-C6) ──────┐   USB-kabel
+                              ├─ eller wifi/MQTT ─→ Raspberry Pi 5 ─→ online
+  Temperaturboard (ESP32-C6) ─┘                     Mosquitto → InfluxDB → Grafana
+                                                    (også eget wifi, hvis skolens net driller)
 ```
 
 * **Mosquitto**: MQTT-broker (et «postkontor», der modtager sensorbeskeder og
@@ -70,8 +77,28 @@ forbinder til, og selv være forbundet til skolens net med kabel.
 jævnligt en kopi af databasen. Senere kan den opgraderes med en SSD
 (solid state-drev, mere holdbart end SD-kort).
 
-**SD-loggen bliver:** ESP32-brættene logger stadig på eget SD-kort, så der
-ikke går data tabt, hvis wifi eller Pi'en er nede.
+**USB-kabel eller wifi:** står brættene ved siden af Pi'en, er et USB-kabel
+det enkleste. Pi 5 har USB-A-porte, og kablet giver både strøm og data, så
+wifi ikke kan svigte. Wifi med MQTT bruges, hvis brættene skal stå længere væk.
+
+**Ingen SD-log på brættene, men en buffer:** hvis forbindelsen til Pi'en
+falder ud, gemmer brættet målingerne i sin indbyggede flash-hukommelse
+(ESP32-C6 har 4 MB) og sender dem bagefter. En måling i minuttet fylder ca.
+115 kB i døgnet, så bufferen rækker over en uge.
+
+**Tid:** Pi'en har et indbygget ur med RTC-batteri (holder uret kørende uden
+strøm) og henter tiden fra internettet. Brættene får tiden fra Pi'en, eller
+Pi'en sætter tidsstempel, når målingen modtages.
+
+### Mini-klimastation (tillæg)
+
+Et tredje ESP32-C6-bræt (mikrocontrollerbræt) med SHT40 (temperatur- og
+fugtsensor) og BMP280 (lufttrykssensor). Det sender over wifi til Pi'en og kan
+stå et andet sted end planterne: i vindueskarmen, i et andet lokale eller ude
+under et printet strålingsskjold. Lufttrykket gør det muligt at følge
+vejrfronter, og to stationer kan sammenlignes (inde mod ude, sol mod skygge).
+DHT22 (ældre, billigere fugtsensor) er fravalgt for at holde budgettet, men
+kan lægges til senere som sammenligning af måleusikkerhed.
 
 ### Måler
 
@@ -81,6 +108,8 @@ ikke går data tabt, hvis wifi eller Pi'en er nede.
 | Lufttemperatur, luftfugtighed | SHT40 (lille temperatur- og fugtsensor) | damptryksunderskud (VPD; hvor tør luften er for planten) |
 | Jordfugtighed, 2 potter | kapacitiv sensor (pind, der måler fugt uden kontakt med vandet) | kalibreres mod vægten |
 | Temperatur flere steder | 3 × DS18B20 (vandtæt temperaturprobe) på eget board | jordtemperatur i begge potter og luften ved siden af |
+| Lufttryk | BMP280 (lufttrykssensor) på plantevægten og på mini-klimastationen | vejrfronter; fugt og tryk bruges til VPD og luftens massefylde |
+| Klima et andet sted | SHT40 + BMP280 (lufttrykssensor) på mini-klimastationen | vejrfronter, inde mod ude, dugpunkt |
 | Lys (senere) | AS7341 (lyssensor med flere farvekanaler) | PAR (µmol/m²/s; det lys planten kan bruge) og spektrum |
 
 **Hvorfor to vægte på ét board:** potterne står i samme lys og luft, så
@@ -124,17 +153,18 @@ VPD ud fra temperatur og RF (Magnus-formlen), vandindhold (vægt-%).
 
 1. Breadboard (stikbræt uden lodning): SHT40 (fugtsensor) + OLED (skærm) virker.
 2. Én vægt (HX711 (vægtforstærker) + celle) kalibreret med kendte lodder; afdriftstest.
-3. Begge vægte (HX711 (vægtforstærker) på hver sine to ben); SD-logning med tid fra DS3231 (ur).
+3. Begge vægte (HX711 (vægtforstærker) på hver sine to ben); målingerne sendes til Pi'en (se trin 8), med buffer i flash, hvis forbindelsen falder ud.
 4. Jordfugt; temperaturboard med 3 × DS18B20 (temperaturføler); printet kabinet og
    vægtplatforme.
 5. AS7341 (lyssensor) og kalibrering mod en lånt PAR-måler — først når 1–4 virker.
 6. smbi.dk-side: forbind via USB/Bluetooth, live-graf, hent log, eksport
    (også dansk Excel-venlig CSV: semikolon og decimalkomma).
 7. Første rigtige forsøg + vejledning til `smbi/Øvelser`.
-8. Raspberry Pi-gateway (lille Linux-computer, tillæg): ESP32-brættene sender
-   over wifi med MQTT (let protokol til sensordata) til Mosquitto
-   (MQTT-broker) på Pi'en; data gemmes i InfluxDB (tidsseriedatabase) og vises
-   i Grafana (dashboard-værktøj). Kan bygges sideløbende med trin 6–7.
+8. Raspberry Pi-gateway (lille Linux-computer): ESP32-brættene sender via
+   USB-kabel eller over wifi med MQTT (let protokol til sensordata) til
+   Mosquitto (MQTT-broker) på Pi'en; data gemmes i InfluxDB
+   (tidsseriedatabase), vises i Grafana (dashboard-værktøj) og sendes videre
+   online. Kan bygges sideløbende med trin 3–7, så snart Pi'en er leveret.
 
 Hvis afdriftstesten i trin 2 viser for meget støj med HX711 (vægtforstærker), skiftes til
 NAU7802 (vægtforstærker) med TCA9548A (omskifter, der lader to ens sensorer dele I²C-ledninger).
@@ -174,12 +204,12 @@ W/m²-måler. Spektralt begrænset (Si: 400–1100 nm), ±5–10 %.
 |---|---|---|
 | Board | Fase 1: billigt ESP32-C6-bræt (mikrocontrollerbræt) fra Ardustore. Fase 2: FireBeetle 2 ESP32-C6 (mikrocontrollerbræt med batteristik) | Fase 1 står indendørs på USB-strøm, så et almindeligt ESP32-C6-bræt (76 kr ex moms) er nok og kan købes i samme ordre som resten. Samme chip, så firmwaren kan flyttes. FireBeetle 2 ESP32-C6 (batteristik + lader, solcelleindgang, batterimåling; 62 kr ved 6 stk.) købes til geostationerne i fase 2. Fase 1 bruger to bræt: plantevægten og temperaturboardet. |
 | Indkøb | Danske butikker, helst én ordre (Ardustore i fase 1) | Hver ekstra butik koster 40–100 kr i fragt. Ægte dele, 1–3 dages levering, faktura. AliExpress er 3–5× billigere på moduler, men med told (3 €/varetype fra 1/7-2026) og risiko for kopier er besparelsen lille ved små ordrer. Relevant senere til klassesæt. |
-| Budget | Slank liste først, ca. 665 kr plus ca. 210 kr til temperaturboardet (ex moms, med fragt) | Det dyre springes over, til det er nødvendigt: AS7341 (lyssensor) venter til trin 5, og NAU7802 (vægtforstærker) kommer kun med, hvis afdriftstesten kræver det. Se [`indkob.md`](indkob.md). |
-| Gateway | Raspberry Pi 5 4 GB (lille Linux-computer) som tillæg til fase 1; ESP32 som gateway i felten i fase 2 | Pi'en giver lokal database (InfluxDB) og grafer (Grafana) uden cloud, og den klarer skolens wifi bedre. Købt 22/11-2026 for 1.028 kr ex moms (se [`beholdning.md`](beholdning.md)). Strømforbruget er uden betydning indendørs, men udelukker den i felten. |
+| Budget | Slank liste først, ca. 580 kr plus ca. 210 kr til temperaturboardet og 152 kr til mini-klimastationen (ex moms, med fragt), plus Pi'en (1.028 kr) | Det dyre springes over, til det er nødvendigt: AS7341 (lyssensor) venter til trin 5, og NAU7802 (vægtforstærker) kommer kun med, hvis afdriftstesten kræver det. Se [`indkob.md`](indkob.md). |
+| Gateway | Raspberry Pi 5 4 GB (lille Linux-computer) i fase 1; ESP32 som gateway i felten i fase 2 | Pi'en giver lokal database (InfluxDB) og grafer (Grafana), sender data online og klarer skolens wifi bedre. Den erstatter SD-kort og ur på ESP32-brættene. Købt 22/11-2026 for 1.028 kr ex moms (se [`beholdning.md`](beholdning.md)). Strømforbruget er uden betydning indendørs, men udelukker den i felten. |
 | Vægtforstærker | HX711 (billig vægtforstærker); NAU7802 (dyrere, mere støjsvag) som opgradering | HX711-chippen (vægtforstærker) kører på 2,6–5,5 V og virker normalt på 3,3 V, koster ca. en tiendedel og kræver ingen omskifter. NAU7802 (vægtforstærker) har mindre støj og læser hurtigere (80 mod 10 målinger i sekundet) — men kun afdriftstesten viser, om det er nødvendigt. Tjek, at det indkøbte HX711-modul kan køre på 3,3 V. |
 | Lys | PAR (lyssensor AS7341) og W/m² (solcelle) — ikke lux | Lux er vægtet efter øjet; omregning til W/m² (≈ lux/110) er usikker, især under trækroner. AS7341 (lyssensor) udsættes til trin 5. |
-| Til smbi.dk | Web Serial (USB) og Web Bluetooth | Live-graf uden app. Chrome/Edge på Windows, Mac, Chromebook, Android. iPhone kun via Bluefy. |
-| Tid | DS3231 (ur med batteri), gemt i UTC | Undgår sommertidsfejl. |
+| Til smbi.dk | Via Pi'en; Web Serial (USB) og Web Bluetooth direkte fra brættet, når Pi'en ikke er med | Live-graf uden app. Chrome/Edge på Windows, Mac, Chromebook, Android. iPhone kun via Bluefy. |
+| Tid | Fra Pi'en (internettid og RTC-batteri), gemt i UTC | Undgår sommertidsfejl. DS3231 (ur) er droppet på brættene. |
 | Kabinetter | 3D-print på skolen | PETG/ASA udendørs (PLA bliver blød ~55 °C); hvidt strålingsskjold. |
 | Firmware | Arduino-rammen via PlatformIO | Modne biblioteker til alle sensorer. |
 
@@ -194,7 +224,7 @@ tid_utc,masse_A_g,masse_B_g,luft_temp_C,rf_pct,par_umol,jordfugt_A,jordfugt_B
 
 `par_umol` er tom, indtil AS7341 (lyssensor) er monteret (trin 5).
 
-Temperaturboardet logger i egen fil med samme tidsformat:
+Temperaturboardet sender i egen serie med samme tidsformat:
 
 ```
 tid_utc,temp_1_C,temp_2_C,temp_3_C

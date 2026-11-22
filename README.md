@@ -10,8 +10,9 @@ Raspberry Pi-gatewayen (lille Linux-computer, der samler data) er købt.
 
 To potter på hver sin vægt — én med plante, én til kontrol — plus sensorer
 for luft og jordfugt (lys, PAR, kommer til senere). Vægttabet time for time viser
-fordampning og transpiration; sensorerne viser hvorfor. Data logges på
-SD-kort og vises live på smbi.dk. Se [`docs/plan.md`](docs/plan.md).
+fordampning og transpiration; sensorerne viser hvorfor. Data sendes til en
+Raspberry Pi 5 (lille Linux-computer), som gemmer dem og sender dem online. Se
+[`docs/plan.md`](docs/plan.md).
 
 ## Den lange idé: målenetværk
 

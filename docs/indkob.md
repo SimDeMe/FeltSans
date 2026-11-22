@@ -1,12 +1,21 @@
 # Indkøbsliste — fase 1: Plantevægten (slank version)
 
+> **Status 22. november 2026:** Ardustore-ordren og Raspberry Pi'en er
+> **bestilt** (i alt 1.977,60 kr ex moms). Kun byggemarkedet mangler. Det, der
+> faktisk er købt, står i [`beholdning.md`](beholdning.md). Listen nedenfor er
+> planlægningen bag købet.
+
 Alle priser er **ex moms** (butikkernes priser inkl. moms er delt med 1,25
 og rundet af).
 
-Mål: **ca. 665 kr** til plantevægten, **ca. 875 kr** med temperaturboardet
+Mål: **ca. 565 kr** til plantevægten, **ca. 775 kr** med temperaturboardet
 (loft: 2.000 kr). Begge tal er med fragt. Raspberry Pi-gatewayen (lille
 Linux-computer, der samler data) er købt for 1.028 kr ex moms, så fase 1 og
-Pi'en tilsammen lander på ca. 1.905 kr. Se [`beholdning.md`](beholdning.md). Delene skal bruges inden
+Pi'en tilsammen lander på ca. 1.805 kr.
+
+**Ændret 22. november 2026:** Pi'en gemmer data og sender dem online, så
+SD-modul, SD-kort og DS3231 (ur) er fjernet fra ESP32-brættet (sparer 124 kr ex
+moms). Loddetin og USB-datakabler er flyttet ind i Ardustore-ordren. Se [`beholdning.md`](beholdning.md). Delene skal bruges inden
 juleferien 2026. Priser, lager og fragt er kontrolleret på produktsiderne og i
 kurven den 21. november 2026 — tjek igen før køb. «ca.» = skøn. Se [`priser.md`](priser.md) for alle priser og
 analysen bag listen.
@@ -33,39 +42,40 @@ sidste pakkedage før jul er 22. og 23. december.
 
 | Vare | Antal | Pris ex moms | Lager 21/11 |
 |---|---|---|---|
-| [ESP32-C6 Zigbee WiFi6](https://ardustore.dk/produkt/esp32-c6-zigbee-wifi6-udviklingsboard) (mikrocontrollerbræt, altså «hjernen», der læser sensorerne og gemmer data) | 1 | 76 kr | 7 |
+| [ESP32-C6 Zigbee WiFi6](https://ardustore.dk/produkt/esp32-c6-zigbee-wifi6-udviklingsboard) (mikrocontrollerbræt, altså «hjernen», der læser sensorerne og sender data til Pi'en) | 1 | 76 kr | 7 |
 | [Vejecelle YZC-133, 10 kg, stangtype](https://ardustore.dk/produkt/yzc-133-vejecelle-vaegtsensor-bjaelke-10kg) (metalbjælke, der bøjer en my under vægt og giver et lille elektrisk signal) | 2 | 2 × 40 = 80 kr | 7 |
 | [HX711-modul](https://ardustore.dk/produkt/hx711-vaegtsensor-vejecelle-module) (vægtforstærker: forstærker vejecellens svage signal og omsætter det til et tal, som boardet kan læse) | 2 | 2 × 20 = 40 kr | 12 |
 | [SHT40 temperatur/luftfugtighed](https://ardustore.dk/produkt/sht40-luftfugtigheds-temperatur-i2c-module) (lille sensor, der måler lufttemperatur og luftfugtighed) | 1 | 60 kr | 7 |
-| [microSD-modul, SPI](https://ardustore.dk/produkt/micro-sd-kort-hukommelse-spi-module) (lille print, der lader boardet skrive til et SD-kort) | 1 | 20 kr | **2** |
+| [BMP280](https://ardustore.dk/produkt/bmp280-barometer-temperatur-i2c-module) (lufttryk og temperatur; deler I²C med SHT40, OLED og har sin egen adresse 0x76). Lagt til 22/11 | 1 | 16 kr | 75 |
 | [Kapacitiv jordfugtsensor](https://ardustore.dk/produkt/capacitive-jord-fugtighedsmaaler-module) (pind, der måler, hvor våd jorden er, uden at komme i kontakt med vandet) | 2 | 2 × 20 = 40 kr | 71 |
-| [DS3231 realtidsur](https://ardustore.dk/produkt/ds3231-rtc-realtidsur-module) (lille ur med batteri, så tidsstemplerne stemmer, også efter strømafbrydelse) | 1 | 28 kr | 68 |
 | [OLED 0,96" I²C](https://ardustore.dk/produkt/display-oled-0-96-i2c-128x64-module-blaa) (lille skærm, der viser aktuelle målinger) | 1 | 36 kr | 99 |
-| [SD-kort 16 GB](https://ardustore.dk/produkt/sd-memory-card-16gb-class-10-adapter) — spring over, hvis skolen har et | 1 | 76 kr | 9 |
 | [Breadboard 830 huller](https://ardustore.dk/produkt/breadboard-830-mb-102) (stikbræt uden lodning) | 1 | 36 kr | 55 |
 | Jumperkabler ([M-F](https://ardustore.dk/produkt/adafruit-dupont-jumperkabel-m-f-28awg-15cm-20-stk) og [F-F](https://ardustore.dk/produkt/adafruit-dupont-jumperkabel-f-f-28awg-15cm-20-stk), 20 stk. pr. pakke) og [stiftlister](https://ardustore.dk/produkt/pin-header-male-single-row-1x10) | – | 37 kr | 46 / 46 |
-| | **Delsum** | **ca. 530 kr** | |
+| [Loddetin 0,6 mm, 20 g, blyfri](https://ardustore.dk/produkt/loddetin-0-5mm-100g) (adressen siger 0-5mm-100g, men varen er 0,6 mm 20 g). Blyfri tin smelter ved højere temperatur, så brug 350 °C | 1 | 60 kr | 26 |
+| [USB-A/USB-C-datakabel, 30 cm](https://ardustore.dk/produkt/usb-a-usb-c-datakabel-30cm) (forbinder brættet med Pi'en eller Mac'en; USB-A-stikket sikrer strøm, også på billige bræt uden de modstande, USB-C-porte kræver) | 2 | 2 × 12 = 24 kr | 212 |
+| | **Delsum** | **ca. 506 kr** | |
 
 ## Byggemarked / elektronikbutik
 
 | Vare | Pris ex moms |
 |---|---|
-| Loddetin 0,6–0,8 mm m. flusmiddelkerne og afloddefletning (fletning, der suger tin op, hvis man fejllodder) | ca. 80 kr |
-| Bolte og skiver til vejecellerne (M4/M5 — se cellens datablad) | ca. 24 kr |
-| | **ca. 105 kr** |
+| Afloddefletning (fletning, der suger tin op, hvis man fejllodder) | ca. 20 kr |
+| Bolte og skiver til vejecellerne (typisk M4 i den ene ende og M5 i den anden — tjek cellen) | ca. 24 kr |
+| | **ca. 45 kr** |
 
 Har allerede: bidetang, multimeter, loddestation (Parkside PLSD 48 B2 —
-mejselspidsen ved 330–350 °C), 3D-printere, USB-lader.
+mejselspidsen ved 330–350 °C), 3D-printere, USB-lader, USB-C-til-USB-A-omformere
+til Mac'en, Raspberry Pi 5 med 64 GB microSD-kort (se [`beholdning.md`](beholdning.md)).
 
 Droppet fra den første liste: Wago 221-samlemuffer (klemmer til at samle
 ledninger), messinguld-spidsrenser og ekstra flusmiddel. Kan købes, hvis
 der viser sig behov.
 
-## Plantevægten i alt: ca. 665 kr ex moms
+## Plantevægten i alt: ca. 580 kr ex moms
 
-530 kr fra Ardustore + 105 kr fra byggemarkedet + 31 kr fragt til DAO
-pakkeshop (0 kr ved afhentning). Strøm fra USB-lader — intet batteri nødvendigt, da enheden står
-indendørs.
+506 kr fra Ardustore + 45 kr fra byggemarkedet + 31 kr fragt til DAO
+pakkeshop (0 kr ved afhentning). Strøm via USB-kablet fra Pi'en eller en
+USB-lader — intet batteri nødvendigt, da enheden står indendørs.
 
 ## Tillæg: temperaturboard med 3 prober (ca. 210 kr ex moms)
 
@@ -83,31 +93,56 @@ kommer ekstra fragt.
 | | **Delsum** | **ca. 210 kr** | |
 
 * **Vandtæt:** produktsiden bekræfter, at proben er vandtæt og kører på
-  3–5,5 V. Er de 4 på lager væk: 2 m-proben hos
+  3–5,5 V. Er de 3 på lager væk: 2 m-proben hos
   [Let Elektronik](https://let-elektronik.dk/ds18b20-waterproof-temperature-probe-sensor)
   (40 kr/stk. ved 2 stk. eller flere), men det giver 52 kr i fragt.
 * **Kun ét ben på boardet:** DS18B20 (temperaturføler) bruger et såkaldt
   1-Wire-system (en fælles ledning, som alle tre prober deles om, hver med
   sit unikke nummer). Derfor er tre prober ikke sværere end én.
-* **Uden SD-kort og ur:** boardet kan til at starte med sende data live til
-  smbi.dk via USB (Web Serial), mens computeren står tændt. Skal det logge
-  selv, lægges SD-modul (20 kr), SD-kort (76 kr) og DS3231 (ur, 28 kr) til,
-  altså ca. 125 kr ekstra.
+* **Data til Pi'en:** boardet sender til Pi'en via det andet USB-kabel eller
+  wifi, ligesom plantevægten. Uden Pi'en kan det vise data live på smbi.dk via
+  USB (Web Serial).
 * **Brug til andet end planter:** det samme board kan i fase 2 bruges til
   jordens varmebølge (prober i 0–40 cm dybde) eller lagdeling i en sø.
 
-**I alt med temperaturboard: ca. 875 kr ex moms.**
+**I alt med temperaturboard: ca. 775 kr ex moms.**
+
+## Tillæg: mini-klimastation (152 kr ex moms)
+
+Et tredje, selvstændigt ESP32-bræt, der måler luften der, hvor det står: i
+vindueskarmen, i et andet lokale eller ude under et printet strålingsskjold.
+Lægges i samme ordre hos Ardustore, så der ikke kommer ekstra fragt. Valgt 22.
+november 2026 (mulighed B: uden DHT22).
+
+| Vare | Antal | Pris ex moms | Lager 22/11 |
+|---|---|---|---|
+| [ESP32-C6 Zigbee WiFi6](https://ardustore.dk/produkt/esp32-c6-zigbee-wifi6-udviklingsboard) (mikrocontrollerbræt, som ovenfor) | 1 | 76 kr | 5 efter vores ordre |
+| [SHT40 temperatur/luftfugtighed](https://ardustore.dk/produkt/sht40-luftfugtigheds-temperatur-i2c-module) (som på plantevægten) | 1 | 60 kr | 6 efter vores ordre |
+| [BMP280](https://ardustore.dk/produkt/bmp280-barometer-temperatur-i2c-module) (lufttryk og temperatur) | 1 | 16 kr | 75 |
+| | **Delsum** | **152 kr** | |
+
+* **To sensorer på samme to ben:** SHT40 og BMP280 deler I²C (to-leder-
+  forbindelsen) og har hver sin adresse (0x44 og 0x76), så de kan sidde på
+  samme ledninger.
+* **Data og strøm:** stationen sender til Pi'en over wifi og får strøm fra en
+  USB-lader med et USB-A/USB-C-kabel (fx et gammelt telefonkabel). Skal den stå
+  ude, skal kablet trækkes ud, eller stationen have batteri (fase 2).
+* **Ude:** brug et hvidt strålingsskjold printet i PETG
+  (3D-printmateriale, der tåler sol og vejr), så solen ikke varmer sensorerne.
+* **Fravalgt:** DHT22 (ældre, billigere temperatur- og fugtsensor, 44 kr ex
+  moms, 14 på lager) til sammenligning med SHT40. Kan lægges til senere.
 
 ## Tillæg: Raspberry Pi-gateway (ca. 1.050–1.210 kr ex moms)
 
-> **Købt 22. november 2026** for 1.028 kr ex moms med fragt: Pi 5 4 GB,
+> **Købt 22. november 2026** for 1.028 kr ex moms med fragt. Pi'en er nu en fast
+> del af fase 1: den gemmer data og sender dem online: Pi 5 4 GB,
 > kabinet, strømforsyning og RTC-batteri (holder Pi'ens ur kørende uden
 > strøm). Intet SD-kort; vi bruger et 64 GB A1-kort, vi har i forvejen. Se
 > [`beholdning.md`](beholdning.md). Tabellen nedenfor er den oprindelige
 > plan.
 
-En Raspberry Pi 5 (lille Linux-computer) samler data fra begge ESP32-bræt over
-wifi og viser historik og grafer lokalt. Se «Gateway» i [`plan.md`](plan.md).
+En Raspberry Pi 5 (lille Linux-computer) samler data fra begge ESP32-bræt via
+USB-kabel eller wifi, viser historik og grafer lokalt og sender data online. Se «Gateway» i [`plan.md`](plan.md).
 Ardustore har ikke Pi 5 i vores opslag, så den købes hos raspberrypi.dk (én
 fragt mere). Priser fra opslaget 21. november 2026, se [`priser.md`](priser.md).
 
@@ -126,10 +161,8 @@ Raspberry Pi OS Lite (styresystemet uden skrivebord) og flere års målinger,
 men kortet er langsommere, og man skal selv installere styresystemet med
 Raspberry Pi Imager (gratis program). Ardustore har kun 9 af kortet.
 
-**Budget:** fase 1 (ca. 875 kr) plus den anbefalede Pi (ca. 1.210 kr) giver ca.
-2.085 kr og går **ca. 85 kr over loftet** på 2.000 kr. Med den billige variant
-bliver det ca. 1.925 kr, altså under loftet. Pi'en kan også vente til efter
-jul, da den først skal bruges i trin 8.
+**Budget:** fase 1 (ca. 775 kr) plus den købte Pi (1.028 kr) giver ca. 1.805 kr,
+altså ca. 195 kr under loftet på 2.000 kr.
 
 * **Ikke nødvendigt:** skærm, tastatur og micro-HDMI-kabel. Pi'en sættes op
   med Raspberry Pi Imager (wifi og SSH, fjernadgang fra en anden computer,
@@ -147,10 +180,9 @@ jul, da den først skal bruges i trin 8.
 | Tiltag | Sparer ex moms |
 |---|---|
 | Sæt de tre DS18B20 (temperaturføler) på plantevægtens board, og køb det ekstra board i fase 2 | 76 kr |
-| Brug et microSD-kort, som skolen allerede har | 76 kr |
 | Hent ordren hos Ardustore i stedet for DAO pakkeshop | 31 kr |
 
-Med alle tre: ca. **690 kr ex moms** for hele fase 1.
+Med begge: ca. **670 kr ex moms** for hele fase 1.
 
 ## Hvad er sparet væk — og hvornår skal det med?
 
@@ -169,11 +201,8 @@ Med alle tre: ca. **690 kr ex moms** for hele fase 1.
   (mikrocontrollerbræt) er en «ESP32-C6 Super Mini», et meget lille bræt.
   Produktteksten er delvist forkert (den lover 5 GHz Wi-Fi og analog udgang,
   som chippen ikke har), og antallet af frie ben er ikke oplyst. Super Mini har
-  typisk et 5 V-ben og ca. 20 frie ben (GPIO). Fase 1 bruger ca. 12: to HX711
-  (vægtforstærker), SD-modulet, I²C og to jordfugtsensorer. Kig på billederne.
-* **SD-modulet får 5 V:** produktsiden kræver 4,5–5,5 V, så det skal have
-  strøm fra boardets 5 V-ben (fra USB), ikke fra 3,3 V. Signalerne
-  kan stadig gå direkte til boardet.
+  typisk et 5 V-ben og ca. 20 frie ben (GPIO). Plantevægten bruger ca. 8: to
+  HX711 (vægtforstærker), I²C og to jordfugtsensorer. Kig på billederne.
 * **HX711 (vægtforstærker) frem for NAU7802 (vægtforstærker) — men med
   forbehold:** HX711 (den billige vægtforstærker) kører ifølge databladet på
   2,6–5,5 V, så den fungerer normalt fint på boardets 3,3 V. NAU7802 (den
@@ -181,8 +210,7 @@ Med alle tre: ca. **690 kr ex moms** for hele fase 1.
   men det er en opgradering og ikke et krav. Afdriftstesten afgør, om HX711
   (vægtforstærker) er god nok.
 * **Ben på boardet:** HX711 (vægtforstærker) bruger to almindelige ben (GPIO)
-  hver — i alt 4 til de to vægte, plus ben til SD-kortet og
-  jordfugtsensorerne. Tjek boardets benplacering, før der loddes.
+  hver — i alt 4 til de to vægte, plus ben til jordfugtsensorerne. Tjek boardets benplacering, før der loddes.
 * **Vejecellens retning:** pilen på cellen skal pege i belastningens retning,
   og cellen monteres som en udkraget bjælke (fast i den ene ende, platform på
   den anden). 10 kg-cellen giver halv opløsning i forhold til 5 kg, men stadig
