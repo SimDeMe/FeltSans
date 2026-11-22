@@ -42,6 +42,7 @@ Raspberry Pi 5 (lille Linux-computer), som gemmer dem og sender dem online. Se
 * [`docs/beholdning.md`](docs/beholdning.md) — det, vi har: købt udstyr og ting, der fandtes i forvejen
 * [`docs/priser.md`](docs/priser.md) — priser og lagerstatus fra butikkerne (opslag 21. november 2026)
 * [`docs/plan.md`](docs/plan.md) — udviklingsplan og designbeslutninger
+* [`docs/pi-kom-i-gang.md`](docs/pi-kom-i-gang.md) — kom i gang med Raspberry Pi 5 (lille Linux-computer): opsætning, sensorer direkte på GPIO-benene, programmering af ESP32-brættene og vejen mod gatewayen
 * [`docs/vision.md`](docs/vision.md) — den lange vision for FeltSans
 
 ## Platform
