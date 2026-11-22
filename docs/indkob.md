@@ -5,7 +5,8 @@ og rundet af).
 
 Mål: **ca. 665 kr** til plantevægten, **ca. 875 kr** med temperaturboardet
 (loft: 2.000 kr). Begge tal er med fragt. Raspberry Pi-gatewayen (lille
-Linux-computer, der samler data) er et valgfrit tillæg på ca. 1.050–1.210 kr. Delene skal bruges inden
+Linux-computer, der samler data) er købt for 1.028 kr ex moms, så fase 1 og
+Pi'en tilsammen lander på ca. 1.905 kr. Se [`beholdning.md`](beholdning.md). Delene skal bruges inden
 juleferien 2026. Priser, lager og fragt er kontrolleret på produktsiderne og i
 kurven den 21. november 2026 — tjek igen før køb. «ca.» = skøn. Se [`priser.md`](priser.md) for alle priser og
 analysen bag listen.
@@ -98,6 +99,12 @@ kommer ekstra fragt.
 **I alt med temperaturboard: ca. 875 kr ex moms.**
 
 ## Tillæg: Raspberry Pi-gateway (ca. 1.050–1.210 kr ex moms)
+
+> **Købt 22. november 2026** for 1.028 kr ex moms med fragt: Pi 5 4 GB,
+> kabinet, strømforsyning og RTC-batteri (holder Pi'ens ur kørende uden
+> strøm). Intet SD-kort; vi bruger et 64 GB A1-kort, vi har i forvejen. Se
+> [`beholdning.md`](beholdning.md). Tabellen nedenfor er den oprindelige
+> plan.
 
 En Raspberry Pi 5 (lille Linux-computer) samler data fra begge ESP32-bræt over
 wifi og viser historik og grafer lokalt. Se «Gateway» i [`plan.md`](plan.md).

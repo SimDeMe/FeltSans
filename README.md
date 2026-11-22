@@ -4,6 +4,7 @@ Et åbent, modulært sensorsystem til naturvidenskab og feltarbejde — billigt,
 fleksibelt og lavet til undervisning i biologi og naturgeografi.
 
 **Status:** Fase 1 — komponenter til **plantevægten** købes ind (november 2026).
+Raspberry Pi-gatewayen (lille Linux-computer, der samler data) er købt.
 
 ## Fase 1: Plantevægten
 
@@ -37,6 +38,7 @@ SD-kort og vises live på smbi.dk. Se [`docs/plan.md`](docs/plan.md).
 ## Dokumenter
 
 * [`docs/indkob.md`](docs/indkob.md) — slank indkøbsliste til fase 1, én ordre hos Ardustore (ca. 665 kr, ca. 875 kr med temperaturboard, ex moms og med fragt)
+* [`docs/beholdning.md`](docs/beholdning.md) — det, vi har: købt udstyr og ting, der fandtes i forvejen
 * [`docs/priser.md`](docs/priser.md) — priser og lagerstatus fra butikkerne (opslag 21. november 2026)
 * [`docs/plan.md`](docs/plan.md) — udviklingsplan og designbeslutninger
 * [`docs/vision.md`](docs/vision.md) — den lange vision for FeltSans
