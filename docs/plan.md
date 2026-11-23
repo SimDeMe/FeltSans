@@ -125,6 +125,24 @@ man skal opgradere til NAU7802 (nyere, mere støjsvag vægtforstærker).
 (et minut eller to) — god til jord og vand, mindre god til hurtige
 luftændringer. Dem måler SHT40 (fugtsensor) bedre.
 
+**Billig kapacitiv jordfugtsensor (ca. 25 kr) i stedet for GoDirect:** Verniers
+Go Direct Soil Moisture Sensor (GDX-SM, ca. 2.258 kr ekskl. moms; måler 0–45 %
+volumetrisk vandindhold, altså andel af jordens rumfang, der er vand) måler
+efter samme princip som den billige pind, men koster ca. 90 gange mere. Prisen
+betaler for fabrikskalibrering, app og tætnet probe — ikke for en bedre måling
+til vores formål. Vi bruger de billige og kalibrerer selv mod vægten (forsøg 6),
+hvilket giver en kalibrering tilpasset netop vores jord og potte.
+Billige pinde har dog to kendte svagheder:
+* **Fugt og korrosion:** kanten af printpladen suger vand, og kobberet kan
+  korrodere. Lakér kanten og elektronikdelen (neglelak eller konformlak,
+  beskyttende lak til printplader), og lad kun den nederste del stå i jorden.
+  Vælg gerne den "korrosionsbestandige" variant (HW-390).
+* **Kvalitetsspredning:** to pinde af samme model kan give forskellige
+  råværdier. Køb 1–2 ekstra, kalibrér hver pind for sig, og sorter dem fra, der
+  afviger meget.
+Hvis vi vil have et facit at tjekke mod, kan vi låne en GoDirect — det er ikke
+nødvendigt for at komme i gang.
+
 **PAR med AS7341 (lyssensor):** sensoren er ikke en kvantesensor (en rigtig PAR-måler);
 PAR beregnes fra 8 farvekanaler (415–685 nm) og skal kalibreres mod en rigtig
 PAR-måler (Vernier/Apogee — lån evt.). Kalibreringen afhænger af lyskilden
