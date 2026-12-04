@@ -70,13 +70,14 @@ gættet ud fra form og benplacering, så tjek printets tekst, før der loddes.
 | Lilla print i sort pose, samme rækkefølge af ben (VCC, GND, SCL, SDA, CSB, SDO) og 6 løse ben | Endnu en **BMP280/BME280-breakout**, samme type som ovenfor | Sandsynlig | Fase 2. Hvis begge er BMP280, har du to til de to geostationer. |
 | Lille print set fra bagsiden med 6 huller og 4 monteringshuller i hjørnerne, spejlvendt tekst, løse ben | Ikke læseligt. Ligner et **DFRobot Fermion-breakout** (monteringshullerne og benrækken passer) — mest sandsynligt **SHT40** (temperatur/fugtighed), som står på fase 1-listen. Kunne også være AS7341 eller ADS1115 | Usikker | Vend printet om og læs teksten på forsiden. |
 | Sort liste med ca. 10 guldkontakter i pose | **Hunstiftliste (female header), 1 × ca. 10 ben** — sokkel, så et modul kan sættes i og tages af uden lodning | Sandsynlig | Fase 1: fx til HX711 eller OLED, så de kan skiftes. Tæl benene, og tjek rastermål (2,54 mm). |
-| Lilla mikrocontrollerbræt (ikke på det første foto) | **ESP32-C6 Super Mini** — [«ESP32-C6 Zigbee WiFi6 Udviklingsboard», Ardustore, varenr. 5274](https://ardustore.dk/produkt/esp32-c6-zigbee-wifi6-udviklingsboard). 95 kr inkl. moms ≈ 76 kr ex moms. Står som **udsolgt** pr. 4. december 2026 | Sikker (bekræftet) | Fase 1: erstatter FireBeetle 2 ESP32-C6. Antal er ikke noteret. |
+| Lilla mikrocontrollerbræt (ikke på det første foto) | **ESP32-C6 Super Mini** — [«ESP32-C6 Zigbee WiFi6 Udviklingsboard», Ardustore, varenr. 5274](https://ardustore.dk/produkt/esp32-c6-zigbee-wifi6-udviklingsboard). 95 kr inkl. moms ≈ 76 kr ex moms. Står som **udsolgt** pr. 4. december 2026 | Sikker (bekræftet) | **3 stk.** Fase 1: erstatter FireBeetle 2 ESP32-C6. Ét til plantevægten, ét til temperaturboardet og ét i reserve. |
 
 Det mangler stadig fra fase 1-listen (hvis ikke det ligger i andre pakker):
 2 × vejecelle, microSD-breakout, 2. HX711, 2 × jordfugtsensor, DS3231, OLED,
-SD-kort og loddemateriel. Temperaturboardet skal bruge endnu et
-mikrocontrollerbræt — Super Mini er udsolgt hos Ardustore, så her kan
-FireBeetle fra Let Elektronik (74 kr ex moms) stadig bruges.
+SD-kort og loddemateriel. Mikrocontrollerbrætter mangler der ingen: de 3
+Super Mini dækker plantevægten, temperaturboardet og et reservebræt, så
+der skal ikke købes FireBeetle (Super Mini er udsolgt hos Ardustore, hvis
+du får brug for flere).
 
 **Super Mini har ikke faste SDA- og SCL-ben.** I²C (to-leder-bussen) lægges
 på vilkårlige GPIO-ben i koden. Forslag: SDA = GPIO6 og SCL = GPIO7
@@ -111,7 +112,7 @@ dybder i jord eller vand.
 
 | Vare | Antal | Pris ex moms |
 |---|---|---|
-| FireBeetle 2 ESP32-C6 (endnu et mikrocontrollerbræt, som ovenfor) — Let Elektronik | 1 | 74 kr |
+| ESP32-C6 Super Mini (endnu et mikrocontrollerbræt) — **allerede købt**, se «Modtaget» (oprindelig plan: FireBeetle, 74 kr) | 1 | ca. 76 kr |
 | DS18B20-probe (vandtæt temperaturføler på ca. 1 m ledning, kan stikkes i jord eller vand; præcision ca. ±0,5 °C) — tjek Ardustore eller Let Elektronik | 3 | ca. 3 × 32 = 96 kr (skøn) |
 | Modstand 4,7 kΩ (lille komponent, der gør, at prober og board kan «tale sammen» på samme ledning) | 1 | ca. 4 kr |
 | | **Delsum** | **ca. 175 kr** |
@@ -126,14 +127,16 @@ dybder i jord eller vand.
 * **Brug til andet end planter:** det samme board kan i fase 2 bruges til
   jordens varmebølge (prober i 0–40 cm dybde) eller lagdeling i en sø.
 
-**I alt med temperaturboard: ca. 970 kr ex moms.**
+**I alt med temperaturboard: ca. 970 kr ex moms.** Med det tredje Super Mini
+som reserve (ca. 76 kr) bliver det ca. 1.050 kr, stadig langt under loftet på
+2.000 kr.
 
 ## Hvad er sparet væk — og hvornår skal det med?
 
 | Udeladt | Pris ex moms | Hvornår |
 |---|---|---|
 | AS7341 (lyssensor, der måler flere farver hver for sig, så man kan regne ud, hvor meget lys planten kan bruge, kaldet PAR) | ca. 176 kr | Til trin 5 i planen. Kræver desuden en lånt rigtig lysmåler (Vernier/Apogee) til kalibrering. [Fermion AS7341 hos Let Elektronik](https://let-elektronik.dk/fermion-as7341-11-channel-visible-light-sensor-breakout). |
-| Reservebræt FireBeetle 2 ESP32-C6 (ekstra mikrocontrollerbræt) | 74 kr | Hvis et board går i stykker. Midlertidigt kan temperaturboardet fungere som reserve. |
+| Reservebræt (ekstra mikrocontrollerbræt) | ca. 76 kr | **Allerede købt:** det tredje Super Mini er reserve. Det er ikke med i totalerne ovenfor. |
 | Opgradering til NAU7802 (nyere, mere støjsvag vægtforstærker, her som [Qwiic Scale](https://let-elektronik.dk/qwiic-scale-nau7802) med stik uden lodning) | netto ca. 280–400 kr ekstra | Hvis afdriftstesten viser for meget støj eller drift med HX711. Kræver også TCA9548A (omskifter, der lader to ens sensorer dele ledninger, ca. 24 kr hos [Ardustore](https://ardustore.dk/produkt/tca9548a-i2c-multiplexer-expansion-module)) og Qwiic-kabler (ca. 40 kr), fordi de to NAU7802 har samme adresse på I²C (to-leder-forbindelsen, sensorerne taler over). |
 | 1 kg hvid PETG (3D-printmateriale, der tåler sol og vejr) til geostationernes kabinetter | – | Fase 2. |
 
