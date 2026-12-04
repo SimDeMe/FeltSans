@@ -57,6 +57,24 @@ Droppet fra den første liste: Wago 221-samlemuffer (klemmer til at samle
 ledninger), messinguld-spidsrenser og ekstra flusmiddel. Kan købes, hvis
 der viser sig behov.
 
+## Modtaget 4. december 2026 (identificeret ud fra foto af poserne)
+
+Priser og forhandler er ikke noteret endnu. Fem poser er identificeret ud fra
+printets silketryk på fotoet. «Sikker» = teksten kan læses; «sandsynlig» =
+gættet ud fra form og benplacering, så tjek printets tekst, før der loddes.
+
+| Pose | Hvad er det | Sikkerhed | Hører til |
+|---|---|---|---|
+| Grønt print med HX711-chip, 10 løse ben (stiftliste) | **HX711-modul** (vægtforstærker). Silketrykket viser E+, E−, A−, A+, B−, B+ (vejecellens side) og GND, DT, SCK, VCC (boardets side) | Sikker | Fase 1. Listen kræver 2; ses kun 1 → mangler 1 stk. |
+| Lille print, 6 huller i række mærket SDO, CSB, SDA, SCL, GND (+ VCC), plus 6 løse ben | **BMP280-breakout** (lufttryk og temperatur, I²C — to-leder-bus). Kan også være en BME280 (samme, men med luftfugtighed) — se chippens tekst | Sandsynlig | Fase 2 (lufttryk, højde). Står ikke på fase 1-listen. |
+| Lilla print i sort pose, samme rækkefølge af ben (VCC, GND, SCL, SDA, CSB, SDO) og 6 løse ben | Endnu en **BMP280/BME280-breakout**, samme type som ovenfor | Sandsynlig | Fase 2. Hvis begge er BMP280, har du to til de to geostationer. |
+| Lille print set fra bagsiden med 6 huller og 4 monteringshuller i hjørnerne, spejlvendt tekst, løse ben | Ikke læseligt. Ligner et **DFRobot Fermion-breakout** (monteringshullerne og benrækken passer) — mest sandsynligt **SHT40** (temperatur/fugtighed), som står på fase 1-listen. Kunne også være AS7341 eller ADS1115 | Usikker | Vend printet om og læs teksten på forsiden. |
+| Sort liste med ca. 10 guldkontakter i pose | **Hunstiftliste (female header), 1 × ca. 10 ben** — sokkel, så et modul kan sættes i og tages af uden lodning | Sandsynlig | Fase 1: fx til HX711 eller OLED, så de kan skiftes. Tæl benene, og tjek rastermål (2,54 mm). |
+
+Det mangler stadig fra fase 1-listen (hvis ikke det ligger i andre pakker):
+FireBeetle 2 ESP32-C6, 2 × vejecelle, microSD-breakout, 2. HX711, 2 ×
+jordfugtsensor, DS3231, OLED, SD-kort og loddemateriel.
+
 ## Plantevægten i alt: ca. 800 kr ex moms
 
 Strøm fra USB-lader — intet batteri nødvendigt, da enheden står indendørs.
