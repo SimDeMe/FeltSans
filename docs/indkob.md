@@ -6,8 +6,11 @@ og rundet af).
 Mål: **ca. 800 kr** til plantevægten, **ca. 970 kr** med temperaturboardet
 nederst (loft: 2.000 kr). Danske forhandlere, skal bruges inden
 juleferien 2026. Priser er fra november 2026 og vejledende — tjek i kurven.
-«ca.» = skøn. Priserne på HX711-moduler (vægtforstærkere) og DS18B20-prober
-(temperaturfølere) er ikke slået op endnu.
+«ca.» = skøn.
+
+**Status:** det meste er købt i ordre #62602 (22. november 2026, ca. 950 kr
+ex moms). Se afsnittet «Købt» længere nede for den faktiske indkøbsliste og
+hvad der stadig mangler. Tabellerne herunder er den oprindelige plan.
 
 Fase 1 er **én enhed med to vægte**: en potte med plante og en kontrolpotte
 side om side, ét sæt klimasensorer. Se [`plan.md`](plan.md).
@@ -20,7 +23,7 @@ Ordforklaring: modelnavne har en forklaring i parentes, hver gang de nævnes.
 
 | Vare | Antal | Pris ex moms |
 |---|---|---|
-| [FireBeetle 2 ESP32-C6](https://let-elektronik.dk/firebeetle-2-esp32-c6-iot-development-board-supports-wi-fi-6.-bluetooth-5.-solar-powered) (mikrocontrollerbræt, altså «hjernen», der læser sensorerne og gemmer data). **Erstattet af ESP32-C6 Super Mini, se «Modtaget» nedenfor** — næsten samme pris | 1 | 74 kr |
+| [FireBeetle 2 ESP32-C6](https://let-elektronik.dk/firebeetle-2-esp32-c6-iot-development-board-supports-wi-fi-6.-bluetooth-5.-solar-powered) (mikrocontrollerbræt, altså «hjernen», der læser sensorerne og gemmer data). **Erstattet af ESP32-C6 Super Mini, se «Købt» nedenfor** — næsten samme pris | 1 | 74 kr |
 | [Vejecelle 5 kg, stangtype (SparkFun TAL220B)](https://let-elektronik.dk/load-cell-5kg.-straight-bar-tal220b) (metalbjælke, der bøjer en my under vægt og giver et lille elektrisk signal) | 2 | ca. 2 × 100 = 200 kr |
 | [SHT40 temperatur/luftfugtighed](https://let-elektronik.dk/fermion-sht40-temperature-and-humidity-sensor-breakout) (lille sensor, der måler lufttemperatur og luftfugtighed) | 1 | 79 kr |
 | [microSD-breakout (SparkFun, 3,3 V)](https://let-elektronik.dk/shop/1000-hukommelse/544--microsd-transflash-breakout) (lille print, der lader boardet skrive til et SD-kort) | 1 | 48 kr |
@@ -57,27 +60,87 @@ Droppet fra den første liste: Wago 221-samlemuffer (klemmer til at samle
 ledninger), messinguld-spidsrenser og ekstra flusmiddel. Kan købes, hvis
 der viser sig behov.
 
-## Modtaget 4. december 2026 (identificeret ud fra foto af poserne)
+## Købt: ordre #62602 (22. november 2026)
 
-Priser og forhandler er ikke noteret endnu. Fem poser er identificeret ud fra
-printets silketryk på fotoet. «Sikker» = teksten kan læses; «sandsynlig» =
-gættet ud fra form og benplacering, så tjek printets tekst, før der loddes.
+Ordren er sandsynligvis fra Ardustore (varenavnene passer til deres
+webshop). Betalt med EAN-betaling, reference «geo-ekstra». Linjepriserne i
+ordren er **inkl. moms**; kolonnen ex moms er delt med 1,25 og rundet af.
 
-| Pose | Hvad er det | Sikkerhed | Hører til |
-|---|---|---|---|
-| Grønt print med HX711-chip, 10 løse ben (stiftliste) | **HX711-modul** (vægtforstærker). Silketrykket viser E+, E−, A−, A+, B−, B+ (vejecellens side) og GND, DT, SCK, VCC (boardets side) | Sikker | Fase 1. Listen kræver 2; ses kun 1 → mangler 1 stk. |
-| Lille print, 6 huller i række mærket SDO, CSB, SDA, SCL, GND (+ VCC), plus 6 løse ben | **BMP280-breakout** (lufttryk og temperatur, I²C — to-leder-bus). Kan også være en BME280 (samme, men med luftfugtighed) — se chippens tekst | Sandsynlig | Fase 2 (lufttryk, højde). Står ikke på fase 1-listen. |
-| Lilla print i sort pose, samme rækkefølge af ben (VCC, GND, SCL, SDA, CSB, SDO) og 6 løse ben | Endnu en **BMP280/BME280-breakout**, samme type som ovenfor | Sandsynlig | Fase 2. Hvis begge er BMP280, har du to til de to geostationer. |
-| Lille print set fra bagsiden med 6 huller og 4 monteringshuller i hjørnerne, spejlvendt tekst, løse ben | Ikke læseligt. Ligner et **DFRobot Fermion-breakout** (monteringshullerne og benrækken passer) — mest sandsynligt **SHT40** (temperatur/fugtighed), som står på fase 1-listen. Kunne også være AS7341 eller ADS1115 | Usikker | Vend printet om og læs teksten på forsiden. |
-| Sort liste med ca. 10 guldkontakter i pose | **Hunstiftliste (female header), 1 × ca. 10 ben** — sokkel, så et modul kan sættes i og tages af uden lodning | Sandsynlig | Fase 1: fx til HX711 eller OLED, så de kan skiftes. Tæl benene, og tjek rastermål (2,54 mm). |
-| Lilla mikrocontrollerbræt (ikke på det første foto) | **ESP32-C6 Super Mini** — [«ESP32-C6 Zigbee WiFi6 Udviklingsboard», Ardustore, varenr. 5274](https://ardustore.dk/produkt/esp32-c6-zigbee-wifi6-udviklingsboard). 95 kr inkl. moms ≈ 76 kr ex moms. Står som **udsolgt** pr. 4. december 2026 | Sikker (bekræftet) | **3 stk.** Fase 1: erstatter FireBeetle 2 ESP32-C6. Ét til plantevægten, ét til temperaturboardet og ét i reserve. |
+| Vare | Antal | Inkl. moms | Ex moms | Bruges til |
+|---|---|---|---|---|
+| ESP32-C6 Zigbee WiFi6 Udviklingsboard (= **ESP32-C6 Super Mini**, [Ardustore varenr. 5274](https://ardustore.dk/produkt/esp32-c6-zigbee-wifi6-udviklingsboard), nu udsolgt) | 3 | 285 kr | 228 kr | Plantevægt, temperaturboard og ét i reserve |
+| YZC-133 vejecelle 10 kg (bjælke) | 2 | 100 kr | 80 kr | Plantevægt (i stedet for TAL220B 5 kg) |
+| HX711 vægtforstærker | 2 | 50 kr | 40 kr | Plantevægt |
+| SHT40 luftfugtighed/temperatur, I²C-modul | 2 | 150 kr | 120 kr | Plantevægt (luft); nr. 2 er ekstra, til fase 2 |
+| Kapacitiv jordfugtsensor | 2 | 50 kr | 40 kr | Plantevægt |
+| OLED 0,96" I²C 128×64, blå | 1 | 45 kr | 36 kr | Plantevægt |
+| Breadboard 830 (MB-102) | 1 | 45 kr | 36 kr | Opbygning |
+| Jumperkabler M-F, 15 cm, 20 stk | 1 | 19 kr | 15 kr | Opbygning |
+| Jumperkabler F-F, 15 cm, 20 stk | 1 | 19 kr | 15 kr | Opbygning |
+| Stiftliste (male header) 1 × 10 | 2 | 8 kr | 6 kr | Lodning af moduler |
+| DS18B20 temperaturprobe, 3 m kabel | 3 | 165 kr | 132 kr | Temperaturboard |
+| Metalfilm-modstand 10 kΩ | 2 | 2 kr | 2 kr | Til DS18B20, se note |
+| Loddetin 0,6 mm, 20 g, blyfri | 1 | 75 kr | 60 kr | Lodning |
+| USB-A/USB-C datakabel, 30 cm | 2 | 30 kr | 24 kr | Programmering og strøm |
+| Raspberry Pi Micro HDMI–HDMI-adapter, 1 m | 1 | 65 kr | 52 kr | Ikke i planen — se spørgsmål nedenfor |
+| BMP280 lufttryk/temperatur, I²C-modul | 2 | 40 kr | 32 kr | Fase 2 (lufttryk, højde) |
+| Delsum | | 1.148 kr | 918 kr | |
+| Forsendelse (DAO pakkeshop) | | 39 kr | 31 kr | |
+| **I alt** (heraf moms 237,40 kr) | | **1.187 kr** | **ca. 950 kr** | |
 
-Det mangler stadig fra fase 1-listen (hvis ikke det ligger i andre pakker):
-2 × vejecelle, microSD-breakout, 2. HX711, 2 × jordfugtsensor, DS3231, OLED,
-SD-kort og loddemateriel. Mikrocontrollerbrætter mangler der ingen: de 3
-Super Mini dækker plantevægten, temperaturboardet og et reservebræt, så
-der skal ikke købes FireBeetle (Super Mini er udsolgt hos Ardustore, hvis
-du får brug for flere).
+Fordelt omtrent: plantevægt ca. 490 kr, temperaturboard ca. 210 kr,
+ekstra til fase 2 og reserve ca. 220 kr, forsendelse ca. 30 kr.
+
+### Hvad afviger fra den oprindelige plan?
+
+* **Vejeceller:** YZC-133 10 kg i stedet for TAL220B 5 kg. Meget billigere
+  (40 kr ex moms pr. stk. mod ca. 100 kr), men en anden celle. Tjek
+  databladet for monteringshuller/bolte og ledningsfarver, før den
+  monteres og kobles til HX711. 10 kg giver halv opløsning, hvilket stadig
+  er rigeligt til en potte.
+* **DS18B20-prober:** 3 m kabel i stedet for ca. 1 m. Praktisk til jord og
+  vand, men en længere ledning er mere følsom over for støj.
+* **Modstand:** der er købt 10 kΩ, men DS18B20 skal normalt bruge **4,7 kΩ**
+  mellem datalinjen og 3,3 V. 10 kΩ kan virke på korte ledninger, men er
+  usikkert med tre prober og 3 m kabel. Prøv to 10 kΩ **parallelt**
+  (≈ 5 kΩ), eller køb en 4,7 kΩ (ca. 4 kr).
+* **Mikrocontroller:** Super Mini i stedet for FireBeetle (se afsnittet
+  nedenfor). 3 stk. dækker plantevægt, temperaturboard og reserve.
+* **SHT40:** købt som almindeligt I²C-modul hos samme forhandler i stedet
+  for DFRobot Fermion hos Let Elektronik. 2 stk.: det ene er reserve eller
+  til fase 2.
+* **Ikke i planen:** Raspberry Pi Micro HDMI–HDMI-adapter (til en
+  Raspberry Pi 4/5 som gateway eller til at koble en skærm på). Er den til
+  fase 3?
+
+### Hvad mangler stadig fra fase 1?
+
+Ikke i denne ordre (kan ligge i en anden):
+
+| Vare | Cirka ex moms |
+|---|---|
+| DS3231 realtidsur | 32 kr |
+| microSD-breakout (3,3 V) | 48 kr |
+| microSD-kort 16 GB | 40 kr |
+| Bolte og skiver til vejecellerne (tjek YZC-133-databladet) | 24 kr |
+| Afloddefletning | ? |
+| Modstand 4,7 kΩ (valgfri, se ovenfor) | 4 kr |
+
+Det er ca. 150 kr, så fase 1 lander på ca. 1.100 kr ex moms inklusive de
+ekstra dele til fase 2 — stadig langt under loftet på 2.000 kr.
+
+### Identificeret ud fra fotos af poserne (4. december 2026)
+
+Ordren rettede en del af mine gæt fra fotoet:
+
+| Pose | Hvad det er |
+|---|---|
+| Grønt print med HX711-chip og 10 løse ben | **HX711** (vægtforstærker). Silketrykket viser E+, E−, A−, A+, B−, B+ og GND, DT, SCK, VCC. Ordren har 2; kun 1 ses på fotoet. |
+| To små print med benene VCC, GND, SCL, SDA, CSB, SDO (det ene lilla) | **De to BMP280** fra ordren. Silketrykket «E/P 280» betyder, at printet er lavet til både BME280 og BMP280, men der er bestilt BMP280. |
+| Lille print set bagfra med monteringshuller i hjørnerne og spejlvendt tekst | Mest sandsynligt **SHT40-modulet** (der er bestilt 2). Vend printet om for at bekræfte. |
+| Sort liste med guldkontakter | Formentlig en af de to **stiftlister (male header) 1 × 10** fra ordren. Min første gæt, hunstiftliste, var forkert. |
+
+### Super Mini og I²C
 
 **Super Mini har ikke faste SDA- og SCL-ben.** I²C (to-leder-bussen) lægges
 på vilkårlige GPIO-ben i koden. Forslag: SDA = GPIO6 og SCL = GPIO7
@@ -97,7 +160,7 @@ BMP280-modulets ben mod Super Mini:
 | CSB | 3V3 (vælger I²C) |
 | SDO (trykt «SDD») | GND → adresse 0x76 (3V3 → 0x77); lad den ikke hænge løst |
 
-Tjek chippens ID i register 0xD0: 0x58 = BMP280, 0x60 = BME280.
+Tjek chippens ID i register 0xD0: 0x58 = BMP280 (0x60 ville være BME280).
 
 ## Plantevægten i alt: ca. 800 kr ex moms
 
@@ -112,7 +175,7 @@ dybder i jord eller vand.
 
 | Vare | Antal | Pris ex moms |
 |---|---|---|
-| ESP32-C6 Super Mini (endnu et mikrocontrollerbræt) — **allerede købt**, se «Modtaget» (oprindelig plan: FireBeetle, 74 kr) | 1 | ca. 76 kr |
+| ESP32-C6 Super Mini (endnu et mikrocontrollerbræt) — **allerede købt**, se «Købt» (oprindelig plan: FireBeetle, 74 kr) | 1 | ca. 76 kr |
 | DS18B20-probe (vandtæt temperaturføler på ca. 1 m ledning, kan stikkes i jord eller vand; præcision ca. ±0,5 °C) — tjek Ardustore eller Let Elektronik | 3 | ca. 3 × 32 = 96 kr (skøn) |
 | Modstand 4,7 kΩ (lille komponent, der gør, at prober og board kan «tale sammen» på samme ledning) | 1 | ca. 4 kr |
 | | **Delsum** | **ca. 175 kr** |
@@ -153,7 +216,7 @@ som reserve (ca. 76 kr) bliver det ca. 1.050 kr, stadig langt under loftet på
   jordfugtsensorerne. Tjek boardets benplacering, før der loddes.
 * **Vejecellens retning:** pilen på cellen skal pege i belastningens retning,
   og cellen monteres som en udkraget bjælke (fast i den ene ende, platform på
-  den anden). Overbelast den ikke — 5 kg-cellen tåler ca. 7,5 kg før skade.
+  den anden). Overbelast den ikke — tjek databladet for YZC-133 (10 kg) for, hvor meget den tåler.
 * **Afdrift:** lad begge vægte veje en sten i et døgn, før det første forsøg.
 * **DS18B20 (temperaturføler) mod luft:** proben sidder i en metalspids og
   reagerer langsomt (et minut eller to). Til hurtige luftændringer er SHT40

@@ -37,7 +37,7 @@ kan følges hjemmefra.
 
 | Størrelse | Sensor | Bruges til |
 |---|---|---|
-| Masse, 2 potter | 2 × TAL220B 5 kg (vejecelle, metalbjælke der bøjer en my under vægt) + 2 × HX711 (vægtforstærker) | vandtab (g/h) = fordampning + transpiration |
+| Masse, 2 potter | 2 × vejecelle (metalbjælke der bøjer en my under vægt; købt: YZC-133 10 kg, oprindeligt TAL220B 5 kg) + 2 × HX711 (vægtforstærker) | vandtab (g/h) = fordampning + transpiration |
 | Lufttemperatur, luftfugtighed | SHT40 (lille temperatur- og fugtsensor) | damptryksunderskud (VPD; hvor tør luften er for planten) |
 | Jordfugtighed, 2 potter | kapacitiv sensor (pind, der måler fugt uden kontakt med vandet) | kalibreres mod vægten |
 | Temperatur flere steder | 3 × DS18B20 (vandtæt temperaturprobe) på eget board | jordtemperatur i begge potter og luften ved siden af |
