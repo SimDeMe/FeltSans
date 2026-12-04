@@ -82,7 +82,7 @@ ordren er **inkl. moms**; kolonnen ex moms er delt med 1,25 og rundet af.
 | Metalfilm-modstand 10 kΩ | 2 | 2 kr | 2 kr | Til DS18B20, se note |
 | Loddetin 0,6 mm, 20 g, blyfri | 1 | 75 kr | 60 kr | Lodning |
 | USB-A/USB-C datakabel, 30 cm | 2 | 30 kr | 24 kr | Programmering og strøm |
-| Raspberry Pi Micro HDMI–HDMI-adapter, 1 m | 1 | 65 kr | 52 kr | Ikke i planen — se spørgsmål nedenfor |
+| Raspberry Pi Micro HDMI–HDMI-adapter, 1 m | 1 | 65 kr | 52 kr | Til Raspberry Pi 5 (se nedenfor) |
 | BMP280 lufttryk/temperatur, I²C-modul | 2 | 40 kr | 32 kr | Fase 2 (lufttryk, højde) |
 | Delsum | | 1.148 kr | 918 kr | |
 | Forsendelse (DAO pakkeshop) | | 39 kr | 31 kr | |
@@ -109,9 +109,13 @@ ekstra til fase 2 og reserve ca. 220 kr, forsendelse ca. 30 kr.
 * **SHT40:** købt som almindeligt I²C-modul hos samme forhandler i stedet
   for DFRobot Fermion hos Let Elektronik. 2 stk.: det ene er reserve eller
   til fase 2.
-* **Ikke i planen:** Raspberry Pi Micro HDMI–HDMI-adapter (til en
-  Raspberry Pi 4/5 som gateway eller til at koble en skærm på). Er den til
-  fase 3?
+* **Raspberry Pi 5 (4 GB):** købt separat, ikke i denne ordre (pris og
+  forhandler er ikke noteret). Micro HDMI–HDMI-adapteren i ordren er til
+  den. Pi'en står ikke i den oprindelige plan. Den kan fx være central, der
+  samler data fra boardsene (se fase 3 i [`plan.md`](plan.md)), eller en
+  almindelig computer til opsætning. Husk at en Pi 5 skal have en
+  USB-C-strømforsyning på 5 V / 5 A (27 W) og et microSD-kort (eller SSD)
+  til styresystemet — de er ikke med i ordren.
 
 ### Hvad mangler stadig fra fase 1?
 
