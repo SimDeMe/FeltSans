@@ -20,7 +20,7 @@ Ordforklaring: modelnavne har en forklaring i parentes, hver gang de nævnes.
 
 | Vare | Antal | Pris ex moms |
 |---|---|---|
-| [FireBeetle 2 ESP32-C6](https://let-elektronik.dk/firebeetle-2-esp32-c6-iot-development-board-supports-wi-fi-6.-bluetooth-5.-solar-powered) (mikrocontrollerbræt, altså «hjernen», der læser sensorerne og gemmer data) | 1 | 74 kr |
+| [FireBeetle 2 ESP32-C6](https://let-elektronik.dk/firebeetle-2-esp32-c6-iot-development-board-supports-wi-fi-6.-bluetooth-5.-solar-powered) (mikrocontrollerbræt, altså «hjernen», der læser sensorerne og gemmer data). **Erstattet af ESP32-C6 Super Mini, se «Modtaget» nedenfor** — næsten samme pris | 1 | 74 kr |
 | [Vejecelle 5 kg, stangtype (SparkFun TAL220B)](https://let-elektronik.dk/load-cell-5kg.-straight-bar-tal220b) (metalbjælke, der bøjer en my under vægt og giver et lille elektrisk signal) | 2 | ca. 2 × 100 = 200 kr |
 | [SHT40 temperatur/luftfugtighed](https://let-elektronik.dk/fermion-sht40-temperature-and-humidity-sensor-breakout) (lille sensor, der måler lufttemperatur og luftfugtighed) | 1 | 79 kr |
 | [microSD-breakout (SparkFun, 3,3 V)](https://let-elektronik.dk/shop/1000-hukommelse/544--microsd-transflash-breakout) (lille print, der lader boardet skrive til et SD-kort) | 1 | 48 kr |
@@ -70,10 +70,33 @@ gættet ud fra form og benplacering, så tjek printets tekst, før der loddes.
 | Lilla print i sort pose, samme rækkefølge af ben (VCC, GND, SCL, SDA, CSB, SDO) og 6 løse ben | Endnu en **BMP280/BME280-breakout**, samme type som ovenfor | Sandsynlig | Fase 2. Hvis begge er BMP280, har du to til de to geostationer. |
 | Lille print set fra bagsiden med 6 huller og 4 monteringshuller i hjørnerne, spejlvendt tekst, løse ben | Ikke læseligt. Ligner et **DFRobot Fermion-breakout** (monteringshullerne og benrækken passer) — mest sandsynligt **SHT40** (temperatur/fugtighed), som står på fase 1-listen. Kunne også være AS7341 eller ADS1115 | Usikker | Vend printet om og læs teksten på forsiden. |
 | Sort liste med ca. 10 guldkontakter i pose | **Hunstiftliste (female header), 1 × ca. 10 ben** — sokkel, så et modul kan sættes i og tages af uden lodning | Sandsynlig | Fase 1: fx til HX711 eller OLED, så de kan skiftes. Tæl benene, og tjek rastermål (2,54 mm). |
+| Lilla mikrocontrollerbræt (ikke på det første foto) | **ESP32-C6 Super Mini** — [«ESP32-C6 Zigbee WiFi6 Udviklingsboard», Ardustore, varenr. 5274](https://ardustore.dk/produkt/esp32-c6-zigbee-wifi6-udviklingsboard). 95 kr inkl. moms ≈ 76 kr ex moms. Står som **udsolgt** pr. 4. december 2026 | Sikker (bekræftet) | Fase 1: erstatter FireBeetle 2 ESP32-C6. Antal er ikke noteret. |
 
 Det mangler stadig fra fase 1-listen (hvis ikke det ligger i andre pakker):
-FireBeetle 2 ESP32-C6, 2 × vejecelle, microSD-breakout, 2. HX711, 2 ×
-jordfugtsensor, DS3231, OLED, SD-kort og loddemateriel.
+2 × vejecelle, microSD-breakout, 2. HX711, 2 × jordfugtsensor, DS3231, OLED,
+SD-kort og loddemateriel. Temperaturboardet skal bruge endnu et
+mikrocontrollerbræt — Super Mini er udsolgt hos Ardustore, så her kan
+FireBeetle fra Let Elektronik (74 kr ex moms) stadig bruges.
+
+**Super Mini har ikke faste SDA- og SCL-ben.** I²C (to-leder-bussen) lægges
+på vilkårlige GPIO-ben i koden. Forslag: SDA = GPIO6 og SCL = GPIO7
+(`Wire.begin(6, 7);`) — jeg mener, det er Arduino-standarden til ESP32-C6, men
+det er ikke slået op. GPIO4–9 og GPIO15 er JTAG- eller strapping-ben (ben der
+afgør opstartstilstand) og markeret «use with care», GPIO12–13 er USB og
+GPIO16–17 er seriel.
+
+BMP280-modulets ben mod Super Mini:
+
+| Modul | Super Mini |
+|---|---|
+| VCC | 3V3 (ikke 5V) |
+| GND | GND |
+| SCL | GPIO7 |
+| SDA | GPIO6 |
+| CSB | 3V3 (vælger I²C) |
+| SDO (trykt «SDD») | GND → adresse 0x76 (3V3 → 0x77); lad den ikke hænge løst |
+
+Tjek chippens ID i register 0xD0: 0x58 = BMP280, 0x60 = BME280.
 
 ## Plantevægten i alt: ca. 800 kr ex moms
 
