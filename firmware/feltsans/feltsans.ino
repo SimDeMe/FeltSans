@@ -4,7 +4,7 @@
 // Biblioteker: Adafruit SSD1306, Adafruit GFX Library, Adafruit SHT4x,
 //              Adafruit BMP280 Library (plus Adafruit BusIO / Unified Sensor)
 //
-// Brug: Forbind telefonen til Wi-Fi "FeltSans" (koden står i WIFI_KODE)
+// Brug: Forbind telefonen til Wi-Fi "FeltSans" (kode feltsans123)
 //       og åbn 192.168.4.1 i browseren.
 //
 // BMP280: VCC -> 3V3, GND -> GND, SCL -> 7, SDA -> 6,
@@ -19,9 +19,7 @@
 #include <Adafruit_BMP280.h>
 
 const char* WIFI_NAVN = "FeltSans";
-// Repoet er offentligt, så den rigtige kode står ikke her. Skift den lokalt
-// inden upload (mindst 8 tegn), og læg ikke den rigtige kode i repoet.
-const char* WIFI_KODE = "skift-mig-123";
+const char* WIFI_KODE = "feltsans123";   // mindst 8 tegn
 const int MAKS_PUNKTER = 3000;           // 3000 målinger = 100 min ved 2 s interval
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1);
