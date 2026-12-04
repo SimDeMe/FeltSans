@@ -166,6 +166,12 @@ BMP280-modulets ben mod Super Mini:
 
 Tjek chippens ID i register 0xD0: 0x58 = BMP280 (0x60 ville være BME280).
 
+**Opbygning 4. december 2026:** SHT40 og OLED-displayet er begge koblet til
+GPIO6 og GPIO7, altså samme to ledninger (en delt I²C-bus). Det er rigtigt: alle
+I²C-moduler deler SDA og SCL. Forudsat SDA = GPIO6 og SCL = GPIO7 skal modulernes
+SDA-ben alle til GPIO6 og SCL-ben alle til GPIO7. Adresserne kolliderer ikke:
+SHT40 0x44, OLED typisk 0x3C (eller 0x3D), BMP280 0x76/0x77, DS3231 0x68.
+
 ## Plantevægten i alt: ca. 800 kr ex moms
 
 Strøm fra USB-lader — intet batteri nødvendigt, da enheden står indendørs.
