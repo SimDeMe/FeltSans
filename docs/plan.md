@@ -35,6 +35,11 @@ som gemmer dem og sender dem online, så målingerne kan følges hjemmefra (se
 enkelt lektion uden Pi'en kan et bræt stadig vise data live på smbi.dk via
 USB (Web Serial) eller Bluetooth (Web Bluetooth).
 
+**Firmware lige nu** (4. december 2026): [`feltsans.ino`](../firmware/feltsans/feltsans.ino) (programmet til brættet)
+læser SHT40 (fugtsensor) og BMP280 (lufttrykssensor), viser dem på OLED
+(skærmen) og laver sit eget wifi med en webside til graf og CSV-eksport. Den
+sender endnu ikke til Pi'en.
+
 > **Ændret 22. november 2026:** Pi'en blev købt, og SD-kort, SD-modul og
 > DS3231 (ur) på ESP32-brættet er droppet. Planen er vejledende, så nye veje
 > er velkomne undervejs.
@@ -220,7 +225,7 @@ W/m²-måler. Spektralt begrænset (Si: 400–1100 nm), ±5–10 %.
 
 | Emne | Valg | Begrundelse |
 |---|---|---|
-| Board | Fase 1: billigt ESP32-C6-bræt (mikrocontrollerbræt) fra Ardustore. Fase 2: FireBeetle 2 ESP32-C6 (mikrocontrollerbræt med batteristik) | Fase 1 står indendørs på USB-strøm, så et almindeligt ESP32-C6-bræt (76 kr ex moms) er nok og kan købes i samme ordre som resten. Samme chip, så firmwaren kan flyttes. FireBeetle 2 ESP32-C6 (batteristik + lader, solcelleindgang, batterimåling; 62 kr ved 6 stk.) købes til geostationerne i fase 2. Fase 1 bruger to bræt: plantevægten og temperaturboardet. |
+| Board | Fase 1: billigt ESP32-C6-bræt (mikrocontrollerbræt) fra Ardustore. Fase 2: FireBeetle 2 ESP32-C6 (mikrocontrollerbræt med batteristik) | Fase 1 står indendørs på USB-strøm, så et almindeligt ESP32-C6-bræt (76 kr ex moms) er nok og kan købes i samme ordre som resten. Samme chip, så firmwaren kan flyttes. FireBeetle 2 ESP32-C6 (batteristik + lader, solcelleindgang, batterimåling; 62 kr ved 6 stk.) købes til geostationerne i fase 2. Fase 1 bruger to bræt: plantevægten og temperaturboardet. Det købte bræt er en ESP32-C6 Super Mini; tjek dets batterilader, før det eventuelt bruges i fase 2. |
 | Indkøb | Danske butikker, helst én ordre (Ardustore i fase 1) | Hver ekstra butik koster 40–100 kr i fragt. Ægte dele, 1–3 dages levering, faktura. AliExpress er 3–5× billigere på moduler, men med told (3 €/varetype fra 1/7-2026) og risiko for kopier er besparelsen lille ved små ordrer. Relevant senere til klassesæt. |
 | Budget | Slank liste først, ca. 580 kr plus ca. 210 kr til temperaturboardet og 152 kr til mini-klimastationen (ex moms, med fragt), plus Pi'en (1.028 kr) | Det dyre springes over, til det er nødvendigt: AS7341 (lyssensor) venter til trin 5, og NAU7802 (vægtforstærker) kommer kun med, hvis afdriftstesten kræver det. Se [`indkob.md`](indkob.md). |
 | Gateway | Raspberry Pi 5 4 GB (lille Linux-computer) i fase 1; ESP32 som gateway i felten i fase 2 | Pi'en giver lokal database (InfluxDB) og grafer (Grafana), sender data online og klarer skolens wifi bedre. Den erstatter SD-kort og ur på ESP32-brættene. Købt 22/11-2026 for 1.028 kr ex moms (se [`beholdning.md`](beholdning.md)). Strømforbruget er uden betydning indendørs, men udelukker den i felten. |

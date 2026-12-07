@@ -3,7 +3,7 @@
 > **Status 22. november 2026:** Ardustore-ordren og Raspberry Pi'en er
 > **bestilt** (i alt 1.977,60 kr ex moms). Kun byggemarkedet mangler. Det, der
 > faktisk er købt, står i [`beholdning.md`](beholdning.md). Listen nedenfor er
-> planlægningen bag købet.
+> planlægningen bag købet. Ardustore-ordren har nummer #62602.
 
 Alle priser er **ex moms** (butikkernes priser inkl. moms er delt med 1,25
 og rundet af).
@@ -214,7 +214,8 @@ Med begge: ca. **670 kr ex moms** for hele fase 1.
 * **Vejecellens retning:** pilen på cellen skal pege i belastningens retning,
   og cellen monteres som en udkraget bjælke (fast i den ene ende, platform på
   den anden). 10 kg-cellen giver halv opløsning i forhold til 5 kg, men stadig
-  under 1 g.
+  under 1 g. Overbelast den ikke — tjek databladet for YZC-133 (vejecelle) for,
+  hvor meget den tåler.
 * **Afdrift:** lad begge vægte veje en sten i et døgn, før det første forsøg.
   YZC-133 (vejecelle) er et billigt mærke, så testen er ekstra vigtig.
 * **DS18B20 (temperaturføler) mod luft:** proben sidder i en metalspids og

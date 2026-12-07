@@ -9,8 +9,9 @@ Modelnavne har en forklaring i parentes, hver gang de nævnes.
 
 ### 22. november 2026 — Ardustore (fase 1: plantevægt, temperaturboard og mini-klimastation)
 
-Status: **bestilt**, afventer levering til DAO pakkeshop (2–4 dage). Betalt
-med EAN-betaling (elektronisk faktura til skolen).
+Status: **leveret** (set 4. december 2026; ikke alle dele er krydset af).
+Ordre #62602, betalt med EAN-betaling (elektronisk faktura til skolen),
+reference «geo-ekstra».
 
 | Vare | Antal | Bruges til | Pris inkl. moms | Ex moms |
 |---|---|---|---|---|
@@ -63,6 +64,40 @@ Afvigelser fra indkøbslisten:
   (gratis program).
 * **RTC-batteriet er lagt til**, så tidsstemplerne stemmer efter strømsvigt,
   også hvis Pi'en kører uden internet.
+
+### Identificeret ud fra fotos af poserne (4. december 2026)
+
+| Pose | Hvad det er |
+|---|---|
+| Grønt print med HX711-chip og 10 løse ben | **HX711** (vægtforstærker). Silketrykket viser E+, E−, A−, A+, B−, B+ og GND, DT, SCK, VCC. Ordren har 2; kun 1 ses på fotoet. |
+| To små print med benene VCC, GND, SCL, SDA, CSB, SDO (det ene lilla) | **De to BMP280** (lufttrykssensor). Silketrykket «E/P 280» betyder, at printet er lavet til både BME280 (med fugtmåling) og BMP280, men der er bestilt BMP280. |
+| Lille print set bagfra med monteringshuller i hjørnerne og spejlvendt tekst | Mest sandsynligt **SHT40-modulet** (temperatur- og fugtsensor). Vend printet om for at bekræfte. |
+| Sort liste med guldkontakter | Formentlig en af de to **stiftlister 1 × 10** (metalben til lodning) fra ordren. |
+
+## Koblinger på ESP32-C6 Super Mini
+
+Super Mini (mikrocontrollerbrættet) har ikke faste SDA- og SCL-ben. I²C
+(to-leder-forbindelsen) lægges på vilkårlige GPIO-ben i koden. Vi bruger
+**SDA = ben 6** og **SCL = ben 7** (`Wire.begin(6, 7);`). Ben 4–9 og 15 er
+markeret «use with care» (de påvirker opstart eller fejlsøgning), ben 12–13 er
+USB, og ben 16–17 er seriel.
+
+BMP280-modulets (lufttrykssensor) ben:
+
+| Modul | Super Mini |
+|---|---|
+| VCC | 3V3 (ikke 5V) |
+| GND | GND |
+| SCL | 7 |
+| SDA | 6 |
+| CSB | 3V3 (vælger I²C) |
+| SDO (trykt «SDD») | GND → adresse 0x76 (3V3 → 0x77); lad den ikke hænge løst |
+
+Tjek chippens ID i register 0xD0: 0x58 = BMP280 (0x60 ville være BME280).
+
+**Opbygning 4. december 2026:** SHT40 (fugtsensor) og OLED (skærm) er begge
+koblet til ben 6 og 7, altså samme to ledninger. Adresserne kolliderer ikke:
+SHT40 0x44, OLED typisk 0x3C (eller 0x3D), BMP280 0x76/0x77.
 
 ## Har i forvejen
 
