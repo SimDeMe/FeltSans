@@ -113,9 +113,10 @@ SHT40 0x44, OLED typisk 0x3C (eller 0x3D), BMP280 0x76/0x77.
 
 ## Mangler stadig
 
-* **Byggemarked:** afloddefletning, bolte og skiver til vejecellerne (typisk M4
-  i den ene ende og M5 i den anden — tjek cellerne, når de kommer), evt.
-  krympeflex. Ca. 45 kr ex moms.
+* **Byggemarked:** afloddefletning, bolte til vejecellerne, evt. krympeflex og smal
+  kabelstrip. Cellerne har M4 i den ene ende og M5 i den anden. Vejestationen
+  ([`hardware/plantevaegt`](../hardware/plantevaegt/)) bruger cylinderskruer
+  (DIN 912): 4 × M5 × 20 og 4 × M4 × 20 til de to celler. Ca. 45 kr ex moms.
 * **Ledning til faste forbindelser:** brug et gammelt netværkskabel (CAT5/6)
   eller afklippede jumperkabler. Ikke installationskabel.
 
