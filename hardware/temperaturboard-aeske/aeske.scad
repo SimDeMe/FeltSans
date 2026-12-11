@@ -5,7 +5,7 @@
 del = "print";
 
 /* --- Brættet (mål efter med skydelære) --- */
-bret_l      = 25.56;  // længde, USB-C-enden til antenneenden
+bret_l      = 26.2;   // længde, USB-C-enden til antenneenden (målt med skydelære)
 bret_b      = 18;     // bredde
 bret_t      = 1.2;    // tykkelse af printpladen
 usb_b       = 9.0;    // USB-C-stikkets bredde
@@ -89,7 +89,7 @@ module bund() {
 
     // Stop bag brættet, så det ikke skubbes ind, når USB sættes i
     for (y = [-6, 6])
-        blok(bret_l + 0.3, bret_l + 1.8, y - 1.5, y + 1.5, 0, bret_top + 1);
+        blok(bret_l + 0.5, bret_l + 2.0, y - 1.5, y + 1.5, 0, bret_top + 1);
 
     // Trækaflastning: en lille bro under hvert kabel til en kabelstrip
     for (y = kabel_y)
