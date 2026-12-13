@@ -45,6 +45,7 @@ Raspberry Pi 5 (lille Linux-computer), som gemmer dem og sender dem online. Se
 * [`docs/pi-kom-i-gang.md`](docs/pi-kom-i-gang.md) — kom i gang med Raspberry Pi 5 (lille Linux-computer): opsætning, sensorer direkte på GPIO-benene, programmering af ESP32-brættene og vejen mod gatewayen
 * [`docs/vision.md`](docs/vision.md) — den lange vision for FeltSans
 * [`docs/kursus.html`](docs/kursus.html) — tinkering-kurset som tjekliste og notesbog (åbnes i en browser), med fanen «Komponenter» med pinout og funktion for alt udstyr
+* [`docs/git-kommandoer.html`](docs/git-kommandoer.html) — gængse git- og GitHub-kommandoer (åbnes i en browser, med søgning og kopiér-knapper)
 
 ## Platform
 
