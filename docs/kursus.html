@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinkering-kursus: fremskridt</title>
+<meta name="claude:search" content="En tjekliste og notesbog til et et-årigt tinkering-kursus i elektronik, ESP32, 3D-print, CAD, mekanik og Raspberry Pi. Øverst et skill tree med fremskridt pr. modul og et forslag til næste skridt, nedenunder hvert modul med læringsmål, øvelser og milepæl, der kan krydses af, og et notefelt. Nederst mesterstykker med status på de nødvendige moduler og en sikkerhedskopi, der kan kopieres og gendannes. En fane med komponenter viser pinout, nøgletal og funktion for hvert stykke udstyr: mikrocontroller, sensorer, skærm, vejeceller og Raspberry Pi. Ligner en kursusplan eller progress tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#15181d,#e8eaee);--mut:light-dark(#5b6270,#9aa2b1);
+--line:light-dark(#e3e5ea,#262b33);--card:light-dark(#f6f7f9,#161a20);--acc:#e8641b;
+--el:#2f6fd6;--esp:#e8641b;--cad:#14a07a;--mek:light-dark(#2b3f6b,#8da4e6);--ai:#d1487a;--ok:light-dark(#0b6b50,#4fd1a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:#15181d;color:#fff;padding:32px 0 28px}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+header p{margin:10px 0 0;color:#b8bec9;max-width:62ch}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px;align-items:flex-end}
+.big b{font:800 44px/1 Archivo,sans-serif;color:var(--acc)}
+.big span{display:block;font-size:14px;color:#b8bec9}
+.bar{height:10px;background:#2a2f38;border-radius:5px;overflow:hidden;flex:1 1 260px;align-self:center}
+.bar i{display:block;height:100%;background:var(--acc)}
+.tree{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:24px 0}
+.col h3{font-size:15px;font-weight:700;margin-bottom:10px;padding-bottom:6px;border-bottom:3px solid var(--c)}
+.tile{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--c);border-radius:10px;padding:10px 12px;margin-bottom:10px;cursor:pointer;min-height:44px}
+.tile:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tile strong{display:block;font-size:15px;line-height:1.25}
+.tile small{color:var(--mut);font-size:13px}
+.tile .pb{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.tile .pb i{display:block;height:100%;background:var(--c)}
+.tile.done{background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.m0{grid-column:1/-1}
+.m0 .tile{text-align:center}
+.status{font-size:13px;color:var(--mut);padding:6px 0 0}
+.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.navrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.nav .scroll{display:flex;gap:6px;padding:8px 0;white-space:nowrap;overflow-x:auto;flex:1 1 300px;scrollbar-width:thin}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;background:var(--card)}
+.filt{display:flex;gap:8px;align-items:center;margin-left:auto;font-size:14px;color:var(--mut);min-height:44px;cursor:pointer}
+.nav a.cur{background:var(--ink);color:var(--bg)}
+.nav a.ok::after{content:" ✓"}
+section.mod{scroll-margin-top:64px}
+header .status{color:#aab1bd}
+.next{margin-top:16px;padding:12px 14px;border:1px solid #3a404b;border-radius:10px;background:#1c2027;display:flex;gap:12px;flex-wrap:wrap;align-items:center;max-width:80ch}
+.next b{color:#fff}.next span{color:#d3d8e0;flex:1 1 280px}
+.next button{font:600 14px Inter,sans-serif;background:var(--acc);color:#15181d;border:0;border-radius:6px;padding:10px 14px;cursor:pointer;min-height:44px}
+.dep{font-size:13px;color:var(--mut);padding:0 4px 8px 38px}
+.dep.ok{color:var(--ok)}
+details.bk{margin:20px 0}details.bk summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.bk .row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.bk button{font:600 14px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 14px;cursor:pointer;min-height:44px}
+section.mod{border-top:6px solid var(--c);margin:28px 0;padding-top:16px}
+.mh{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.mh h2{font-size:clamp(24px,3vw,32px)}
+.meta{color:var(--mut);font-size:14px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+h4{margin:16px 0 6px;font-size:13px;color:var(--mut);font-weight:600}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:6px;cursor:pointer}
+ul.chk li label:hover{background:var(--card)}
+ul.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--c);flex:none}
+ul.chk li.on span{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mut) 50%,transparent)}
+.ms label{background:color-mix(in srgb,var(--c) 10%,var(--bg));border-left:4px solid var(--c)}
+.ms span strong{color:var(--c)}
+.when{font-size:12px;color:var(--mut);white-space:nowrap;margin-left:auto;padding-left:8px}
+textarea{width:100%;min-height:180px;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+.saved{font-size:12px;color:var(--mut);height:16px}
+.pct{font:700 18px Archivo,sans-serif;color:var(--c)}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+footer{color:var(--mut);font-size:13px;padding:30px 0 50px}
+.hide-done ul.chk li.on{display:none}
+@media(max-width:900px){.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.nav{position:sticky}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+.vt{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-top:14px}
+.vt button,.ct button{font:600 15px Inter,sans-serif;color:var(--ink);background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;padding:10px 16px;min-height:44px;cursor:pointer}
+.vt button[aria-selected=true]{border-bottom-color:var(--acc)}
+.vt button:focus-visible,.ct button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.ct{display:flex;gap:6px;flex-wrap:wrap;padding:16px 0 4px}
+.ct button{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;margin:0}
+.ct button[aria-selected=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg))}
+#cp{padding:12px 0 40px;max-width:1100px}
+#cp h2{font-size:clamp(24px,3vw,32px)}
+#cp td a{color:var(--ink);font-weight:600}
+.ch{font-size:18px;margin:26px 0 8px}
+.spec{display:grid;grid-template-columns:minmax(110px,1fr) 3fr;gap:0 16px;margin:0}
+.spec dt{font-weight:600;padding:6px 0;border-bottom:1px solid var(--line)}.spec dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--card);padding:1px 5px;border-radius:4px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:8px 0}
+.strip .cap{align-self:center;font-size:12px;color:var(--mut);padding:0 4px}
+.pin{border:2px solid var(--pc);border-radius:8px;padding:6px 8px;min-width:58px;text-align:center;font-weight:700;font-size:14px}
+.pin small{display:block;font-weight:500;font-size:11px;color:var(--mut)}
+.p-v{--pc:light-dark(#c0392b,#ff7d6e)}.p-g{--pc:light-dark(#15181d,#e8eaee)}.p-s{--pc:light-dark(#2f6fd6,#7aa8f5)}.p-a{--pc:var(--ok)}
+.hdr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;max-width:760px}
+.hp{border:2px solid var(--line);border-left:6px solid var(--pc);border-radius:6px;padding:4px 8px;font-size:13px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.hp b{min-width:1.6em}
+.hp.use{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 10%,var(--bg))}
+.hp small{color:var(--mut);flex-basis:100%;padding-left:2em}
+.src{font-size:12px;color:var(--mut);margin-top:24px}
+.warn{border-left:4px solid var(--acc);background:var(--card);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.leg{font-size:13px;color:var(--mut);margin:4px 0}
+#cp ul{padding-left:20px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Tinkering-kursus 2027</h1>
+<p>Kryds af, når et læringsmål, en øvelse eller en milepæl er gennemgået, og skriv noter til hvert modul. Alt gemmes automatisk.</p>
+<div class="big"><div><b id="tot">0%</b><span id="totn">0 af 0 punkter</span></div><div class="bar"><i id="totb" style="width:0"></i></div></div>
+<div class="status" id="st">Henter gemte afkrydsninger …</div>
+<div class="next" id="next"></div>
+</div></header>
+
+<div class="wrap"><div class="vt" role="tablist" aria-label="Visning" id="vt"><button role="tab" id="tab-kursus" data-v="kursus" aria-selected="true" aria-controls="v-kursus">Kursus</button><button role="tab" id="tab-komp" data-v="komp" aria-selected="false" tabindex="-1" aria-controls="v-komp">Komponenter</button></div></div>
+<div id="v-kursus" role="tabpanel" aria-labelledby="tab-kursus">
+<div class="wrap"><div class="tree" id="tree"></div></div>
+
+<nav class="nav"><div class="wrap navrow"><div class="scroll" id="nav"></div><label class="filt"><input type="checkbox" id="hd"> Skjul afkrydsede</label></div></nav>
+
+<main class="wrap" id="mods"></main>
+
+<div class="wrap"><section class="mod" id="mester" style="--c:var(--acc)">
+<div class="mh"><h2>Mesterstykker</h2></div>
+<p class="meta">De afsluttende prøver. Færdigt, når det virker i virkeligheden, ikke kun på skrivebordet.</p>
+<ul class="chk" id="mlist"></ul>
+</section></div>
+
+</div>
+<div id="v-komp" role="tabpanel" aria-labelledby="tab-komp" hidden><div class="wrap"><div class="ct" id="ct" role="tablist" aria-label="Komponenter"></div><div id="cp" role="tabpanel" tabindex="0" aria-label="Komponent"></div></div></div>
+
+<div class="wrap"><details class="bk"><summary>Sikkerhedskopi og gendannelse</summary>
+<p class="meta">Afkrydsninger og noter gemmes i browseren og online. Kopiér en sikkerhedskopi, hvis du selv vil gemme dem et sted, eller indsæt en tidligere kopi for at gendanne.</p>
+<textarea id="bkt" aria-label="Sikkerhedskopi som tekst" style="min-height:120px" placeholder="Sikkerhedskopien vises her. Indsæt en tidligere kopi her for at gendanne."></textarea>
+<div class="row"><button id="bkc">Kopiér sikkerhedskopi</button><button id="bkr">Gendan fra teksten</button></div>
+<p class="meta" id="bks" role="status"></p></details></div>
+
+<footer class="wrap">Kursusbeskrivelsen med ressourcer og udstyrsliste ligger i dokumentet <a href="https://claude.ai/artifact/8H1dLn6PuwZtfFjV7pev9e">Tinkering-kursus for Simon</a>.</footer>
+
+<script>
+{
+const B={el:['Elektronik','var(--el)'],esp:['ESP32 og kode','var(--esp)'],cad:['CAD og 3D-print','var(--cad)'],mek:['Mekanik','var(--mek)'],ai:['Linux og AI','var(--ai)'],rod:['Rod','#6b7280']};
+const M=[
+{id:'m0',n:'M0',t:'Værksted, sikkerhed og arbejdsgang',b:'rod',f:'Fase 1 · jan–feb',tid:'1 uge',g:['indrette en fast arbejdsplads med ventilation, varmefast underlag og orden i komponenterne','forklare de tre største risici på et elektronikværksted: lodderøg, varme og lithiumbatterier','oprette et GitHub-repo med README, projektlog og en pinout-fil','bede Claude Code om kode, der kan testes: board, pins, biblioteker og ét trin ad gangen'],e:['Sortér komponenter i æsker med etiketter, og lav en inventarliste i repoet.','Opret repoet feltsans med mapperne firmware, cad og docs samt en pinout.md.','Skriv en parkeringsliste over idéer, du bevidst ikke starter nu.'],ms:'FeltSans-repoet findes med README, pinout og første logindlæg.'},
+{id:'m1',n:'M1',t:'Kredsløb og måling',hs:1,b:'el',f:'Fase 1 · jan–feb',tid:'1–2 uger',g:['bruge Ohms lov og effektformlen på typiske 3,3 V- og 5 V-kredsløb','dimensionere en spændingsdeler, så ESP32\'ens ADC kan måle en batterispænding','forklare pull-up og pull-down, og hvorfor I2C-bussen kræver pull-ups','måle spænding, strøm, modstand og gennemgang uden at skade måleren eller kredsløbet','finde forsyningsspænding, strømforbrug, I2C-adresse og pinout i et datablad'],e:['Mål 3V3- og 5V-stifterne på ESP32-C6 mod GND med V⎓.','Mål ESP32-C6\'ens strømforbrug i tomgang og under WiFi-sending med USB-strømmåleren.','Byg en spændingsdeler til en LiPo-celle (op til 4,2 V), så spændingen holder sig inden for ADC\'ens måleområde. Sammenlign måling og beregning.','Slå SHT40\'s I2C-adresse og driftsspænding op i databladet.'],eid:['x3v3',0,1,2],ms:'Et strømbudget for FeltSans-boksen i repoet, baseret på målinger, ikke gæt.'},
+{id:'m2',n:'M2',t:'Lodning og forbindelser',b:'el',f:'Fase 1 · jan–feb',tid:'2–3 uger',g:['lodde stiftlister og gennemhulskomponenter med blanke, konkave samlinger og genkende en kold lodning','aflodde med tinsuger og fletning uden at løfte printbaner','splejse og isolere ledninger med krympeflex og trækaflastning','krympe JST-XH- og Dupont-stik, så sensorer kan skiftes uden lodning','flytte et breadboard-kredsløb over på perfboard efter en tegnet plan'],e:['Tjek de loddede stifter på SHT40 og ESP32-C6 med kontinuitetsbippet.','Lod 20 stifter og 10 modstande på perfboard, og inspicér dem med mobilkameraets zoom.','Aflod tre af komponenterne igen.','Lav fem sensorkabler med JST-stik, og test dem med kontinuitetsbippet.'],eid:['xkont',0,1,2],ms:'FeltSans-boksens rygrad på perfboard: ESP32, SHT40 og stik til to sensorer, som stadig virker efter en rystetest.'},
+{id:'m3',n:'M3',t:'ESP32 og værktøjskæde',b:'esp',f:'Fase 1 · jan–feb',tid:'2–3 uger',g:['forklare forskellen på ESP32-C6 Super Mini og ESP32-S3 og vælge den rigtige til et projekt','bygge, uploade og åbne Serial Monitor i VS Code med PlatformIO','læse et boards pinout og undgå strapping-pins og pins, som USB eller flash optager','bruge GPIO, PWM, ADC og interrupts i små testprogrammer, som Claude skriver, og som du kan forklare linje for linje','fejlsøge i en fast rækkefølge: forsyning, ledninger, pins, kode'],e:['Byg fire småprogrammer: blink, knap med interrupt, PWM-dæmpet LED og ADC-læsning af et potentiometer.','Simulér kredsløbet i Wokwi først, og byg det bagefter.','Lav en fejl med vilje (forkert pin), og find den med Serial Monitor og multimeter.'],ms:'FeltSans-firmware v0.1 læser SHT40 og skriver temperatur og luftfugtighed til Serial hvert 10. sekund.'},
+{id:'m4',n:'M4',t:'Sensorer og protokoller',b:'esp',f:'Fase 2 · mar–apr',tid:'3 uger',g:['forklare I2C, SPI, 1-Wire og analog måling, og hvornår man bruger hver','scanne en I2C-bus, løse adressekonflikter og se, når der mangler pull-ups','kalibrere en vejecelle med HX711 mod kendte masser og angive måleusikkerheden','vurdere en sensors nøjagtighed, opløsning og drift ud fra databladet','bruge en logic analyzer til at finde ud af, hvorfor en sensor ikke svarer'],e:['Kobl SHT40, BME280 og BH1750 på samme I2C-bus, og kør en I2C-scanner.','Kalibrér YZC-133-vejecellen med 3–5 kendte masser, og lav en kalibreringskurve.','Log temperatur fra DS18B20, SHT40 og BME280 side om side i et døgn, og forklar forskellene.'],ms:'FeltSans-plantevægten logger vandtab over flere dage, og kalibreringen er dokumenteret i repoet.'},
+{id:'m5',n:'M5',t:'Strøm og batterier',b:'el',f:'Fase 3 · maj–jun',tid:'2–3 uger',g:['vælge mellem USB, LiPo, 18650-celler og AA-batterier ud fra strømbudget og ønsket driftstid','oplade og opbevare en LiPo-celle sikkert med et lademodul med beskyttelseskreds','bruge buck- og boost-konvertere og LDO-regulatorer, og forklare effekttab og spændingsfald','bruge deep sleep og wake-up-timer, så forbruget falder fra milliampere til mikroampere','dimensionere en lille solcelle, der kan holde en logger kørende'],e:['Mål forbruget i aktiv tilstand (mA) og i deep sleep (µA), og find ud af, hvad boardets LED og regulator bruger.','Beregn driftstiden på et batteri ved måleintervaller på 1, 5 og 15 minutter.','Log batterispændingen gennem spændingsdeleren fra M1 i en uge.'],ms:'FeltSans-loggeren kører en uge på batteri og skriver målinger med tidsstempel fra DS3231-uret til SD-kortet.'},
+{id:'m6',n:'M6',t:'3D-print som værktøj',b:'cad',f:'Fase 2 · mar–apr',tid:'2 uger',g:['kalibrere første lag, flow og temperatur på skolens printer','vælge materiale: PLA, PETG, TPU eller ASA','orientere en del efter styrke, overhæng og mindst mulig support','forklare, hvorfor lagene er printets svage retning, og vælge vægtykkelse og infill efter belastning','måle de tolerancer, skolens printer faktisk giver for huller, aksler og presning'],e:['Print en tolerancetest med huller og tapper i trin, og notér de mål, der passer.','Print den samme krog liggende og stående, og belast begge til brud.','Skriv en side i repoet med skolens printerindstillinger og dine tolerancer.'],ms:'Et testkabinet til FeltSans-rygraden fra M2, printet uden support.'},
+{id:'m7',n:'M7',t:'Parametrisk CAD',b:'cad',f:'Fase 2 · mar–apr',tid:'3–4 uger',g:['tegne fuldt definerede skitser med constraints og mål','bygge dele med parametre, så et kabinet kan ændres via én værdi','samle printplade, kabinet og låg i en assembly og tjekke for kollisioner','designe til heat-set inserts, snap-fits, kabelgennemføringer og pakninger mod regn','eksportere STEP og STL og gemme CAD-filerne i repoet'],e:['Tegn et beslag til ESP32-boardet ud fra dine egne skydelære-mål.','Gør FeltSans-kabinettet parametrisk, så samme model kan laves i to størrelser.','Tegn en sensorholder med snap-fit.'],ms:'FeltSans-kabinet v1 med heat-set inserts, sensorstik i siden og plads til batteri.'},
+{id:'m8',n:'M8',t:'Mekanik og bevægelse',hs:1,b:'mek',f:'Fase 3 · maj–jun',tid:'2–3 uger',g:['omsætte et servomoment til kraft gennem en arm og et led','designe printbare tandhjul, kamme og stangforbindelser med den ønskede gearing','bruge kuglelejer, aksler og bøsninger, så bevægelige dele ikke slides eller kører skævt','bruge fjedre til at lagre energi, fx i en affyringsmekanisme','vælge mellem bælte, kæde og tandhjul til et drivsystem'],e:['Mål SG90\'ens reelle kraft med vejecellen fra M4 ved tre armlængder.','Print et tandhjulspar med gearing 3:1, og mål sløret.','Byg en fjederaffyring, og mål rækkevidden ved tre fjederspændinger. Brug sikkerhedsbriller.'],ms:'Tank turret-tårnet drejer på én SG90 og har en fjederdrevet affyring, der kan lades manuelt.'},
+{id:'m9',n:'M9',t:'Aktuatorer og drivere',b:'mek',f:'Fase 4 · aug–okt',tid:'3 uger',g:['styre servoer med PWM og give dem egen strømforsyning','tænde en pumpe eller motor med en logic-level MOSFET og en flyback-diode','køre DC-motorer begge veje med en H-bro-motordriver','dæmpe spændingsfald med kondensatorer, når motorer starter','få Claude til at skrive en tilstandsmaskine for lade, sigte og affyre, og teste den'],e:['Kør fem SG90\'er samtidig uden brown-out, og mål strømspidserne.','Byg den automatiske vanding med MOSFET og 5 V-pumpe.','Kør to DC-motorer frem, tilbage og i drej via en H-bro.'],ms:'Tank turret v1 på et printet chassis: kører, drejer tårnet og affyrer på kommando fra knapper.'},
+{id:'m10',n:'M10',t:'Netværk og data',b:'esp',f:'Fase 4 · aug–okt',tid:'3 uger',g:['forbinde ESP32 til WiFi og håndtere, at forbindelsen falder ud','sende målinger via MQTT eller HTTP til en database og vise dem på en hjemmeside','gemme målinger på SD-kort og sende dem senere, når der ikke er net','opdatere firmware trådløst (OTA)','bruge ESP-NOW mellem to ESP32\'er uden router','holde adgangskoder og API-nøgler ude af et offentligt repo'],e:['Send SHT40-data til en gratis MQTT-broker, og se dem live.','Sluk routeren i en time, og tjek, at ingen målinger går tabt.','Lad to ESP32\'er sende beskeder til hinanden med ESP-NOW.'],ms:'FeltSans-data vises på en simpel side på smbi.dk, hvor elever kan hente en CSV-fil.'},
+{id:'m11',n:'M11',t:'PCB og robusthed',b:'el',f:'Fase 4 · aug–okt',tid:'4 uger',g:['tegne diagram og printudlæg i KiCad ud fra dit perfboard-kredsløb','placere afkoblingskondensatorer, brede strømbaner og testpunkter','tjekke Gerber-filerne og bestille printplader','lodde enkle SMD-komponenter i 0805-størrelse','beskytte elektronikken mod fugt og hårdhændede elever','skrive en kort vejledning, så en kollega kan bruge boksen uden dig'],e:['Tegn FeltSans-rygraden i KiCad, og bestil fem prototypeprint.','Lod et print med SMD-modstande og -kondensatorer.','Lad en kollega bruge en FeltSans-boks i en time efter vejledningen.'],ms:'FeltSans v1 som klassesæt: fem bokse med eget print, kabinet og vejledning.'},
+{id:'m12',n:'M12',t:'Raspberry Pi, lyd og AI',b:'ai',f:'Fase 5 · nov–dec',tid:'4 uger',g:['styre din Pi 5 uden skærm via SSH og starte tjenester ved boot','forklare forskellen på en mikrocontroller og en mikrocomputer','optage lyd med en I2S- eller USB-mikrofon og vurdere kvaliteten','transskribere lyd lokalt med Whisper eller via en API og få Claude til at skrive referatet','tænke privatliv og GDPR ind, når du optager andre mennesker'],e:['Sæt Pi\'en op som filserver, og få en tjeneste til at starte automatisk.','Optag den samme mødetest med to forskellige mikrofoner, og sammenlign transskriptionerne.','Byg kæden optag, transskribér, referat, så resultatet lander i en mappe.'],ms:'En AI-optager-prototype, der optager et møde og leverer et referat.'}];
+const MS=[['ms-feltsans','FeltSans v1','Fem bokse bruges i en rigtig time i biologi eller naturgeografi','M2–M5, M7, M10, M11','November 2027',['m2','m3','m4','m5','m7','m10','m11']],['ms-tank1','Tank turret v1','Én tank kører, sigter og affyrer tændstikker på kommando','M7–M9','September 2027',['m7','m8','m9']],['ms-tank2','Tank turret v2','To tanks skyder på hinanden og registrerer et fysisk træf','M10','Valgfrit',['m10']],['ms-ai','AI-optager','Optager et lærermøde og leverer et brugbart referat','M5, M10, M12','December 2027',['m5','m10','m12']]];
+
+const items=m=>[...m.g.map((x,i)=>[m.id+'-g'+i,x]),...m.e.map((x,i)=>[m.id+'-e'+(m.eid?m.eid[i]:i),x]),[m.id+'-ms',m.ms]];
+const S={done:{},notes:{},pend:{},npend:{}};
+const FIN={};
+const VALID=new Set([...M.flatMap(m=>items(m).map(x=>x[0])),...MS.map(x=>x[0])]);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{if(!t)return'';const d=new Date(t);return d.toLocaleDateString('da-DK',{day:'numeric',month:'short'})};
+
+const li=([id,txt],ms)=>`<li class="${ms?'ms':''}" data-id="${id}"><label><input type="checkbox" data-id="${id}"><span>${esc(txt)}</span><small class="when"></small></label></li>`;
+
+$('#mods').innerHTML=M.map(m=>{const [bn,c]=B[m.b];return `<section class="mod" id="${m.id}" style="--c:${c}">
+<div class="mh"><h2>${m.n} · ${esc(m.t)}${m.hs?' <small style="font-size:15px;color:var(--mut)">hurtigspor</small>':''}</h2><span class="pct" data-p="${m.id}"></span></div>
+<p class="meta">${bn} · ${m.f} · ${m.tid}</p>
+<div class="grid"><div>
+<h4>Læringsmål – du kan</h4><ul class="chk">${m.g.map((x,i)=>li([m.id+'-g'+i,x])).join('')}</ul>
+<h4>Øvelser</h4><ul class="chk">${m.e.map((x,i)=>li([m.id+'-e'+(m.eid?m.eid[i]:i),x])).join('')}</ul>
+<h4>Milepæl</h4><ul class="chk">${li([m.id+'-ms',m.ms],1)}</ul>
+</div><div><h4><label for="n-${m.id}">Noter</label></h4><textarea id="n-${m.id}" data-n="${m.id}" placeholder="Målinger, fejl, links, spørgsmål til næste gang …"></textarea><div class="saved" data-s="${m.id}"></div></div></div></section>`}).join('');
+
+$('#mlist').innerHTML=MS.map(([id,t,d,k,w])=>li([id,`${t}: ${d} (kræver ${k} · mål: ${w})`],1).replace('</label></li>',`</label><div class="dep" data-dep="${id}"></div></li>`)).join('');
+
+const cols=['el','esp','cad','mek','ai'];
+$('#tree').innerHTML=`<div class="col m0" style="--c:#6b7280">${tile(M[0])}</div>`+cols.map(b=>`<div class="col" style="--c:${B[b][1]}"><h3>${B[b][0]}</h3>${M.filter(m=>m.b===b).map(tile).join('')}</div>`).join('');
+function tile(m){return `<button class="tile" data-go="${m.id}"><strong>${m.n} ${esc(m.t)}</strong><small data-tc="${m.id}"></small><div class="pb"><i data-tb="${m.id}" style="width:0"></i></div></button>`}
+$('#nav').innerHTML=M.map(m=>`<a href="#${m.id}" data-nv="${m.id}">${m.n}</a>`).join('')+'<a href="#mester">Mesterstykker</a>';
+
+function render(){
+ let all=0,dn=0;
+ for(const m of M){const it=items(m);const d=it.filter(([id])=>S.done[id]).length;all+=it.length;dn+=d;
+  const p=Math.round(d/it.length*100);
+  document.querySelector(`[data-tc="${m.id}"]`).textContent=`${d}/${it.length} · ${m.f.split(' · ')[0]}`;
+  document.querySelector(`[data-tb="${m.id}"]`).style.width=p+'%';
+  document.querySelector(`[data-go="${m.id}"]`).classList.toggle('done',p===100);
+  document.querySelector(`[data-p="${m.id}"]`).textContent=p===100?'✓ færdig':p+'%';FIN[m.id]=p===100;
+  const nv=document.querySelector(`[data-nv="${m.id}"]`);if(nv)nv.classList.toggle('ok',p===100);}
+ for(const [id,,,,,dp] of MS){all++;if(S.done[id])dn++;const el=document.querySelector(`[data-dep="${id}"]`);const mis=dp.filter(x=>!FIN[x]);el.textContent=mis.length?`Moduler færdige: ${dp.length-mis.length} af ${dp.length}. Mangler ${mis.map(x=>x.toUpperCase()).join(', ')}.`:'Alle de nødvendige moduler er færdige. Klar til prøven.';el.classList.toggle('ok',!mis.length)}
+ renderNext();
+ $('#tot').textContent=Math.round(dn/all*100)+'%';$('#totn').textContent=`${dn} af ${all} punkter`;$('#totb').style.width=(dn/all*100)+'%';
+ for(const cb of document.querySelectorAll('input[type=checkbox][data-id]')){const v=S.done[cb.dataset.id];cb.checked=!!v;const l=cb.closest('li');l.classList.toggle('on',!!v);l.querySelector('.when').textContent=v?fmt(v.at):''}
+ for(const ta of document.querySelectorAll('textarea[data-n]')){if(document.activeElement!==ta&&!ta.dataset.dirty)ta.value=S.notes[ta.dataset.n]||''}
+}
+
+let db=null,seeded=false;
+function renderNext(){const el=$('#next');
+ for(const m of M){const it=items(m).find(([id])=>!S.done[id]);if(it){el.innerHTML=`<span><b>Næste skridt · ${m.n} ${esc(m.t)}</b><br>${esc(it[1])}</span><button data-go="${m.id}">Gå til modulet</button>`;return}}
+ el.innerHTML='<span><b>Alle moduler er færdige.</b> Tjek mesterstykkerne nederst.</span><button data-go="mester">Gå til mesterstykkerne</button>'}
+const LS='tinker-kursus-v1';
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(S.done,j.done||{});Object.assign(S.notes,j.notes||{});Object.assign(S.pend,j.pend||{});Object.assign(S.npend,j.npend||{})}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+
+const tm=()=>new Date().toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'});
+async function push(id){if(!db)return;const mode=S.pend[id];try{if(mode==='set'&&S.done[id])await db.doc('items/'+id).set({done:true,at:S.done[id].at});else await db.doc('items/'+id).delete();if(S.pend[id]===mode){delete S.pend[id];saveLocal()}}catch(err){$('#st').textContent='Kunne ikke gemme online. Ændringen er gemt i denne browser og sendes, næste gang online-lagringen svarer.'}}
+async function pushNote(k){const s=document.querySelector(`[data-s="${k}"]`);const txt=S.notes[k]||'';
+ if(!db){if(s)s.textContent='Gemt i denne browser';return}
+ try{await db.doc('notes/'+k).set({text:txt,at:Date.now()});if((S.notes[k]||'')===txt){delete S.npend[k];saveLocal()}if(s)s.textContent='Gemt '+tm()}catch(err){if(s)s.textContent='Kun gemt i denne browser'}}
+document.addEventListener('change',async e=>{const cb=e.target;if(cb.id==='hd'){document.body.classList.toggle('hide-done',cb.checked);return}
+ const id=cb.dataset.id;if(!id)return;
+ if(cb.checked)S.done[id]={done:true,at:Date.now()};else delete S.done[id];S.pend[id]=cb.checked?'set':'del';render();saveLocal();
+ push(id)});
+
+const timers={};
+document.addEventListener('input',e=>{const ta=e.target;const k=ta.dataset.n;if(!k)return;ta.dataset.dirty=1;S.notes[k]=ta.value;S.npend[k]=1;saveLocal();
+ const s=document.querySelector(`[data-s="${k}"]`);s.textContent='Gemmer …';clearTimeout(timers[k]);
+ timers[k]=setTimeout(async()=>{await pushNote(k);delete ta.dataset.dirty},800)});
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)document.getElementById(t.dataset.go).scrollIntoView({behavior:'smooth'})});
+
+$('#bkc').onclick=async()=>{const t=JSON.stringify({v:1,done:S.done,notes:S.notes},null,1);const ta=$('#bkt');ta.value=t;ta.select();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}$('#bks').textContent=ok?'Kopieret til udklipsholderen.':'Markér teksten ovenfor og kopiér den selv.'};
+let armed=0;
+$('#bkr').onclick=()=>{let j;try{j=JSON.parse($('#bkt').value)}catch(e){j=null}
+ if(!j||typeof j!=='object'||typeof j.done!=='object'||!j.done){$('#bks').textContent='Teksten er ikke en gyldig sikkerhedskopi.';return}
+ if(!armed){armed=1;$('#bkr').textContent='Klik igen for at erstatte alt nuværende';$('#bks').textContent='Det erstatter dine nuværende afkrydsninger og noter.';return}
+ armed=0;$('#bkr').textContent='Gendan fra teksten';
+ const nd={};for(const id in j.done)if(VALID.has(id)&&j.done[id])nd[id]={done:true,at:+j.done[id].at||Date.now()};
+ for(const id of new Set([...Object.keys(S.done),...Object.keys(nd)]))S.pend[id]=nd[id]?'set':'del';
+ for(const k in S.done)delete S.done[k];Object.assign(S.done,nd);
+ for(const m of M){const t=(j.notes&&typeof j.notes[m.id]==='string')?j.notes[m.id]:'';if(t!==(S.notes[m.id]||'')){S.notes[m.id]=t;S.npend[m.id]=1}}
+ saveLocal();render();for(const id in S.pend)push(id);for(const k in S.npend)pushNote(k);
+ $('#bks').textContent='Gendannet.'};
+
+loadLocal();render();
+try{const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('.nav a.cur').forEach(a=>a.classList.remove('cur'));const a=document.querySelector(`.nav a[href="#${e.target.id}"]`);if(a){a.classList.add('cur');a.scrollIntoView({block:'nearest',inline:'nearest'})}}},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('section.mod').forEach(s=>io.observe(s))}catch(e){}
+
+(async()=>{
+ const to=setTimeout(()=>{$('#st').textContent='Online-lagring svarer ikke. Afkrydsninger gemmes i denne browser.'},10000);
+ try{db=window.claude&&await window.claude.use('db')}catch(e){db=null}
+ if(!db){clearTimeout(to);$('#st').textContent='Afkrydsninger gemmes kun i denne browser.';return}
+ db.collection('items').onSnapshot(sn=>{clearTimeout(to);if(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length)return;
+  const on={};for(const d of sn.docs){const v=d.data();if(v.done)on[d.id]={done:true,at:v.at}}
+  if(!sn.docs.length&&!seeded){for(const k in S.done)if(!S.pend[k])S.pend[k]='set'}
+  seeded=true;
+  for(const k in S.pend){if(S.pend[k]==='set'&&S.done[k])on[k]=S.done[k];else delete on[k]}
+  for(const k in S.done)delete S.done[k];Object.assign(S.done,on);saveLocal();
+  for(const k in S.pend)push(k);
+  $('#st').textContent='Gemmes online, så det følger med på alle dine enheder.';render()},()=>{$('#st').textContent='Kunne ikke hente online. Viser det, der er gemt i denne browser.'});
+ db.collection('notes').onSnapshot(sn=>{const on={};for(const d of sn.docs)on[d.id]=d.data().text||'';
+  for(const m of M){const k=m.id;if(S.npend[k]||(!(k in on)&&S.notes[k]))pushNote(k);else if(k in on)S.notes[k]=on[k]}
+  saveLocal();render()},()=>{});
+})();
+}
+</script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/‹(.+?)›/g,'<code>$1</code>');
+const TL={v:'Strøm',g:'GND',s:'Signal',a:'Analog'};
+const PL='Ben-numre på modulet skal altid tjekkes mod silketrykket på det konkrete print: rækkefølgen varierer mellem fabrikanter.';
+const C=[
+{id:'oversigt',n:'Oversigt',ov:1},
+{id:'esp',n:'ESP32-C6 Super Mini',ant:'3 stk.',kat:'Mikrocontroller',
+ f:`Hjernen på hver enhed. Den læser sensorerne, regner målingerne om og sender dem til Pi'en over WiFi eller USB. Der bruges tre bræt: plantevægten, temperaturboardet og mini-klimastationen. Super Mini har ingen faste SDA- og SCL-ben, så I²C lægges på ben 6 og 7 i koden (‹Wire.begin(6, 7);›).`,
+ spec:[['Chip','ESP32-C6 (RISC-V-processor)'],['Radio','WiFi 6 (kun 2,4 GHz), Bluetooth LE 5, Zigbee/Thread. Produkttekstens «dual-band» og «analog udgang» passer ikke.'],['Flash','4 MB'],['Logikniveau','3,3 V. 5 V på et ben kan ødelægge chippen.'],['Strøm','USB-C (5 V). 5V-benet fører USB-spændingen videre.'],['ADC','12 bit, kun på GPIO 0–6 (ADC1)'],['Indbygget','RGB-LED på GPIO 8, LED på GPIO 15, BOOT-knap på GPIO 9, RESET-knap'],['Seriel og USB','GPIO 16 (TX) og 17 (RX). GPIO 12 og 13 er USB. Lad dem være i fred.']],
+ tables:[
+ {t:'Ben (set som pinout-tegningen)',cols:['Ben','Funktion','Type','Bruges til'],rows:[
+ ['GPIO 0','ADC1_CH0','Sikker','Forslag: jordfugt A'],['GPIO 1','ADC1_CH1','Sikker','Forslag: jordfugt B'],['GPIO 2','ADC1_CH2','Sikker','Forslag: DS18B20-data (temperaturboard)'],['GPIO 3','ADC1_CH3','Sikker','Fri'],
+ ['GPIO 4','ADC1_CH4, MTMS','Forsigtig (strapping)','Fri, men undgå hvis muligt'],['GPIO 5','ADC1_CH5, MTDI','Forsigtig (strapping)','Fri, men undgå hvis muligt'],
+ ['GPIO 6','ADC1_CH6, MTCK','Forsigtig','I²C SDA (fastlagt)'],['GPIO 7','MTDO','Forsigtig','I²C SCL (fastlagt)'],
+ ['GPIO 8','RGB-LED, ROM-log','Forsigtig (strapping)','Indbygget RGB-LED'],['GPIO 9','BOOT','Forsigtig (strapping)','BOOT-knap. Hold nede ved opstart for at flashe.'],
+ ['GPIO 12 / 13','USB D− / D+','USB','USB-C-stikket'],['GPIO 14','Almindeligt ben','Sikker','Forslag: HX711 B, SCK'],['GPIO 15','JTAG_SEL, LED','Forsigtig (strapping)','Indbygget LED'],
+ ['GPIO 16 / 17','U0TXD / U0RXD','Seriel','Seriel fejlfinding'],['GPIO 18','FSPICS2','Sikker','Forslag: HX711 A, DT'],['GPIO 19','FSPICS3','Sikker','Forslag: HX711 A, SCK'],['GPIO 20','FSPICS4','Sikker','Forslag: HX711 B, DT'],
+ ['GPIO 21, 22, 23','Bundpuder','Sikker','Fri (sidder på undersiden)'],['3V3 / 5V / GND','Strøm','Strøm','3V3 til alle sensorer. 5V kun til strøm, aldrig til signaler.'],['B+ / B−','Batteripuder','Strøm','Ikke i brug i fase 1. Tjek brættets lader, før et batteri kobles på.']]},
+ {t:'Benplan pr. enhed',p:'Kun I²C-benene er fastlagt i firmwaren. Resten er mine forslag blandt de sikre ben og er ikke besluttet i repoet endnu: du bestemmer benene, når koden skrives. Plantevægten bruger ca. 8 ben.',cols:['Enhed','Signal','Ben','Status'],rows:[
+ ['Plantevægt','I²C SDA / SCL (SHT40, BMP280, OLED)','6 / 7','Fastlagt'],['Plantevægt','HX711 A (potte med plante): DT / SCK','18 / 19','Forslag'],['Plantevægt','HX711 B (kontrolpotte): DT / SCK','20 / 14','Forslag'],['Plantevægt','Jordfugt A / B (analog)','0 / 1','Forslag'],
+ ['Temperaturboard','DS18B20-data (alle tre prober på samme ben) + 5 kΩ til 3V3','2','Forslag'],['Mini-klimastation','I²C SDA / SCL (SHT40, BMP280)','6 / 7','Fastlagt']]}],
+ notes:['Den fulde pinout ligger i repoet: ‹docs/esp32-c6-super-mini-pinout.pdf›.','ADC-måling af jordfugt kræver et ADC1-ben (GPIO 0–6). Brug de sikre ben 0–3 først.'],
+ src:'docs/beholdning.md, docs/indkob.md, docs/esp32-c6-super-mini-pinout.pdf, firmware/feltsans/feltsans.ino'},
+{id:'celle',n:'Vejecelle YZC-133',ant:'2 stk.',kat:'Sensor (vægt)',
+ f:`En metalbjælke, der bøjer en my under vægt. Fire målestrimler i cellen ændrer modstand, og det giver et meget lille elektrisk signal, som HX711 forstærker. Hver pottevægt har én celle.`,
+ spec:[['Kapacitet','10 kg, bjælketype (stangtype)'],['Gevind','M4 i den ene ende, M5 i den anden. Monteres som udkraget bjælke: fast i den ene ende, platform i den anden.'],['Ledninger','4 (fuld bro): to til forsyning og to til signal'],['Retning','Pilen på cellen skal pege i belastningens retning'],['Overbelastning','Tjek databladet, og overbelast ikke cellen'],['Opløsning','Under 1 g med HX711 (24 bit)'],['Afdrift','Billigt mærke. Kør en afdriftstest: en sten på hver vægt i et døgn, før første forsøg.']],
+ strip:['Ledninger (almindelige farver)',['Rød','v','E+'],['Sort','g','E−'],['Hvid','s','A−'],['Grøn','s','A+']],
+ tables:[{t:'Kobling til HX711',cols:['Ledning','Funktion','Kobles til HX711','Note'],rows:[['Rød','Forsyning (+)','E+',''],['Sort','Forsyning (−)','E−',''],['Hvid','Signal (−)','A−',''],['Grøn','Signal (+)','A+','Falder vægten, når du lægger noget på, så byt A+ og A−.']]}],
+ notes:['Ledningsfarverne er de mest almindelige. Tjek med cellens datablad og et multimeter, hvis noget ikke passer.','Boltbehov (fra beholdningen): 4 × M5 × 20 og 4 × M4 × 20 cylinderskruer (DIN 912) til de to celler.'],
+ src:'docs/beholdning.md, docs/plan.md, hardware/plantevaegt'},
+{id:'hx711',n:'HX711',ant:'2 stk.',kat:'Vægtforstærker',
+ f:`Forstærker vejecellens svage signal og omsætter det til et 24-bit tal, som ESP32'en læser over to almindelige ben: ét til data (DT) og ét til takt (SCK). Det er ikke I²C, så hver HX711 bruger sine egne to ben.`,
+ spec:[['Opløsning','24 bit'],['Kanaler','A (gain 128 eller 64) og B (gain 32). Vi bruger kun kanal A.'],['Målehastighed','10 målinger i sekundet som standard, 80 mulig på de fleste moduler'],['Forsyning','2,6–5,5 V. Kører fint på 3,3 V fra ESP32′en.'],['Bibliotek','Arduino-biblioteket ‹HX711›'],['Alternativ','NAU7802: mindre støj, men dyrere og kræver I²C-omskifter. Afdriftstesten afgør, om det er nødvendigt.']],
+ strip:['Vejecellens side',['E+','v'],['E−','g'],['A−','s'],['A+','s'],['B−','s'],['B+','s'],'ESP32′ens side',['GND','g'],['DT','s'],['SCK','s'],['VCC','v']],
+ tables:[{t:'Ben og kobling',cols:['Ben','Funktion','Kobles til','Note'],rows:[
+ ['E+','Forsyning til cellen (+)','Cellens røde ledning',''],['E−','Forsyning til cellen (−)','Cellens sorte ledning',''],['A−','Signal fra kanal A (−)','Cellens hvide ledning',''],['A+','Signal fra kanal A (+)','Cellens grønne ledning',''],
+ ['B−, B+','Kanal B','Ubrugt','Lad være at forbinde'],['GND','Stel','ESP32 GND',''],['DT','Data (DOUT)','ESP32 GPIO','Forslag: 18 (vægt A) og 20 (vægt B)'],['SCK','Takt','ESP32 GPIO','Forslag: 19 (vægt A) og 14 (vægt B)'],['VCC','Forsyning','ESP32 3V3','Ikke 5 V']]}],
+ notes:['Silketrykket på modulet viser E+, E−, A−, A+, B−, B+ og GND, DT, SCK, VCC. Brættet er grønt med 10 løse ben.','Kalibrér hver vægt med 3–5 kendte masser og lav en kalibreringskurve.'],
+ src:'docs/beholdning.md, docs/plan.md, docs/indkob.md'},
+{id:'sht40',n:'SHT40',ant:'2 stk.',kat:'Sensor (luft)',
+ f:`Måler lufttemperatur og relativ luftfugtighed. Sidder på plantevægten og på mini-klimastationen og er den hurtige af de to temperatursensorer til luft. Sammen med BMP280 giver den luftens tilstand.`,
+ spec:[['Grænseflade','I²C, adresse 0x44'],['Forsyning','3,3 V (chippen tåler 1,08–3,6 V)'],['Nøjagtighed','Typisk ca. ±0,2 °C og ±1,8 % relativ fugt'],['Bibliotek','Arduino: ‹Adafruit SHT4x Library›. Pi: ‹adafruit-circuitpython-sht4x›'],['Hastighed','Hurtigere end DS18B20 i luft, hvor proben i metalspidsen bruger et minut eller to']],
+ strip:[['VCC','v'],['GND','g'],['SCL','s'],['SDA','s']],
+ tables:[{t:'Kobling',cols:['Ben','Funktion','ESP32-C6','Raspberry Pi 5'],rows:[['VCC','Forsyning','3V3','Ben 1 (3,3 V)'],['GND','Stel','GND','Ben 6'],['SCL','I²C-takt','GPIO 7','Ben 5 (GPIO 3)'],['SDA','I²C-data','GPIO 6','Ben 3 (GPIO 2)']]}],
+ notes:['Opbygning 4. december 2026: SHT40 og OLED sidder begge på ben 6 og 7. Adresserne kolliderer ikke.','Printet er identificeret ud fra et foto og ikke bekræftet: vend det om og tjek teksten. '+PL],
+ src:'docs/beholdning.md, docs/pi-kom-i-gang.md, firmware/feltsans/feltsans.ino'},
+{id:'bmp280',n:'BMP280',ant:'2 stk.',kat:'Sensor (lufttryk)',
+ f:`Måler lufttryk og temperatur. Trykket bruges til vejret og til at korrigere målinger. Den har ingen fugtmåler: silketrykket «E/P 280» betyder bare, at printet også kan bruges til en BME280.`,
+ spec:[['Grænseflade','I²C, adresse 0x76 (SDO til GND) eller 0x77 (SDO til 3V3)'],['Chip-ID','Register 0xD0 giver 0x58 for BMP280 (0x60 ville være BME280)'],['Forsyning','3,3 V, ikke 5 V'],['Måleområde','Ca. 300–1100 hPa'],['Bibliotek','Arduino: ‹Adafruit BMP280 Library›. Pi: ‹adafruit-circuitpython-bmp280›']],
+ strip:[['VCC','v'],['GND','g'],['SCL','s'],['SDA','s'],['CSB','s'],['SDO','s']],
+ tables:[{t:'Kobling',cols:['Ben','Funktion','ESP32-C6','Raspberry Pi 5'],rows:[['VCC','Forsyning','3V3','Ben 1 (3,3 V)'],['GND','Stel','GND','Ben 6'],['SCL','I²C-takt','GPIO 7','Ben 5 (GPIO 3)'],['SDA','I²C-data','GPIO 6','Ben 3 (GPIO 2)'],['CSB','Vælger I²C','3V3','3,3 V'],['SDO (trykt «SDD»)','Adressevalg','GND (adresse 0x76)','GND. Lad den ikke hænge løst.']]}],
+ notes:['Der er bestilt BMP280, ikke BME280. Tjek chip-ID først, hvis målingerne er mærkelige.',PL],
+ src:'docs/beholdning.md, firmware/feltsans/feltsans.ino'},
+{id:'oled',n:'OLED 0,96″',ant:'1 stk.',kat:'Skærm',
+ f:`Lille 128 × 64-punkts skærm, der viser de aktuelle målinger på plantevægten. Deler I²C-ledningerne med SHT40 og BMP280.`,
+ spec:[['Chip','SSD1306 (kan være SH1106 på nogle moduler)'],['Grænseflade','I²C, adresse 0x3C (eller 0x3D)'],['Forsyning','Giv den 3,3 V, selvom den måske står som 3,3–5 V'],['Bibliotek','Arduino: ‹Adafruit SSD1306› og ‹Adafruit GFX›. Pi: ‹luma.oled›'],['Farve','Blå']],
+ strip:[['GND','g'],['VCC','v'],['SCL','s'],['SDA','s']],
+ tables:[{t:'Kobling',cols:['Ben','Funktion','ESP32-C6','Raspberry Pi 5'],rows:[['GND','Stel','GND','Ben 6'],['VCC','Forsyning','3V3','Ben 1 (3,3 V)'],['SCL','I²C-takt','GPIO 7','Ben 5 (GPIO 3)'],['SDA','I²C-data','GPIO 6','Ben 3 (GPIO 2)']]}],
+ notes:['Er skærmen helt sort på Pi′en, så prøv ‹sh1106› i stedet for ‹ssd1306›. Er der intet at se, er SDA og SCL ofte byttet om.','Skærmens ben skal pege mod bagsiden i det printede låg (se ‹hardware/plantevaegt-kasse›). '+PL],
+ src:'docs/beholdning.md, docs/pi-kom-i-gang.md, firmware/feltsans/feltsans.ino'},
+{id:'jord',n:'Jordfugtsensor',ant:'2 stk.',kat:'Sensor (jord)',
+ f:`En pind, der måler, hvor våd jorden er, uden at metallet er i kontakt med vandet. Den giver en analog spænding, som ESP32′en læser med sin ADC. Kalibreres mod vægten, så man kan omsætte tallet til gram vand.`,
+ spec:[['Type','Kapacitiv (modstår rust bedre end en modstandssensor)'],['Udgang','Analog spænding. Tør jord giver typisk højere spænding end våd jord.'],['Forsyning','Typisk 3,3–5,5 V. Brug 3,3 V, så udgangen holder sig inden for ADC′ens område.'],['Kalibrering','Lav et nulpunkt i luft og et fuldt vådt punkt i vand, og kalibrér mod vægten'],['Pi','Kan ikke læses direkte af Pi′en, som ingen analoge indgange har. Brug ESP32′en eller en ADS1115.']],
+ strip:[['GND','g'],['VCC','v'],['AOUT','a']],
+ tables:[{t:'Kobling',cols:['Ben','Funktion','ESP32-C6','Note'],rows:[['GND','Stel','GND',''],['VCC','Forsyning','3V3',''],['AOUT','Analog udgang','GPIO 0 (potte A) og GPIO 1 (potte B), forslag','Skal sidde på et ADC1-ben (GPIO 0–6)']]}],
+ notes:['Stik ikke sensoren dybere end markeringen. Elektronikken ovenfor må ikke blive våd.',PL],
+ src:'docs/beholdning.md, docs/plan.md, docs/pi-kom-i-gang.md'},
+{id:'ds18',n:'DS18B20, 3 m',ant:'3 stk.',kat:'Sensor (temperatur)',
+ f:`Vandtæt temperaturprobe på 3 m ledning, der kan stikkes i jord eller vand. Bruger 1-Wire: alle tre prober deler samme tre ledninger, og hver har sit eget 64-bit-nummer. Bruges på temperaturboardet til jord i begge potter og luften ved siden af.`,
+ spec:[['Grænseflade','1-Wire (én datalinje), unikt 64-bit-ID pr. probe'],['Forsyning','3,0–5,5 V'],['Måleområde','−55 til +125 °C, ca. ±0,5 °C i det almindelige område'],['Opløsning','9–12 bit. 12 bit giver 0,0625 °C og tager ca. 750 ms.'],['Svartid','Proben sidder i en metalspids og reagerer langsomt: et minut eller to i luft'],['Bibliotek','Arduino: ‹OneWire› og ‹DallasTemperature›. Pi: mapper der starter med ‹28-› i ‹/sys/bus/w1/devices/›']],
+ strip:[['Rød','v','VDD'],['Sort','g','GND'],['Gul','s','DATA']],
+ tables:[{t:'Kobling',cols:['Ledning','Funktion','ESP32-C6','Raspberry Pi 5'],rows:[['Rød','VDD (forsyning)','3V3','Ben 1 (3,3 V)'],['Sort','GND','GND','Ben 9'],['Gul','Data','GPIO 2 (forslag)','Ben 7 (GPIO 4)']]}],
+ notes:['Pull-up: sæt de to 10 kΩ-modstande parallelt (= 5 kΩ) mellem den gule og den røde ledning. Alle tre prober kan sidde på de samme tre ben.','Har du ingen ‹28-›-mapper på Pi′en: 1-Wire er ikke slået til, pull-up-modstanden mangler, eller den gule ledning sidder ikke på ben 7.','Proberne er isolerede, men samlinger og stik er ikke vandtætte.'],
+ src:'docs/beholdning.md, docs/pi-kom-i-gang.md, docs/indkob.md'},
+{id:'pi',n:'Raspberry Pi 5',ant:'1 stk.',kat:'Gateway (lille Linux-computer)',
+ f:`Samler data fra ESP32-brættene, gemmer dem i en database, viser grafer og sender dem online. Pi′en kan også have sensorer direkte på GPIO-benene, men har ingen analoge indgange.`,
+ spec:[['Model','Raspberry Pi 5, 4 GB'],['Forbindelser','2 × USB 3.0, 2 × USB 2.0, Gigabit-netværk, WiFi, Bluetooth, 2 × micro-HDMI'],['Strøm','Officiel 27 W USB-C-forsyning, 5 V 5 A. En almindelig USB-lader er ikke nok.'],['Lager','microSD 64 GB (A1), som vi har i forvejen. Styresystemet lægges på med Raspberry Pi Imager.'],['Ur','RTC-batteri, så tiden holder ved strømsvigt'],['Kabinet','Officielt Pi 5-kabinet med blæser. Låget skal af for at komme til GPIO-benene.']],
+ pi:1,
+ tables:[{t:'Ben vi bruger',cols:['Ben','Navn','Bruges til'],rows:[['1','3,3 V','Strøm til sensorerne'],['3','GPIO 2 / SDA','I²C-data'],['5','GPIO 3 / SCL','I²C-takt'],['6','GND','Stel'],['7','GPIO 4','1-Wire-data (DS18B20)'],['9','GND','Stel'],['11','GPIO 17','LED (første forsøg)']]},
+ {t:'Tilbehør',cols:['Del','Funktion','Note'],rows:[['RTC-batteri','Holder Pi′ens ur kørende uden strøm','Tidsstemplerne stemmer så efter strømsvigt, også uden internet'],['Kabinet med blæser','Beskytter og køler','Blæseren gør, at den kan køre døgnet rundt'],['Strømforsyning 27 W','Strøm, 5 V 5 A','Skal være den rigtige'],['microSD 64 GB, A1','Systemdisk','Ét er i brug, ét er reserve'],['micro-HDMI-kabel, 1 m','Skærm ved fejlfinding','Ikke nødvendigt ellers, da Pi′en styres over SSH']]}],
+ notes:['Kun 3,3 V på benene. 5 V på et GPIO-ben kan ødelægge Pi′en. Ben 2 og 4 giver 5 V og bruges kun til strøm.','Højst ca. 16 mA pr. ben. Nok til en LED, ikke til motor, pumpe eller relæ uden et modul imellem.','Slå I²C og 1-Wire til i ‹raspi-config›. Sluk Pi′en, før du flytter ledninger.','Det gamle bibliotek ‹RPi.GPIO› virker ikke på Pi 5. Brug ‹gpiozero›.'],
+ src:'docs/beholdning.md, docs/pi-kom-i-gang.md. Fuld 40-benspinout efter Raspberry Pi′s standard.'},
+{id:'smaat',n:'Småt og tilbehør',ant:'Diverse',kat:'Værktøj og samling',
+ f:`Det, der holder det hele sammen: afprøvning uden lodning, samlinger og kabler.`,
+ tables:[{t:'Hvad vi har',cols:['Del','Antal','Funktion','Tip'],rows:[
+ ['Breadboard 830 huller','1','Afprøvning uden lodning','Strømskinnerne langs siderne kan være delt i midten. Mål efter.'],
+ ['Jumperkabler M-F, 15 cm','20','Fra breadboardets huller til modulets stifter',''],['Jumperkabler F-F, 15 cm','20','Fra modul til modul eller til ESP32′ens stifter',''],
+ ['Stiftliste han 1×10','2','Lødes på modulerne, så de kan sættes i breadboardet','Reserve til modulerne'],
+ ['Modstand 10 kΩ, metalfilm','2','Pull-up til DS18B20 på 1-Wire','To parallelt = 5 kΩ. 4,7 kΩ var udsolgt.'],
+ ['Loddetin 0,6 mm, 20 g, blyfri','1','Lodning','Brug 350 °C. Tjek, at det har flusmiddelkerne.'],
+ ['USB-A/USB-C-datakabel, 30 cm','2','Data og strøm til brættene','USB-A-stikket sikrer strøm, også på billige bræt'],
+ ['Multimeter, bidetang, loddestation','1 af hver','Måling, klipning og lodning','Loddestation: spidsen ved 330–350 °C']]},
+ {t:'Mangler stadig',cols:['Del','Funktion'],rows:[['Afloddefletning','Rette fejlloddinger'],['Bolte (4 × M5 × 20, 4 × M4 × 20)','Vejecellerne'],['Krympeflex og smal kabelstrip','Samlinger og kabelafla­stning'],['Ledning til faste forbindelser','Gammelt netværkskabel (CAT5/6) eller afklippede jumperkabler. Ikke installationskabel.']]}],
+ src:'docs/beholdning.md'}
+];
+const OV=[['sht40','SHT40','2','Måler lufttemperatur og luftfugtighed','I²C','0x44','Plantevægt, mini-klimastation'],['bmp280','BMP280','2','Måler lufttryk (og temperatur)','I²C','0x76','Plantevægt, mini-klimastation'],['oled','OLED 0,96″','1','Viser målingerne','I²C','0x3C','Plantevægt'],['hx711','HX711','2','Forstærker vægtsignalet og gør det til et tal','2 digitale ben pr. modul (DT, SCK)','–','Plantevægt'],['celle','Vejecelle YZC-133, 10 kg','2','Måler potternes vægt','4 ledninger til HX711','–','Plantevægt'],['jord','Jordfugtsensor','2','Måler, hvor våd jorden er','Analog (ADC-ben)','–','Plantevægt'],['ds18','DS18B20, 3 m','3','Vandtæt temperaturføler','1-Wire (ét ben)','Unikt 64-bit-ID','Temperaturboard'],['esp','ESP32-C6 Super Mini','3','Mikrocontroller: læser sensorer og sender data','USB-C, GPIO','–','Alle tre enheder'],['pi','Raspberry Pi 5, 4 GB','1','Gateway: samler, gemmer og sender data','GPIO, USB, WiFi','–','Gateway'],['smaat','Breadboard, kabler, modstande m.m.','–','Afprøvning og samlinger','–','–','Alle']];
+const ADR=[['0x3C','OLED-skærm','0x3D, hvis modulet er sat til den'],['0x44','SHT40','Fast adresse'],['0x76','BMP280','0x77, hvis SDO sættes til 3V3']];
+const PI=[['3V3','v'],['5V','v'],['GPIO 2 · SDA','s'],['5V','v'],['GPIO 3 · SCL','s'],['GND','g'],['GPIO 4','s'],['GPIO 14 · TXD','s'],['GND','g'],['GPIO 15 · RXD','s'],['GPIO 17','s'],['GPIO 18','s'],['GPIO 27','s'],['GND','g'],['GPIO 22','s'],['GPIO 23','s'],['3V3','v'],['GPIO 24','s'],['GPIO 10 · MOSI','s'],['GND','g'],['GPIO 9 · MISO','s'],['GPIO 25','s'],['GPIO 11 · SCLK','s'],['GPIO 8 · CE0','s'],['GND','g'],['GPIO 7 · CE1','s'],['ID_SD','s'],['ID_SC','s'],['GPIO 5','s'],['GND','g'],['GPIO 6','s'],['GPIO 12','s'],['GPIO 13','s'],['GND','g'],['GPIO 19','s'],['GPIO 16','s'],['GPIO 26','s'],['GPIO 20','s'],['GND','g'],['GPIO 21','s']];
+const PIUSE={1:'Strøm til sensorer',3:'I²C-data',5:'I²C-takt',6:'Stel',7:'1-Wire (DS18B20)',9:'Stel',11:'LED-forsøg'};
+const tbl=(cols,rows,link)=>`<table class='stack'><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td>${link&&i===0?`<a href='#komp-${esc(link)}'>${esc(x)}</a>`:fmt(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+function piHdr(){let h=`<div class='hdr' role='list' aria-label='Pi 5 GPIO-ben, ben 1 og 2 øverst'>`;for(let i=0;i<40;i++){const [l,t]=PI[i],n=i+1,u=PIUSE[n];h+=`<div role='listitem' class='hp p-${t}${u?' use':''}'><b>${n}</b> ${esc(l)}${u?`<small>${esc(u)}</small>`:''}</div>`}return h+'</div>'}
+function panel(c){
+ if(c.ov){let h=`<h2>Oversigt over komponenter</h2><p class='meta'>Klik på en komponent for pinout og funktion.</p>`+tbl(['Komponent','Antal','Funktion','Forbindelse','Adresse','Bruges i'],OV.map(r=>r.slice(1)),0).replace(/<tr>(<td>)([^<]*)(<\/td>)/g,(m,a,t)=>{const r=OV.find(x=>esc(x[1])===t||fmt(x[1])===t);return r?`<tr><td><a href='#komp-${r[0]}'>${t}</a></td>`:m});
+  h+=`<h3 class='ch'>I²C-adresser på ben 6 og 7</h3><p>Tre enheder deler de samme to ledninger (SDA = GPIO 6, SCL = GPIO 7). Ingen adresser kolliderer.</p>`+tbl(['Adresse','Enhed','Alternativ'],ADR,0);
+  h+=`<h3 class='ch'>Tre regler</h3><ul><li>Alt kører på <b>3,3 V</b>. 5V-benet bruges kun til strøm, aldrig til signaler.</li><li>I²C er fastlagt til <b>GPIO 6 (SDA) og GPIO 7 (SCL)</b> på alle tre ESP32-bræt.</li><li>${esc(PL)}</li></ul><p class='src'>Kilde: docs/beholdning.md, docs/indkob.md, docs/pi-kom-i-gang.md, firmware/feltsans/feltsans.ino</p>`;return h}
+ let h=`<h2>${esc(c.n)}</h2><p class='meta'>${esc(c.ant)} · ${esc(c.kat)}</p><p>${fmt(c.f)}</p>`;
+ if(c.spec)h+=`<h3 class='ch'>Nøgletal</h3><dl class='spec'>${c.spec.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${fmt(v)}</dd>`).join('')}</dl>`;
+ if(c.strip){h+=`<h3 class='ch'>Ben i rækkefølge</h3><div class='strip'>`+c.strip.map(p=>typeof p==='string'?`<span class='cap'>${esc(p)}</span>`:`<div class='pin p-${p[1]}'>${esc(p[2]||p[0])}${p[2]?`<small>${esc(p[0])}</small>`:`<small>${TL[p[1]]}</small>`}</div>`).join('')+`</div><p class='leg'>Kant og tekst viser typen: strøm, GND, signal eller analog.</p>`}
+ if(c.pi)h+=`<h3 class='ch'>GPIO-ben (40-ben-stikket)</h3><p class='leg'>Ben 1 sidder i hjørnet ved SD-kortet. De fremhævede ben er dem, vi bruger.</p>`+piHdr();
+ for(const t of c.tables||[])h+=`<h3 class='ch'>${esc(t.t)}</h3>${t.p?`<p>${fmt(t.p)}</p>`:''}`+tbl(t.cols,t.rows,0);
+ if(c.notes)h+=`<h3 class='ch'>Husk</h3><ul>${c.notes.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`;
+ return h+`<p class='src'>Kilde: ${esc(c.src||'')}</p>`}
+let curC='oversigt';
+function showC(id){curC=id;const c=C.find(x=>x.id===id)||C[0];
+ document.querySelectorAll('#ct button').forEach(b=>{const on=b.dataset.c===c.id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+ $('#cp').innerHTML=panel(c);$('#cp').setAttribute('aria-label',c.n)}
+$('#ct').innerHTML=C.map(c=>`<button role='tab' data-c='${c.id}' aria-selected='false' aria-controls='cp'>${esc(c.n)}</button>`).join('');
+function setView(k){$('#v-kursus').hidden=k;$('#v-komp').hidden=!k;$('#next').hidden=k;
+ document.querySelectorAll('#vt button').forEach(b=>{const on=b.dataset.v===(k?'komp':'kursus');b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1})}
+function route(){const h=location.hash.slice(1);
+ if(h==='komponenter'||h.startsWith('komp-')){const id=h.startsWith('komp-')?h.slice(5):curC;setView(true);showC(C.some(c=>c.id===id)?id:'oversigt')}else setView(false)}
+addEventListener('hashchange',route);
+$('#vt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='komp'){location.hash='komp-'+curC}else{location.hash='kursus'}route();window.scrollTo(0,0)});
+$('#ct').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;location.hash='komp-'+b.dataset.c;route()});
+for(const id of ['vt','ct'])$('#'+id).addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const bs=[...$('#'+id).querySelectorAll('button')];const i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click();e.preventDefault()});
+route();
+})();
+</script>
+</body>
+</html>
