@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git og GitHub: gængse kommandoer</title>
+<meta name="claude:search" content="Et opslagsværk med de mest brugte git- og GitHub-kommandoer på dansk, delt op i emner som opsætning, daglig brug, branches, fortryd, remotes og GitHub CLI. Man kan søge, filtrere på emne og kopiere en kommando med et klik. Ligner et cheat sheet eller en snydeseddel.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#15181d,#e8eaee);--mut:light-dark(#5b6270,#9aa2b1);
+--line:light-dark(#e3e5ea,#262b33);--card:light-dark(#f6f7f9,#161a20);--code:light-dark(#eef0f4,#1c2128);
+--acc:light-dark(#c2410c,#fb923c);--danger:light-dark(#b42318,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;margin:0}
+header p{margin:10px 0 0;color:var(--mut);max-width:68ch}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1 1 260px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.chips{display:flex;gap:6px;flex:1 1 100%;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chips button{flex:none;white-space:nowrap;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg));font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{margin:30px 0}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 18px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.cmd .c{display:flex;gap:8px;align-items:flex-start}
+code{font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:6px 10px;border-radius:6px;display:block;flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+.cp{flex:none;font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;min-width:64px;min-height:44px;cursor:pointer}
+.d{margin:0}
+.dg{display:inline-block;font-size:12px;font-weight:700;color:var(--danger);border:1px solid var(--danger);border-radius:4px;padding:0 6px;margin-right:6px}
+.tip{border-left:4px solid var(--acc);background:var(--card);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.empty{color:var(--mut);padding:30px 0}
+footer{color:var(--mut);font-size:13px;padding:20px 0 50px}
+@media(max-width:700px){.cmd{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>Git og GitHub: gængse kommandoer</h1>
+<p>Det, du bruger dagligt, samlet ét sted. Klik «Kopiér» for at tage en kommando med. Ord i <b>&lt;kantede parenteser&gt;</b> skal du selv udfylde. Kommandoer med mærket <span class="dg">Farlig</span> kan slette arbejde.</p>
+</header>
+<div class="bar"><div class="wrap">
+<input type="search" id="q" placeholder="Søg, fx «fortryd», «stash» eller «pr»" aria-label="Søg i kommandoer">
+<div class="chips" id="chips" role="group" aria-label="Emner"></div>
+</div></div>
+<main class="wrap" id="main"></main>
+<footer class="wrap">Tip: <code style="display:inline;padding:2px 6px">git status</code> og <code style="display:inline;padding:2px 6px">git log --oneline</code> er altid ufarlige. Brug dem, hvis du er i tvivl om, hvor du er.</footer>
+
+<script>
+(()=>{
+const S=[
+{id:'ops',t:'Opsætning',s:'Gøres én gang pr. computer.',i:[
+['git config --global user.name "Dit Navn"','Dit navn på commits'],
+['git config --global user.email "dig@eksempel.dk"','Din mail på commits'],
+['git config --global init.defaultBranch main','Nye repos starter på main'],
+['git config --global pull.rebase false','Pull laver en merge (det mest forudsigelige)'],
+['git config --list','Vis alle indstillinger'],
+['gh auth login','Log ind på GitHub fra terminalen (GitHub CLI)'],
+['gh auth status','Tjek, om du er logget ind']]},
+{id:'start',t:'Start et repo',s:'Nyt eller hentet fra GitHub.',i:[
+['git init','Lav et nyt repo i den mappe, du står i'],
+['git clone <url>','Hent et eksisterende repo fra GitHub'],
+['gh repo clone <ejer>/<repo>','Det samme med GitHub CLI'],
+['gh repo create <navn> --private --source=. --push','Lav et nyt privat repo på GitHub ud fra den aktuelle mappe']]},
+{id:'dag',t:'Daglig brug',s:'Se, hvad der er ændret, og gem det.',i:[
+['git status','Hvad er ændret, og hvad er klar til commit?'],
+['git diff','Se ændringer, der endnu ikke er stage’et'],
+['git diff --staged','Se ændringer, der er klar til commit'],
+['git add <fil>','Læg en fil klar til commit (stage)'],
+['git add .','Læg alle ændringer i mappen klar'],
+['git add -p','Vælg stykke for stykke, hvad der skal med'],
+['git commit -m "Beskriv ændringen"','Gem de stage’ede ændringer som en commit'],
+['git commit -am "Beskriv ændringen"','Stage og commit allerede sporede filer i ét hug'],
+['git commit --amend -m "Ny besked"','Ret den seneste commit (kun hvis den ikke er pushet)']]},
+{id:'hist',t:'Se historik',s:'Hvad er sket, og hvem ændrede hvad?',i:[
+['git log --oneline','Kort liste over commits'],
+['git log --oneline --graph --all','Historik som træ med alle branches'],
+['git log -p <fil>','Alle ændringer i én fil'],
+['git show <commit>','Se præcis, hvad en commit ændrede'],
+['git blame <fil>','Hvem skrev hver linje, og hvornår?'],
+['git log --since="2 weeks ago" --author="<navn>"','Filtrér historikken på tid og forfatter'],
+['git grep "<tekst>"','Søg efter tekst i alle sporede filer']]},
+{id:'branch',t:'Branches',s:'Arbejd på en ting ad gangen uden at røre main.',i:[
+['git branch','Vis lokale branches'],
+['git branch -a','Vis også branches på GitHub'],
+['git switch -c <ny-branch>','Lav en ny branch og skift til den'],
+['git switch <branch>','Skift til en eksisterende branch'],
+['git merge <branch>','Flet en branch ind i den, du står på'],
+['git rebase main','Læg din branch oven på den nyeste main (skriver historikken om)'],
+['git cherry-pick <commit>','Tag én enkelt commit med over på den aktuelle branch'],
+['git branch -d <branch>','Slet en færdigmerget branch lokalt'],
+['git branch -D <branch>','Slet en branch lokalt, også selvom den ikke er merget',1],
+['git push origin --delete <branch>','Slet en branch på GitHub',1]]},
+{id:'remote',t:'Remotes: hent og send',s:'Kontakt med GitHub.',i:[
+['git remote -v','Vis, hvilken adresse repoet peger på'],
+['git fetch','Hent nyt fra GitHub uden at ændre dine filer'],
+['git pull','Hent og flet nyt fra GitHub ind i din branch'],
+['git push','Send dine commits til GitHub'],
+['git push -u origin <branch>','Send en ny branch første gang, og husk den'],
+['git push --force-with-lease','Overskriv branchen på GitHub efter en rebase eller amend (sikrere end --force)',1],
+['git remote add origin <url>','Peg et lokalt repo på et repo på GitHub']]},
+{id:'fortryd',t:'Fortryd og ryd op',s:'Når noget gik galt.',i:[
+['git restore <fil>','Smid ændringer i en fil væk og gå tilbage til sidste commit',1],
+['git restore --staged <fil>','Tag en fil ud af «klar til commit», men behold ændringerne'],
+['git reset --soft HEAD~1','Fortryd seneste commit, men behold ændringerne klar til commit'],
+['git reset --hard HEAD~1','Fortryd seneste commit og smid ændringerne væk',1],
+['git reset --hard origin/main','Gør din branch identisk med GitHub og smid alt lokalt væk',1],
+['git revert <commit>','Lav en ny commit, der ophæver en gammel (sikker, også efter push)'],
+['git stash push -m "kort note"','Læg ændringer til side midlertidigt'],
+['git stash list','Vis det, du har lagt til side'],
+['git stash pop','Hent de sidst gemte ændringer tilbage'],
+['git clean -n','Vis, hvilke ukendte filer der ville blive slettet (prøvekørsel)'],
+['git clean -fd','Slet ukendte filer og mapper',1],
+['git reflog','Vis alle steder, HEAD har været. Redningen, hvis du har «mistet» en commit']]},
+{id:'filer',t:'Filer og .gitignore',s:'Hold rod og hemmeligheder ude af repoet.',i:[
+['git rm <fil>','Slet en fil og stage sletningen'],
+['git rm --cached <fil>','Stop med at spore en fil, men behold den på disken'],
+['git mv <gammel> <ny>','Omdøb eller flyt en fil, så historikken følger med'],
+['echo "*.log" >> .gitignore','Ignorer alle .log-filer'],
+['git check-ignore -v <fil>','Hvorfor bliver filen ignoreret?'],
+['git ls-files','Vis alle filer, git sporer']]},
+{id:'tags',t:'Tags og udgivelser',s:'Marker versioner.',i:[
+['git tag v1.0.0','Sæt et mærke på den aktuelle commit'],
+['git tag -a v1.0.0 -m "Første version"','Tag med besked'],
+['git push origin v1.0.0','Send et tag til GitHub'],
+['git tag','Vis alle tags'],
+['gh release create v1.0.0 --generate-notes','Lav en udgivelse på GitHub med automatiske noter']]},
+{id:'gh',t:'GitHub CLI (gh)',s:'Pull requests, issues og mere uden at forlade terminalen.',i:[
+['gh pr create --fill','Lav en pull request ud fra dine commits'],
+['gh pr create --title "Titel" --body "Beskrivelse"','Pull request med egen tekst'],
+['gh pr list','Åbne pull requests'],
+['gh pr view --web','Åbn pull requesten i browseren'],
+['gh pr checkout <nummer>','Hent en andens pull request lokalt og skift til den'],
+['gh pr diff <nummer>','Se ændringerne i en pull request'],
+['gh pr checks','Status på tests og tjek for pull requesten'],
+['gh pr merge <nummer> --squash','Flet en pull request som én samlet commit'],
+['gh issue create','Lav en ny issue'],
+['gh issue list','Åbne issues'],
+['gh issue close <nummer>','Luk en issue'],
+['gh run list','Seneste kørsler af GitHub Actions'],
+['gh run watch','Følg en kørsel live'],
+['gh repo view --web','Åbn repoet i browseren']]}
+];
+const W=[
+['1','git switch -c ny-funktion','Lav en branch til opgaven'],
+['2','git add . && git commit -m "Beskriv ændringen"','Arbejd, og commit ofte og i små bidder'],
+['3','git push -u origin ny-funktion','Send branchen til GitHub'],
+['4','gh pr create --fill','Åbn en pull request'],
+['5','gh pr merge --squash --delete-branch','Flet, når den er godkendt, og ryd op'],
+['6','git switch main && git pull','Hent den nye main hjem']];
+const P=[
+['Merge-konflikt','Åbn de filer, git nævner. Find mærkerne <<<<<<<, ======= og >>>>>>>, vælg hvad der skal blive, og fjern mærkerne. Så: git add <fil> og git commit. Vil du opgive: git merge --abort.'],
+['Push afvist («rejected»)','Nogen har pushet før dig. Kør git pull, løs evt. konflikter, og push igen. Brug ikke --force, medmindre du ved hvorfor.'],
+['Jeg committede på main ved en fejl','Før du pusher: git branch ny-branch, derefter git reset --hard origin/main, og git switch ny-branch. Dit arbejde ligger nu på ny-branch.'],
+['Jeg har «mistet» en commit','Kør git reflog, find commitens id, og git switch -c redning <id>.'],
+['Jeg kom til at committe en hemmelighed','Hold op med at pushe. En hemmelighed, der er pushet, skal regnes for lækket: skift nøglen eller koden først, og ryd derefter historikken.'],
+['Detached HEAD','Du står på en commit og ikke en branch. Vil du beholde arbejdet: git switch -c <navn>. Ellers: git switch main.']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sel='alle',q='';
+const row=([c,d,dg])=>`<div class="cmd"><div class="c"><code>${esc(c)}</code><button class="cp" data-c="${esc(c)}" aria-label="Kopiér kommando">Kopiér</button></div><p class="d">${dg?'<span class="dg">Farlig</span>':''}${esc(d)}</p></div>`;
+function render(){
+ const k=q.trim().toLowerCase();let h='',n=0;
+ const hit=(...a)=>!k||a.some(x=>String(x).toLowerCase().includes(k));
+ for(const s of S){if(sel!=='alle'&&sel!==s.id)continue;
+  const it=s.i.filter(([c,d])=>hit(c,d,s.t));if(!it.length)continue;n+=it.length;
+  h+=`<section id="${s.id}"><h2>${esc(s.t)}</h2><p class="sub">${esc(s.s)}</p>${it.map(row).join('')}</section>`}
+ if(sel==='alle'||sel==='flow'){const w=W.filter(([,c,d])=>hit(c,d,'arbejdsgang pull request'));
+  if(w.length){n+=w.length;h+=`<section id="flow"><h2>Typisk arbejdsgang med pull request</h2><p class="sub">Fra idé til flettet kode, trin for trin.</p>${w.map(([t,c,d])=>row([c,t+'. '+d])).join('')}</section>`}}
+ if(sel==='alle'||sel==='probl'){const p=P.filter(([t,d])=>hit(t,d));
+  if(p.length){n+=p.length;h+=`<section id="probl"><h2>Når noget går galt</h2><p class="sub">Typiske situationer og hvad du gør.</p>${p.map(([t,d])=>`<div class="tip"><b>${esc(t)}</b><br>${esc(d)}</div>`).join('')}</section>`}}
+ $('#main').innerHTML=h||'<p class="empty">Ingen kommandoer matcher. Prøv et andet ord.</p>';
+}
+const chips=[['alle','Alle'],...S.map(s=>[s.id,s.t]),['flow','Arbejdsgang'],['probl','Problemer']];
+$('#chips').innerHTML=chips.map(([id,t])=>`<button data-s="${id}" aria-pressed="${id==='alle'}">${esc(t)}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.s;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('#q').addEventListener('input',e=>{q=e.target.value;render()});
+$('#main').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;
+ try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Kopieret'}catch(err){
+  const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Markeret'}
+ setTimeout(()=>{b.textContent='Kopiér'},1500)});
+render();
+})();
+</script>
+</body>
+</html>
