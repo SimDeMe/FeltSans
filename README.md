@@ -44,6 +44,7 @@ Raspberry Pi 5 (lille Linux-computer), som gemmer dem og sender dem online. Se
 * [`docs/plan.md`](docs/plan.md) — udviklingsplan og designbeslutninger
 * [`docs/pi-kom-i-gang.md`](docs/pi-kom-i-gang.md) — kom i gang med Raspberry Pi 5 (lille Linux-computer): opsætning, sensorer direkte på GPIO-benene, programmering af ESP32-brættene og vejen mod gatewayen
 * [`docs/vision.md`](docs/vision.md) — den lange vision for FeltSans
+* [`kursus/`](kursus/) — tinkering-kurset, hvor FeltSans er første mesterstykke: kursusplan, fremskridt og logbog
 
 ## Platform
 
