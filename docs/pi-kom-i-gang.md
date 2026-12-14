@@ -18,7 +18,7 @@ officielle 27 W-strømforsyning (5 V 5 A) og en Mac på samme wifi.
    SD-kortet.
 3. Gå til *Indstillinger* (tandhjulet eller "Rediger indstillinger") før du
    skriver kortet:
-   * værtsnavn: `feltsans` (navnet, Pi'en har på netværket)
+   * værtsnavn: `SMB-Pi` (navnet, Pi'en har på netværket)
    * brugernavn og en adgangskode, I selv vælger
    * wifi-navn og -adgangskode
    * slå **SSH** (fjernstyring via terminalen) til
@@ -27,7 +27,7 @@ officielle 27 W-strømforsyning (5 V 5 A) og en Mac på samme wifi.
 5. Log ind fra Mac'ens terminal:
 
 ```bash
-ssh brugernavn@feltsans.local
+ssh brugernavn@SMB-Pi.local
 ```
 
 6. Opdatér systemet:
@@ -264,7 +264,7 @@ Tiden gemmes i UTC (verdenstid uden sommertid), som besluttet i
 [`plan.md`](plan.md). Hent filen til Mac'en med:
 
 ```bash
-scp brugernavn@feltsans.local:feltsans/luft.csv .
+scp brugernavn@SMB-Pi.local:feltsans/luft.csv .
 ```
 
 Skal scriptet køre videre, når du logger ud, så start det med
@@ -443,7 +443,7 @@ Andre ting, der er sjove at prøve undervejs:
 
 | Problem | Typisk årsag |
 |---|---|
-| `ssh: Could not resolve hostname feltsans.local` | Pi'en er ikke på wifi. Prøv hotspot, eller tilslut skærm med micro-HDMI-kablet |
+| `ssh: Could not resolve hostname SMB-Pi.local` | Pi'en er ikke på wifi. Prøv hotspot, eller tilslut skærm med micro-HDMI-kablet |
 | `i2cdetect` viser ingen adresser | I²C ikke slået til, SDA/SCL byttet om eller manglende GND |
 | Ingen `28-`-mapper | 1-Wire ikke slået til, pull-up-modstanden mangler, eller den gule ledning sidder ikke på ben 7 |
 | `Failed to connect to ESP32` eller `Permission denied` ved upload | Brugeren er ikke i gruppen `dialout`, et andet program bruger porten, eller brættet skal i upload-tilstand med BOOT og RST |

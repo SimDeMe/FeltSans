@@ -110,15 +110,27 @@ SHT40 0x44, OLED typisk 0x3C (eller 0x3D), BMP280 0x76/0x77.
 | 3D-printere | Kabinetter og vægtplatforme |
 | USB-lader | Strøm til ESP32-brættene (mikrocontrollerbræt), når de ikke sidder i Pi'en. Ikke nok til Pi 5, som kræver 5 V 5 A |
 | USB-C-til-USB-A-omformere | Til at sætte USB-A-datakablerne i Mac'en |
+| Skydelære | Måling af moduler før print |
+| Varmlimpistol | Fastgør OLED-skærmen i kassens låg |
+| M4- og M5-bolte | Til vejecellerne. **Andet hoved end de DIN 912-cylinderskruer, tegningen er lavet til** (se nedenfor) |
+| Krympeflex, smal kabelstrip og ledning til faste forbindelser | Samlinger og kabelaflastning |
 
 ## Mangler stadig
 
-* **Byggemarked:** afloddefletning, bolte til vejecellerne, evt. krympeflex og smal
-  kabelstrip. Cellerne har M4 i den ene ende og M5 i den anden. Vejestationen
-  ([`hardware/plantevaegt`](../hardware/plantevaegt/)) bruger cylinderskruer
-  (DIN 912): 4 × M5 × 20 og 4 × M4 × 20 til de to celler. Ca. 45 kr ex moms.
-* **Ledning til faste forbindelser:** brug et gammelt netværkskabel (CAT5/6)
-  eller afklippede jumperkabler. Ikke installationskabel.
+* **Afloddefletning** (flettet kobberbånd, der suger tin op ved fejllodninger).
+  Byggemarked, ca. 20 kr ex moms.
+* **Afisoleringstang** (valgfri; bidetangen kan klare det). Byggemarked,
+  ca. 30–60 kr.
+
+### Tjek før print af vejestationen
+
+Cellerne har M4 i den ene ende og M5 i den anden. Vejestationen
+([`hardware/plantevaegt`](../hardware/plantevaegt/)) er tegnet til
+cylinderskruer (DIN 912) med fordybninger på 9,2 × 5,3 mm (M5) og 7,8 × 4,3 mm
+(M4). Boltene her har et andet hoved: **mål hovedets bredde og højde med
+skydelæren**, og ret `m5_hoved_d`, `m5_hoved_h`, `m4_hoved_d` og `m4_hoved_h` i
+`plantevaegt.scad`, hvis hovedet er større. Skruerne skal stadig være 20 mm
+lange.
 
 ## Budget
 
@@ -126,6 +138,6 @@ SHT40 0x44, OLED typisk 0x3C (eller 0x3D), BMP280 0x76/0x77.
 |---|---|
 | Raspberry Pi-gateway (købt) | 1.028 kr |
 | Ardustore med fragt (købt) | 949,60 kr |
-| Byggemarked: afloddefletning og bolte (ikke købt) | ca. 45 kr |
+| Byggemarked: afloddefletning (ikke købt) | ca. 20 kr |
 | **Købt indtil nu** | **1.977,60 kr** (2.472,00 kr inkl. moms) |
-| **I alt med byggemarked** | **ca. 2.023 kr** (loft: 2.000 kr, ca. 23 kr over) |
+| **I alt med afloddefletning** | **ca. 1.998 kr** (loft: 2.000 kr). Afisoleringstang er ikke regnet med |
