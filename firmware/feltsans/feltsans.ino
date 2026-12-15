@@ -432,7 +432,7 @@ void setup() {
   Serial.begin(115200);
   Wire.begin(6, 7);   // SDA = 6, SCL = 7
 
-  pinMode(HX_DT, INPUT);
+  pinMode(HX_DT, INPUT_PULLUP);   // HX711 trækker selv linjen; pull-up gør, at en løs ledning ikke giver støj
   pinMode(HX_SCK, OUTPUT);
   digitalWrite(HX_SCK, LOW);   // SCK lav = HX711 er vågen
   prefs.begin("vaegt", false);
