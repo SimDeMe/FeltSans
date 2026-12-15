@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tinkering-kursus: fremskridt</title>
+<meta name="claude:search" content="En tjekliste og notesbog til et et-årigt tinkering-kursus i elektronik, ESP32, 3D-print, CAD, mekanik og Raspberry Pi. Øverst et skill tree med fremskridt pr. modul, nedenunder hvert modul med læringsmål, øvelser og milepæl, der kan krydses af, og et notefelt. Ligner en kursusplan eller progress tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#15181d,#e8eaee);--mut:light-dark(#5b6270,#9aa2b1);
+--line:light-dark(#e3e5ea,#262b33);--card:light-dark(#f6f7f9,#161a20);--acc:#e8641b;
+--el:#2f6fd6;--esp:#e8641b;--cad:#14a07a;--mek:#2b3f6b;--ai:#d1487a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:#15181d;color:#fff;padding:32px 0 28px}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+header p{margin:10px 0 0;color:#b8bec9;max-width:62ch}
+.big{display:flex;gap:28px;flex-wrap:wrap;margin-top:20px;align-items:flex-end}
+.big b{font:800 44px/1 Archivo,sans-serif;color:var(--acc)}
+.big span{display:block;font-size:14px;color:#b8bec9}
+.bar{height:10px;background:#2a2f38;border-radius:5px;overflow:hidden;flex:1 1 260px;align-self:center}
+.bar i{display:block;height:100%;background:var(--acc)}
+.tree{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:24px 0}
+.col h3{font-size:15px;font-weight:700;margin-bottom:10px;padding-bottom:6px;border-bottom:3px solid var(--c)}
+.tile{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:2px solid var(--c);border-radius:10px;padding:10px 12px;margin-bottom:10px;cursor:pointer;min-height:44px}
+.tile:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tile strong{display:block;font-size:15px;line-height:1.25}
+.tile small{color:var(--mut);font-size:13px}
+.tile .pb{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.tile .pb i{display:block;height:100%;background:var(--c)}
+.tile.done{background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.m0{grid-column:1/-1}
+.m0 .tile{text-align:center}
+.status{font-size:13px;color:var(--mut);padding:6px 0 0}
+.nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.nav .scroll{display:flex;gap:6px;padding:8px 0;white-space:nowrap}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;background:var(--card)}
+.filt{display:flex;gap:8px;align-items:center;margin-left:auto;font-size:14px;color:var(--mut)}
+section.mod{border-top:6px solid var(--c);margin:28px 0;padding-top:16px}
+.mh{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.mh h2{font-size:clamp(24px,3vw,32px)}
+.meta{color:var(--mut);font-size:14px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+h4{margin:16px 0 6px;font-size:13px;color:var(--mut);font-weight:600}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:6px;cursor:pointer}
+ul.chk li label:hover{background:var(--card)}
+ul.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--c);flex:none}
+ul.chk li.on span{color:var(--mut);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mut) 50%,transparent)}
+.ms label{background:color-mix(in srgb,var(--c) 10%,var(--bg));border-left:4px solid var(--c)}
+.ms span strong{color:var(--c)}
+.when{font-size:12px;color:var(--mut);white-space:nowrap;margin-left:auto;padding-left:8px}
+textarea{width:100%;min-height:180px;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+.saved{font-size:12px;color:var(--mut);height:16px}
+.pct{font:700 18px Archivo,sans-serif;color:var(--c)}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+footer{color:var(--mut);font-size:13px;padding:30px 0 50px}
+.hide-done ul.chk li.on{display:none}
+@media(max-width:900px){.tree{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.nav{position:sticky}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Tinkering-kursus 2027</h1>
+<p>Kryds af, når et læringsmål, en øvelse eller en milepæl er gennemgået, og skriv noter til hvert modul. Alt gemmes automatisk.</p>
+<div class="big"><div><b id="tot">0%</b><span id="totn">0 af 0 punkter</span></div><div class="bar"><i id="totb" style="width:0"></i></div></div>
+<div class="status" id="st">Henter gemte afkrydsninger …</div>
+</div></header>
+
+<div class="wrap"><div class="tree" id="tree"></div></div>
+
+<nav class="nav"><div class="wrap"><div class="scroll" id="nav"></div></div></nav>
+
+<main class="wrap" id="mods"></main>
+
+<div class="wrap"><section class="mod" id="mester" style="--c:var(--acc)">
+<div class="mh"><h2>Mesterstykker</h2></div>
+<p class="meta">De afsluttende prøver. Færdigt, når det virker i virkeligheden, ikke kun på skrivebordet.</p>
+<ul class="chk" id="mlist"></ul>
+</section></div>
+
+<footer class="wrap">Kursusbeskrivelsen med ressourcer og udstyrsliste ligger i dokumentet <a href="https://claude.ai/artifact/8H1dLn6PuwZtfFjV7pev9e">Tinkering-kursus for Simon</a>.</footer>
+
+<script>
+{
+const B={el:['Elektronik','var(--el)'],esp:['ESP32 og kode','var(--esp)'],cad:['CAD og 3D-print','var(--cad)'],mek:['Mekanik','var(--mek)'],ai:['Linux og AI','var(--ai)'],rod:['Rod','#6b7280']};
+const M=[
+{id:'m0',n:'M0',t:'Værksted, sikkerhed og arbejdsgang',b:'rod',f:'Fase 1 · jan–feb',tid:'1 uge',g:['indrette en fast arbejdsplads med ventilation, varmefast underlag og orden i komponenterne','forklare de tre største risici på et elektronikværksted: lodderøg, varme og lithiumbatterier','oprette et GitHub-repo med README, projektlog og en pinout-fil','bede Claude Code om kode, der kan testes: board, pins, biblioteker og ét trin ad gangen'],e:['Sortér komponenter i æsker med etiketter, og lav en inventarliste i repoet.','Opret repoet feltsans med mapperne firmware, cad og docs samt en pinout.md.','Skriv en parkeringsliste over idéer, du bevidst ikke starter nu.'],ms:'FeltSans-repoet findes med README, pinout og første logindlæg.'},
+{id:'m1',n:'M1',t:'Kredsløb og måling',hs:1,b:'el',f:'Fase 1 · jan–feb',tid:'1–2 uger',g:['bruge Ohms lov og effektformlen på typiske 3,3 V- og 5 V-kredsløb','dimensionere en spændingsdeler, så ESP32\'ens ADC kan måle en batterispænding','forklare pull-up og pull-down, og hvorfor I2C-bussen kræver pull-ups','måle spænding, strøm, modstand og gennemgang uden at skade måleren eller kredsløbet','finde forsyningsspænding, strømforbrug, I2C-adresse og pinout i et datablad'],e:['Mål 3V3- og 5V-stifterne på ESP32-C6 mod GND med V⎓.','Mål ESP32-C6\'ens strømforbrug i tomgang og under WiFi-sending med USB-strømmåleren.','Byg en spændingsdeler til en LiPo-celle (op til 4,2 V), så spændingen holder sig inden for ADC\'ens måleområde. Sammenlign måling og beregning.','Slå SHT40\'s I2C-adresse og driftsspænding op i databladet.'],eid:['x3v3',0,1,2],ms:'Et strømbudget for FeltSans-boksen i repoet, baseret på målinger, ikke gæt.'},
+{id:'m2',n:'M2',t:'Lodning og forbindelser',b:'el',f:'Fase 1 · jan–feb',tid:'2–3 uger',g:['lodde stiftlister og gennemhulskomponenter med blanke, konkave samlinger og genkende en kold lodning','aflodde med tinsuger og fletning uden at løfte printbaner','splejse og isolere ledninger med krympeflex og trækaflastning','krympe JST-XH- og Dupont-stik, så sensorer kan skiftes uden lodning','flytte et breadboard-kredsløb over på perfboard efter en tegnet plan'],e:['Tjek de loddede stifter på SHT40 og ESP32-C6 med kontinuitetsbippet.','Lod 20 stifter og 10 modstande på perfboard, og inspicér dem med mobilkameraets zoom.','Aflod tre af komponenterne igen.','Lav fem sensorkabler med JST-stik, og test dem med kontinuitetsbippet.'],eid:['xkont',0,1,2],ms:'FeltSans-boksens rygrad på perfboard: ESP32, SHT40 og stik til to sensorer, som stadig virker efter en rystetest.'},
+{id:'m3',n:'M3',t:'ESP32 og værktøjskæde',b:'esp',f:'Fase 1 · jan–feb',tid:'2–3 uger',g:['forklare forskellen på ESP32-C6 Super Mini og ESP32-S3 og vælge den rigtige til et projekt','bygge, uploade og åbne Serial Monitor i VS Code med PlatformIO','læse et boards pinout og undgå strapping-pins og pins, som USB eller flash optager','bruge GPIO, PWM, ADC og interrupts i små testprogrammer, som Claude skriver, og som du kan forklare linje for linje','fejlsøge i en fast rækkefølge: forsyning, ledninger, pins, kode'],e:['Byg fire småprogrammer: blink, knap med interrupt, PWM-dæmpet LED og ADC-læsning af et potentiometer.','Simulér kredsløbet i Wokwi først, og byg det bagefter.','Lav en fejl med vilje (forkert pin), og find den med Serial Monitor og multimeter.'],ms:'FeltSans-firmware v0.1 læser SHT40 og skriver temperatur og luftfugtighed til Serial hvert 10. sekund.'},
+{id:'m4',n:'M4',t:'Sensorer og protokoller',b:'esp',f:'Fase 2 · mar–apr',tid:'3 uger',g:['forklare I2C, SPI, 1-Wire og analog måling, og hvornår man bruger hver','scanne en I2C-bus, løse adressekonflikter og se, når der mangler pull-ups','kalibrere en vejecelle med HX711 mod kendte masser og angive måleusikkerheden','vurdere en sensors nøjagtighed, opløsning og drift ud fra databladet','bruge en logic analyzer til at finde ud af, hvorfor en sensor ikke svarer'],e:['Kobl SHT40, BME280 og BH1750 på samme I2C-bus, og kør en I2C-scanner.','Kalibrér YZC-133-vejecellen med 3–5 kendte masser, og lav en kalibreringskurve.','Log temperatur fra DS18B20, SHT40 og BME280 side om side i et døgn, og forklar forskellene.'],ms:'FeltSans-plantevægten logger vandtab over flere dage, og kalibreringen er dokumenteret i repoet.'},
+{id:'m5',n:'M5',t:'Strøm og batterier',b:'el',f:'Fase 3 · maj–jun',tid:'2–3 uger',g:['vælge mellem USB, LiPo, 18650-celler og AA-batterier ud fra strømbudget og ønsket driftstid','oplade og opbevare en LiPo-celle sikkert med et lademodul med beskyttelseskreds','bruge buck- og boost-konvertere og LDO-regulatorer, og forklare effekttab og spændingsfald','bruge deep sleep og wake-up-timer, så forbruget falder fra milliampere til mikroampere','dimensionere en lille solcelle, der kan holde en logger kørende'],e:['Mål forbruget i aktiv tilstand (mA) og i deep sleep (µA), og find ud af, hvad boardets LED og regulator bruger.','Beregn driftstiden på et batteri ved måleintervaller på 1, 5 og 15 minutter.','Log batterispændingen gennem spændingsdeleren fra M1 i en uge.'],ms:'SMBI FieldLogger kører en uge på batteri og skriver målinger med tidsstempel fra DS3231-uret til SD-kortet.'},
+{id:'m6',n:'M6',t:'3D-print som værktøj',b:'cad',f:'Fase 2 · mar–apr',tid:'2 uger',g:['kalibrere første lag, flow og temperatur på skolens printer','vælge materiale: PLA, PETG, TPU eller ASA','orientere en del efter styrke, overhæng og mindst mulig support','forklare, hvorfor lagene er printets svage retning, og vælge vægtykkelse og infill efter belastning','måle de tolerancer, skolens printer faktisk giver for huller, aksler og presning'],e:['Print en tolerancetest med huller og tapper i trin, og notér de mål, der passer.','Print den samme krog liggende og stående, og belast begge til brud.','Skriv en side i repoet med skolens printerindstillinger og dine tolerancer.'],ms:'Et testkabinet til FeltSans-rygraden fra M2, printet uden support.'},
+{id:'m7',n:'M7',t:'Parametrisk CAD',b:'cad',f:'Fase 2 · mar–apr',tid:'3–4 uger',g:['tegne fuldt definerede skitser med constraints og mål','bygge dele med parametre, så et kabinet kan ændres via én værdi','samle printplade, kabinet og låg i en assembly og tjekke for kollisioner','designe til heat-set inserts, snap-fits, kabelgennemføringer og pakninger mod regn','eksportere STEP og STL og gemme CAD-filerne i repoet'],e:['Tegn et beslag til ESP32-boardet ud fra dine egne skydelære-mål.','Gør FeltSans-kabinettet parametrisk, så samme model kan laves i to størrelser.','Tegn en sensorholder med snap-fit.'],ms:'FeltSans-kabinet v1 med heat-set inserts, sensorstik i siden og plads til batteri.'},
+{id:'m8',n:'M8',t:'Mekanik og bevægelse',hs:1,b:'mek',f:'Fase 3 · maj–jun',tid:'2–3 uger',g:['omsætte et servomoment til kraft gennem en arm og et led','designe printbare tandhjul, kamme og stangforbindelser med den ønskede gearing','bruge kuglelejer, aksler og bøsninger, så bevægelige dele ikke slides eller kører skævt','bruge fjedre til at lagre energi, fx i en affyringsmekanisme','vælge mellem bælte, kæde og tandhjul til et drivsystem'],e:['Mål SG90\'ens reelle kraft med vejecellen fra M4 ved tre armlængder.','Print et tandhjulspar med gearing 3:1, og mål sløret.','Byg en fjederaffyring, og mål rækkevidden ved tre fjederspændinger. Brug sikkerhedsbriller.'],ms:'Tank turret-tårnet drejer på én SG90 og har en fjederdrevet affyring, der kan lades manuelt.'},
+{id:'m9',n:'M9',t:'Aktuatorer og drivere',b:'mek',f:'Fase 4 · aug–okt',tid:'3 uger',g:['styre servoer med PWM og give dem egen strømforsyning','tænde en pumpe eller motor med en logic-level MOSFET og en flyback-diode','køre DC-motorer begge veje med en H-bro-motordriver','dæmpe spændingsfald med kondensatorer, når motorer starter','få Claude til at skrive en tilstandsmaskine for lade, sigte og affyre, og teste den'],e:['Kør fem SG90\'er samtidig uden brown-out, og mål strømspidserne.','Byg den automatiske vanding med MOSFET og 5 V-pumpe.','Kør to DC-motorer frem, tilbage og i drej via en H-bro.'],ms:'Tank turret v1 på et printet chassis: kører, drejer tårnet og affyrer på kommando fra knapper.'},
+{id:'m10',n:'M10',t:'Netværk og data',b:'esp',f:'Fase 4 · aug–okt',tid:'3 uger',g:['forbinde ESP32 til WiFi og håndtere, at forbindelsen falder ud','sende målinger via MQTT eller HTTP til en database og vise dem på en hjemmeside','gemme målinger på SD-kort og sende dem senere, når der ikke er net','opdatere firmware trådløst (OTA)','bruge ESP-NOW mellem to ESP32\'er uden router','holde adgangskoder og API-nøgler ude af et offentligt repo'],e:['Send SHT40-data til en gratis MQTT-broker, og se dem live.','Sluk routeren i en time, og tjek, at ingen målinger går tabt.','Lad to ESP32\'er sende beskeder til hinanden med ESP-NOW.'],ms:'FeltSans-data vises på en simpel side på smbi.dk, hvor elever kan hente en CSV-fil.'},
+{id:'m11',n:'M11',t:'PCB og robusthed',b:'el',f:'Fase 4 · aug–okt',tid:'4 uger',g:['tegne diagram og printudlæg i KiCad ud fra dit perfboard-kredsløb','placere afkoblingskondensatorer, brede strømbaner og testpunkter','tjekke Gerber-filerne og bestille printplader','lodde enkle SMD-komponenter i 0805-størrelse','beskytte elektronikken mod fugt og hårdhændede elever','skrive en kort vejledning, så en kollega kan bruge boksen uden dig'],e:['Tegn FeltSans-rygraden i KiCad, og bestil fem prototypeprint.','Lod et print med SMD-modstande og -kondensatorer.','Lad en kollega bruge en FeltSans-boks i en time efter vejledningen.'],ms:'FeltSans v1 som klassesæt: fem bokse med eget print, kabinet og vejledning.'},
+{id:'m12',n:'M12',t:'Raspberry Pi, lyd og AI',b:'ai',f:'Fase 5 · nov–dec',tid:'4 uger',g:['styre din Pi 5 uden skærm via SSH og starte tjenester ved boot','forklare forskellen på en mikrocontroller og en mikrocomputer','optage lyd med en I2S- eller USB-mikrofon og vurdere kvaliteten','transskribere lyd lokalt med Whisper eller via en API og få Claude til at skrive referatet','tænke privatliv og GDPR ind, når du optager andre mennesker'],e:['Sæt Pi\'en op som filserver, og få en tjeneste til at starte automatisk.','Optag den samme mødetest med to forskellige mikrofoner, og sammenlign transskriptionerne.','Byg kæden optag, transskribér, referat, så resultatet lander i en mappe.'],ms:'En AI-optager-prototype, der optager et møde og leverer et referat.'}];
+const MS=[['ms-feltsans','FeltSans v1','Fem bokse bruges i en rigtig time i biologi eller naturgeografi','M2–M5, M7, M10, M11','November 2027'],['ms-tank1','Tank turret v1','Én tank kører, sigter og affyrer tændstikker på kommando','M7–M9','September 2027'],['ms-tank2','Tank turret v2','To tanks skyder på hinanden og registrerer et fysisk træf','M10','Valgfrit'],['ms-ai','AI-optager','Optager et lærermøde og leverer et brugbart referat','M5, M10, M12','December 2027']];
+
+const items=m=>[...m.g.map((x,i)=>[m.id+'-g'+i,x]),...m.e.map((x,i)=>[m.id+'-e'+(m.eid?m.eid[i]:i),x]),[m.id+'-ms',m.ms]];
+const S={done:{},notes:{}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{if(!t)return'';const d=new Date(t);return d.toLocaleDateString('da-DK',{day:'numeric',month:'short'})};
+
+const li=([id,txt],ms)=>`<li class="${ms?'ms':''}" data-id="${id}"><label><input type="checkbox" data-id="${id}"><span>${ms?'<strong>Milepæl: </strong>':''}${esc(txt)}</span><small class="when"></small></label></li>`;
+
+$('#mods').innerHTML=M.map(m=>{const [bn,c]=B[m.b];return `<section class="mod" id="${m.id}" style="--c:${c}">
+<div class="mh"><h2>${m.n} · ${esc(m.t)}${m.hs?' <small style="font-size:15px;color:var(--mut)">hurtigspor</small>':''}</h2><span class="pct" data-p="${m.id}"></span></div>
+<p class="meta">${bn} · ${m.f} · ${m.tid}</p>
+<div class="grid"><div>
+<h4>Læringsmål – du kan</h4><ul class="chk">${m.g.map((x,i)=>li([m.id+'-g'+i,x])).join('')}</ul>
+<h4>Øvelser</h4><ul class="chk">${m.e.map((x,i)=>li([m.id+'-e'+(m.eid?m.eid[i]:i),x])).join('')}</ul>
+<h4>&nbsp;</h4><ul class="chk">${li([m.id+'-ms',m.ms],1)}</ul>
+</div><div><h4><label for="n-${m.id}">Noter</label></h4><textarea id="n-${m.id}" data-n="${m.id}" placeholder="Målinger, fejl, links, spørgsmål til næste gang …"></textarea><div class="saved" data-s="${m.id}"></div></div></div></section>`}).join('');
+
+$('#mlist').innerHTML=MS.map(([id,t,d,k,w])=>li([id,`${t}: ${d} (kræver ${k} · mål: ${w})`],1)).join('');
+
+const cols=['el','esp','cad','mek','ai'];
+$('#tree').innerHTML=`<div class="col m0" style="--c:#6b7280">${tile(M[0])}</div>`+cols.map(b=>`<div class="col" style="--c:${B[b][1]}"><h3>${B[b][0]}</h3>${M.filter(m=>m.b===b).map(tile).join('')}</div>`).join('');
+function tile(m){return `<button class="tile" data-go="${m.id}"><strong>${m.n} ${esc(m.t)}</strong><small data-tc="${m.id}"></small><div class="pb"><i data-tb="${m.id}" style="width:0"></i></div></button>`}
+$('#nav').innerHTML=M.map(m=>`<a href="#${m.id}">${m.n}</a>`).join('')+'<a href="#mester">Mesterstykker</a>'+`<label class="filt"><input type="checkbox" id="hd"> Skjul afkrydsede</label>`;
+
+function render(){
+ let all=0,dn=0;
+ for(const m of M){const it=items(m);const d=it.filter(([id])=>S.done[id]).length;all+=it.length;dn+=d;
+  const p=Math.round(d/it.length*100);
+  document.querySelector(`[data-tc="${m.id}"]`).textContent=`${d}/${it.length} · ${m.f.split(' · ')[0]}`;
+  document.querySelector(`[data-tb="${m.id}"]`).style.width=p+'%';
+  document.querySelector(`[data-go="${m.id}"]`).classList.toggle('done',p===100);
+  document.querySelector(`[data-p="${m.id}"]`).textContent=p+'%';}
+ for(const [id] of MS){all++;if(S.done[id])dn++}
+ $('#tot').textContent=Math.round(dn/all*100)+'%';$('#totn').textContent=`${dn} af ${all} punkter`;$('#totb').style.width=(dn/all*100)+'%';
+ for(const cb of document.querySelectorAll('input[type=checkbox][data-id]')){const v=S.done[cb.dataset.id];cb.checked=!!v;const l=cb.closest('li');l.classList.toggle('on',!!v);l.querySelector('.when').textContent=v?fmt(v.at):''}
+ for(const ta of document.querySelectorAll('textarea[data-n]')){if(document.activeElement!==ta&&!ta.dataset.dirty)ta.value=S.notes[ta.dataset.n]||''}
+}
+
+let db=null;
+const LS='tinker-kursus-v1';
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(S.done,j.done||{});Object.assign(S.notes,j.notes||{})}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+
+document.addEventListener('change',async e=>{const cb=e.target;if(cb.id==='hd'){document.body.classList.toggle('hide-done',cb.checked);return}
+ const id=cb.dataset.id;if(!id)return;
+ if(cb.checked)S.done[id]={done:true,at:Date.now()};else delete S.done[id];render();saveLocal();
+ if(db){try{cb.checked?await db.doc('items/'+id).set({done:true,at:S.done[id].at}):await db.doc('items/'+id).delete()}catch(err){$('#st').textContent='Kunne ikke gemme online. Ændringen er kun gemt i denne browser.'}}});
+
+const timers={};
+document.addEventListener('input',e=>{const ta=e.target;const k=ta.dataset.n;if(!k)return;ta.dataset.dirty=1;S.notes[k]=ta.value;saveLocal();
+ const s=document.querySelector(`[data-s="${k}"]`);s.textContent='Gemmer …';clearTimeout(timers[k]);
+ timers[k]=setTimeout(async()=>{try{if(db)await db.doc('notes/'+k).set({text:ta.value,at:Date.now()});s.textContent='Gemt '+new Date().toLocaleTimeString('da-DK',{hour:'2-digit',minute:'2-digit'})}catch(err){s.textContent='Kun gemt i denne browser'}delete ta.dataset.dirty},800)});
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)document.getElementById(t.dataset.go).scrollIntoView({behavior:'smooth'})});
+
+loadLocal();render();
+
+(async()=>{
+ const to=setTimeout(()=>{$('#st').textContent='Online-lagring svarer ikke. Afkrydsninger gemmes i denne browser.'},10000);
+ try{db=window.claude&&await window.claude.use('db')}catch(e){db=null}
+ if(!db){clearTimeout(to);$('#st').textContent='Afkrydsninger gemmes kun i denne browser.';return}
+ db.collection('items').onSnapshot(sn=>{clearTimeout(to);if(sn.metadata&&sn.metadata.fromCache&&!sn.docs.length)return;
+  for(const k in S.done)delete S.done[k];for(const d of sn.docs){const v=d.data();if(v.done)S.done[d.id]={done:true,at:v.at}}
+  $('#st').textContent='Gemmes online, så det følger med på alle dine enheder.';render()},()=>{$('#st').textContent='Kunne ikke hente online. Viser det, der er gemt i denne browser.'});
+ db.collection('notes').onSnapshot(sn=>{for(const d of sn.docs){S.notes[d.id]=d.data().text||''}render()},()=>{});
+})();
+}
+</script>
+</body>
+</html>

@@ -46,6 +46,7 @@ Raspberry Pi 5 (lille Linux-computer), som gemmer dem og sender dem online. Se
 * [`docs/vision.md`](docs/vision.md) — den lange vision for FeltSans
 * [`docs/kursus.html`](docs/kursus.html) — tinkering-kurset som tjekliste og notesbog (åbnes i en browser), med fanen «Komponenter» med pinout og funktion for alt udstyr
 * [`docs/git-kommandoer.html`](docs/git-kommandoer.html) — gængse git- og GitHub-kommandoer (åbnes i en browser, med søgning og kopiér-knapper)
+* [`kursus/`](kursus/) — tinkering-kurset, hvor FeltSans er første mesterstykke: kursusplan, fremskridt og logbog
 
 ## Platform
 
