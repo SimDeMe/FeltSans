@@ -9,6 +9,7 @@
 //
 // HX711 (vejecelle): DT -> ben 18, SCK -> ben 19, VCC -> 3V3, GND -> GND
 //         Tara og kalibrering sker på websiden og gemmes i ESP32'ens flash.
+//         Hvert sekund skrives en linje (D;ms;temp;fugt;tryk;vaegt;kal) på USB, som tools/log_serial.py på Pi'en gemmer.
 //         HX711 læses direkte i koden, så der skal ikke installeres et bibliotek.
 //
 // BMP280: VCC -> 3V3, GND -> GND, SCL -> 7, SDA -> 6,
@@ -509,5 +510,12 @@ void loop() {
     sidsteVisning = nu;
     maal();
     opdaterSkaerm();
+    // Én linje i sekundet på USB, så Pi'en kan logge: D;ms;temp;fugt;tryk;vaegt;kalibreret
+    Serial.print("D;"); Serial.print(nu);
+    Serial.print(';'); Serial.print(tempNu, 2);
+    Serial.print(';'); Serial.print(fugtNu, 2);
+    Serial.print(';'); Serial.print(trykNu, 2);
+    Serial.print(';'); if (hxFejl) Serial.print("nan"); else Serial.print(vaegtNu, 2);
+    Serial.print(';'); Serial.println(hxKalibreret ? 1 : 0);
   }
 }
