@@ -1,11 +1,15 @@
 // FeltSans – dataopsamling med graf, start/stop og CSV-eksport
-// ESP32-C6 Super Mini + SHT40 + BMP280 + 0,96" OLED
+// ESP32-C6 Super Mini + SHT40 + BMP280 + 0,96" OLED + vejecelle med HX711
 // Alle I2C-moduler deler samme to ledninger: SDA = ben 6, SCL = ben 7
 // Biblioteker: Adafruit SSD1306, Adafruit GFX Library, Adafruit SHT4x,
 //              Adafruit BMP280 Library (plus Adafruit BusIO / Unified Sensor)
 //
 // Brug: Forbind telefonen til Wi-Fi "FeltSans" (kode feltsans123)
 //       og åbn 192.168.4.1 i browseren.
+//
+// HX711 (vejecelle): DT -> ben 18, SCK -> ben 19, VCC -> 3V3, GND -> GND
+//         Tara og kalibrering sker på websiden og gemmes i ESP32'ens flash.
+//         HX711 læses direkte i koden, så der skal ikke installeres et bibliotek.
 //
 // BMP280: VCC -> 3V3, GND -> GND, SCL -> 7, SDA -> 6,
 //         CSB -> 3V3 (vælger I2C), SDO -> GND (adresse 0x76)
@@ -17,9 +21,13 @@
 #include <Adafruit_SSD1306.h>
 #include "Adafruit_SHT4x.h"
 #include <Adafruit_BMP280.h>
+#include <Preferences.h>
 
 const char* WIFI_NAVN = "FeltSans";
 const char* WIFI_KODE = "feltsans123";   // mindst 8 tegn
+const int HX_DT = 18;                    // HX711 data
+const int HX_SCK = 19;                   // HX711 takt
+const int HX_VINDUE = 10;                // gennemsnit over 10 aflæsninger (ca. 1 s)
 const int MAKS_PUNKTER = 3000;           // 3000 målinger = 100 min ved 2 s interval
 
 Adafruit_SSD1306 display(128, 64, &Wire, -1);
@@ -30,6 +38,19 @@ WebServer server(80);
 
 // Seneste måling
 float tempNu = 0, fugtNu = 0, trykNu = 0;   // °C, %, hPa
+float vaegtNu = 0;                          // gram (eller rå enheder, hvis ikke kalibreret)
+
+// Vægt (HX711)
+Preferences prefs;
+portMUX_TYPE hxMux = portMUX_INITIALIZER_UNLOCKED;
+long hxOffset = 0;            // rå værdi uden last (tara)
+float hxFaktor = 1.0;         // rå enheder pr. gram
+bool hxKalibreret = false;
+long hxVindue[HX_VINDUE];
+int hxAntal = 0, hxPos = 0;
+double hxGns = 0;             // gennemsnit af rå værdier (kun gyldigt når hxAntal > 0)
+bool hxFejl = false;          // true hvis HX711 ikke svarer
+unsigned long hxSidste = 0;
 unsigned long sidsteVisning = 0;
 
 // Opsamling (gemmes i ESP32'ens RAM – forsvinder hvis strømmen går)
@@ -42,6 +63,7 @@ uint32_t tidLog[MAKS_PUNKTER];   // millisekunder siden start
 float tempLog[MAKS_PUNKTER];
 float fugtLog[MAKS_PUNKTER];
 float trykLog[MAKS_PUNKTER];
+float vaegtLog[MAKS_PUNKTER];
 String startTekst = "";
 
 // ---------------- Websiden ----------------
@@ -75,6 +97,17 @@ canvas{width:100%;height:200px;display:block}
 </div>
 
 <div class="kort">
+  <div class="l">Vægt</div><div class="v"><span id="w">–</span> g</div>
+  <div id="kalstatus" style="font-size:.85em;color:#666;margin:4px 0 8px"></div>
+  <div class="knapper">
+    <button id="tara">Nulstil (tara)</button>
+    <input id="gram" type="number" min="1" step="any" placeholder="lod i gram" style="font-size:1em;padding:10px;width:8em;border-radius:8px;border:1px solid #ccc">
+    <button id="kal">Kalibrér</button>
+  </div>
+  <div style="font-size:.8em;color:#666;margin-top:6px">1) Fjern alt fra vægten og tryk Nulstil. 2) Læg et kendt lod på, skriv dets vægt, og tryk Kalibrér.</div>
+</div>
+
+<div class="kort">
   <div class="knapper">
     <label>Interval
       <select id="iv">
@@ -96,10 +129,11 @@ canvas{width:100%;height:200px;display:block}
 <div class="kort"><div class="l">Temperatur (°C)</div><canvas id="gt"></canvas></div>
 <div class="kort"><div class="l">Luftfugtighed (%)</div><canvas id="gh"></canvas></div>
 <div class="kort"><div class="l">Lufttryk (hPa)</div><canvas id="gp"></canvas></div>
+<div class="kort"><div class="l">Vægt (g)</div><canvas id="gw"></canvas></div>
 
 <script>
 const $ = id => document.getElementById(id);
-let pts = [];   // [tid_s, temp, fugt, tryk]
+let pts = [];   // [tid_s, temp, fugt, tryk, vægt]
 
 function fmtTid(s){
   s = Math.round(s);
@@ -153,6 +187,7 @@ function tegnAlle(){
   tegn($('gt'), xs, pts.map(p => p[1]), '#d9480f');
   tegn($('gh'), xs, pts.map(p => p[2]), '#1f5fbf');
   tegn($('gp'), xs, pts.map(p => p[3]), '#2f9e44');
+  tegn($('gw'), xs, pts.map(p => p[4]), '#7048e8');
 }
 
 async function hentData(){
@@ -171,6 +206,9 @@ async function opdater(){
     $('t').textContent = d.t.toFixed(1);
     $('h').textContent = d.h.toFixed(1);
     $('p').textContent = d.tryk.toFixed(1);
+    $('w').textContent = d.hxfejl ? '–' : d.vaegt.toFixed(d.kal ? 1 : 0);
+    $('kalstatus').textContent = d.hxfejl ? 'HX711 svarer ikke – tjek ledningerne (ben 18 og 19)'
+      : d.kal ? 'Kalibreret' : 'Ikke kalibreret – tallet er rå enheder, ikke gram';
     if (d.antal < pts.length) { pts = []; tegnAlle(); }
     if (d.antal > pts.length) await hentData();
     const varighed = pts.length ? fmtTid(pts[pts.length - 1][0]) : '0 s';
@@ -193,6 +231,15 @@ $('start').onclick = async () => {
   pts = []; tegnAlle();
 };
 $('stop').onclick = () => fetch('/stop');
+$('tara').onclick = async () => {
+  const r = await fetch('/tara'); $('kalstatus').textContent = r.ok ? 'Nulstillet' : 'Tara mislykkedes – prøv igen';
+};
+$('kal').onclick = async () => {
+  const g = parseFloat($('gram').value);
+  if (!(g > 0)) { $('kalstatus').textContent = 'Skriv først lodets vægt i gram'; return; }
+  const r = await fetch('/kal?gram=' + g);
+  $('kalstatus').textContent = r.ok ? 'Kalibreret' : 'Kalibrering mislykkedes – nulstil først, og læg loddet på';
+};
 window.addEventListener('resize', tegnAlle);
 
 tegnAlle();
@@ -202,6 +249,47 @@ opdater();
 )rawliteral";
 
 // ---------------- Hjælpefunktioner ----------------
+// ---------------- HX711 ----------------
+// Læser én 24-bit værdi (kanal A, forstærkning 128). Returnerer false, hvis chippen ikke er klar.
+// Pulserne må ikke afbrydes: er SCK høj i over 60 µs, går HX711 i dvale.
+bool hxLaes(long &ud) {
+  if (digitalRead(HX_DT) == HIGH) return false;
+  uint32_t v = 0;
+  portENTER_CRITICAL(&hxMux);
+  for (int i = 0; i < 24; i++) {
+    digitalWrite(HX_SCK, HIGH);
+    delayMicroseconds(1);
+    v = (v << 1) | (digitalRead(HX_DT) ? 1 : 0);
+    digitalWrite(HX_SCK, LOW);
+    delayMicroseconds(1);
+  }
+  digitalWrite(HX_SCK, HIGH);   // 25. puls vælger kanal A, forstærkning 128
+  delayMicroseconds(1);
+  digitalWrite(HX_SCK, LOW);
+  portEXIT_CRITICAL(&hxMux);
+  if (v & 0x800000) v |= 0xFF000000;   // fortegn
+  ud = (long)(int32_t)v;
+  return true;
+}
+
+// Kaldes ofte fra loop(): tager en aflæsning, når HX711 er klar, og opdaterer gennemsnittet
+void hxOpdater() {
+  long r;
+  if (hxLaes(r)) {
+    hxSidste = millis();
+    hxFejl = false;
+    hxVindue[hxPos] = r;
+    hxPos = (hxPos + 1) % HX_VINDUE;
+    if (hxAntal < HX_VINDUE) hxAntal++;
+    double sum = 0;
+    for (int i = 0; i < hxAntal; i++) sum += hxVindue[i];
+    hxGns = sum / hxAntal;
+    vaegtNu = (hxGns - hxOffset) / hxFaktor;
+  } else if (millis() - hxSidste > 2000) {
+    hxFejl = true;   // ingen aflæsning i 2 s: HX711 svarer ikke
+  }
+}
+
 void maal() {
   sensors_event_t rf, temp;
   sht4.getEvent(&rf, &temp);
@@ -221,13 +309,15 @@ void opdaterSkaerm() {
   display.clearDisplay();
   display.setTextSize(2);
   display.setCursor(0, 0);
-  display.print(tempNu, 1); display.print(" C");
-  display.setCursor(0, 18);
-  display.print(fugtNu, 1); display.print(" %");
+  if (hxFejl) display.print("Vaegt ?");
+  else { display.print(vaegtNu, hxKalibreret ? 1 : 0); display.print(hxKalibreret ? " g" : " raa"); }
   display.setTextSize(1);
-  display.setCursor(0, 37);
+  display.setCursor(0, 20);
+  display.print(tempNu, 1); display.print(" C  ");
+  display.print(fugtNu, 1); display.print(" %");
+  display.setCursor(0, 31);
   display.print(trykNu, 1); display.print(" hPa");
-  display.setCursor(0, 47);
+  display.setCursor(0, 46);
   if (logger) { display.print("Logger: "); display.print(antal); }
   else        { display.print("Klar  (gemt: "); display.print(antal); display.print(")"); }
   display.setCursor(0, 56);
@@ -245,6 +335,9 @@ void visNu() {
   j += String(tempNu, 2);
   j += ",\"h\":";        j += String(fugtNu, 2);
   j += ",\"tryk\":";     j += String(trykNu, 1);
+  j += ",\"vaegt\":";    j += String(vaegtNu, 2);
+  j += ",\"kal\":";      j += hxKalibreret ? "true" : "false";
+  j += ",\"hxfejl\":";   j += hxFejl ? "true" : "false";
   j += ",\"logger\":";   j += logger ? "true" : "false";
   j += ",\"interval\":"; j += String(intervalMs / 1000);
   j += ",\"antal\":";    j += String(antal);
@@ -262,6 +355,28 @@ void visStart() {
   logStart = millis();
   sidsteLog = logStart - intervalMs;   // første måling tages med det samme
   logger = true;
+  server.send(200, "text/plain", "ok");
+}
+
+// Tara: gem den nuværende rå værdi som nulpunkt (vægten skal være tom)
+void visTara() {
+  if (hxFejl || hxAntal < HX_VINDUE) { server.send(503, "text/plain", "HX711 ikke klar"); return; }
+  hxOffset = (long)hxGns;
+  prefs.putLong("offset", hxOffset);
+  server.send(200, "text/plain", "ok");
+}
+
+// Kalibrering: læg et lod på, og angiv dets vægt i gram (?gram=500)
+void visKal() {
+  float gram = server.arg("gram").toFloat();
+  double diff = hxGns - hxOffset;
+  if (hxFejl || hxAntal < HX_VINDUE || gram <= 0 || fabs(diff) < 100) {
+    server.send(400, "text/plain", "kan ikke kalibrere");
+    return;
+  }
+  hxFaktor = diff / gram;   // kan være negativ, hvis cellen er koblet omvendt
+  hxKalibreret = true;
+  prefs.putFloat("faktor", hxFaktor);
   server.send(200, "text/plain", "ok");
 }
 
@@ -284,7 +399,8 @@ void visData() {
     j += String(tidLog[i] / 1000.0, 1); j += ',';
     j += String(tempLog[i], 2);         j += ',';
     j += String(fugtLog[i], 2);         j += ',';
-    j += String(trykLog[i], 2);
+    j += String(trykLog[i], 2);         j += ',';
+    j += String(vaegtLog[i], 2);
     j += ']';
   }
   j += "]}";
@@ -298,12 +414,13 @@ void visCsv() {
   server.send(200, "text/csv; charset=utf-8", "");
   String blok = "Start;";
   blok += startTekst;
-  blok += "\nTid (s);Temperatur (C);Luftfugtighed (%);Lufttryk (hPa)\n";
+  blok += "\nTid (s);Temperatur (C);Luftfugtighed (%);Lufttryk (hPa);Vaegt (g)\n";
   for (int i = 0; i < antal; i++) {
     blok += komma(tidLog[i] / 1000.0, 1); blok += ';';
     blok += komma(tempLog[i], 2);         blok += ';';
     blok += komma(fugtLog[i], 2);         blok += ';';
-    blok += komma(trykLog[i], 2);         blok += '\n';
+    blok += komma(trykLog[i], 2);         blok += ';';
+    blok += komma(vaegtLog[i], 2);        blok += '\n';
     if (blok.length() > 1000) { server.sendContent(blok); blok = ""; }
   }
   if (blok.length()) server.sendContent(blok);
@@ -314,6 +431,16 @@ void visCsv() {
 void setup() {
   Serial.begin(115200);
   Wire.begin(6, 7);   // SDA = 6, SCL = 7
+
+  pinMode(HX_DT, INPUT);
+  pinMode(HX_SCK, OUTPUT);
+  digitalWrite(HX_SCK, LOW);   // SCK lav = HX711 er vågen
+  prefs.begin("vaegt", false);
+  hxOffset = prefs.getLong("offset", 0);
+  hxFaktor = prefs.getFloat("faktor", 1.0);
+  hxKalibreret = prefs.isKey("faktor") && hxFaktor != 0;
+  if (hxFaktor == 0) hxFaktor = 1.0;
+  hxSidste = millis();
 
   if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
     Serial.println("OLED ikke fundet");
@@ -344,6 +471,8 @@ void setup() {
   server.on("/nu", visNu);
   server.on("/start", visStart);
   server.on("/stop", visStop);
+  server.on("/tara", visTara);
+  server.on("/kal", visKal);
   server.on("/data", visData);
   server.on("/csv", visCsv);
   server.begin();
@@ -356,6 +485,7 @@ void setup() {
 
 void loop() {
   server.handleClient();
+  hxOpdater();
   unsigned long nu = millis();
 
   // Gem en måling, når intervallet er gået
@@ -367,6 +497,7 @@ void loop() {
       tempLog[antal] = tempNu;
       fugtLog[antal] = fugtNu;
       trykLog[antal] = trykNu;
+      vaegtLog[antal] = vaegtNu;
       antal++;
     }
     if (antal >= MAKS_PUNKTER) logger = false;   // hukommelsen er fuld
