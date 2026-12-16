@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="920" height="600" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+  <title>Kobling af jordfugtsensorer til ESP32-C6</title>
+  <desc>To kapacitive jordfugtsensorer. GND og VCC fra begge går til GND og 3V3 på ESP32-C6. AOUT fra potte A går til GPIO 0 og AOUT fra potte B til GPIO 1.</desc>
+  <rect width="920" height="600" fill="#ffffff"/>
+  <text x="460" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1a1a1a">Kobling af jordfugtsensorerne</text>
+  <text x="460" y="62" text-anchor="middle" font-size="14" fill="#555">Kapacitiv jordfugtsensor (3 ledninger) → ESP32-C6. Potte A og potte B</text>
+  <text x="110" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#333">Jordfugtsensorer</text>
+  <text x="800" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#333">ESP32-C6</text>
+  <text x="460" y="108" text-anchor="middle" font-size="13" fill="#666">samles på breadboardets skinner</text>
+<rect x="30" y="125" width="170" height="130" rx="8" fill="#e9eef3" stroke="#6b7a89" stroke-width="2"/>
+<text x="115" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#333">Potte A</text>
+<text x="115" y="205" text-anchor="middle" font-size="12" fill="#666">jordfugtsensor</text>
+<rect x="30" y="305" width="170" height="130" rx="8" fill="#e9eef3" stroke="#6b7a89" stroke-width="2"/>
+<text x="115" y="365" text-anchor="middle" font-size="16" font-weight="700" fill="#333">Potte B</text>
+<text x="115" y="385" text-anchor="middle" font-size="12" fill="#666">jordfugtsensor</text>
+<path d="M200,150 H480" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<circle cx="480" cy="150" r="6" fill="#111111"/>
+<path d="M200,190 H440" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round"/>
+<circle cx="440" cy="190" r="6" fill="#d62828"/>
+<path d="M200,330 H431 a9,9 0 0 1 18,0 H480" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<circle cx="480" cy="330" r="6" fill="#111111"/>
+<path d="M200,370 H440" fill="none" stroke="#d62828" stroke-width="5" stroke-linecap="round"/>
+<circle cx="440" cy="370" r="6" fill="#d62828"/>
+<path d="M200,230 H431 a9,9 0 0 1 18,0 H471 a9,9 0 0 1 18,0 H600 V270 H720" fill="none" stroke="#e8b800" stroke-width="5" stroke-linejoin="round"/>
+<path d="M200,410 H630 V320 H720" fill="none" stroke="#e8b800" stroke-width="5" stroke-linejoin="round"/>
+<line x1="440" y1="170" x2="440" y2="370" stroke="#d62828" stroke-width="5" stroke-linecap="round"/>
+<line x1="480" y1="150" x2="480" y2="330" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<text x="440" y="395" text-anchor="middle" font-size="12" fill="#d62828" font-weight="700">3V3-skinne</text>
+<text x="494" y="345" text-anchor="start" font-size="12" fill="#111" font-weight="700">GND-skinne</text>
+<path d="M440,170 H471 a9,9 0 0 1 18,0 H720" fill="none" stroke="#d62828" stroke-width="5"/>
+<circle cx="440" cy="170" r="6" fill="#d62828"/>
+<line x1="480" y1="210" x2="720" y2="210" stroke="#111111" stroke-width="5"/>
+<circle cx="480" cy="210" r="6" fill="#111111"/>
+<circle cx="200" cy="150" r="6" fill="#e8c547"/><text x="186" y="155" text-anchor="end" font-size="14" font-weight="700" fill="#222">GND</text>
+<circle cx="200" cy="190" r="6" fill="#e8c547"/><text x="186" y="195" text-anchor="end" font-size="14" font-weight="700" fill="#222">VCC</text>
+<circle cx="200" cy="230" r="6" fill="#e8c547"/><text x="186" y="235" text-anchor="end" font-size="14" font-weight="700" fill="#222">AOUT</text>
+<circle cx="200" cy="330" r="6" fill="#e8c547"/><text x="186" y="335" text-anchor="end" font-size="14" font-weight="700" fill="#222">GND</text>
+<circle cx="200" cy="370" r="6" fill="#e8c547"/><text x="186" y="375" text-anchor="end" font-size="14" font-weight="700" fill="#222">VCC</text>
+<circle cx="200" cy="410" r="6" fill="#e8c547"/><text x="186" y="415" text-anchor="end" font-size="14" font-weight="700" fill="#222">AOUT</text>
+<text x="250" y="142" font-size="12" fill="#555" text-anchor="middle">sort</text>
+<text x="250" y="182" font-size="12" fill="#555" text-anchor="middle">rød</text>
+<text x="250" y="222" font-size="12" fill="#555" text-anchor="middle">gul</text>
+<text x="250" y="322" font-size="12" fill="#555" text-anchor="middle">sort</text>
+<text x="250" y="362" font-size="12" fill="#555" text-anchor="middle">rød</text>
+<text x="250" y="402" font-size="12" fill="#555" text-anchor="middle">gul</text>
+<rect x="720" y="130" width="160" height="260" rx="8" fill="#e9eef3" stroke="#6b7a89" stroke-width="2"/>
+<text x="800" y="372" text-anchor="middle" font-size="12" fill="#666">ESP32-C6</text>
+<circle cx="720" cy="170" r="6" fill="#6b7a89"/><text x="736" y="175" font-size="14" font-weight="700" fill="#222">3V3</text>
+<circle cx="720" cy="210" r="6" fill="#6b7a89"/><text x="736" y="215" font-size="14" font-weight="700" fill="#222">GND</text>
+<circle cx="720" cy="270" r="6" fill="#6b7a89"/><text x="736" y="275" font-size="14" font-weight="700" fill="#222">GPIO 0</text>
+<text x="800" y="275" font-size="12" fill="#666">potte A</text>
+<circle cx="720" cy="320" r="6" fill="#6b7a89"/><text x="736" y="325" font-size="14" font-weight="700" fill="#222">GPIO 1</text>
+<text x="800" y="325" font-size="12" fill="#666">potte B</text>
+  <rect x="30" y="450" width="850" height="130" rx="8" fill="#fff8e6" stroke="#e0b94a" stroke-width="1.5"/>
+  <g font-size="14" fill="#333">
+    <text x="50" y="478">• Brug <tspan font-weight="700">3,3 V</tspan> (3V3), ikke 5 V: ESP32'ens analoge indgang tåler højst 3,3 V.</text>
+    <text x="50" y="502">• AOUT skal på et analogt ben (<tspan font-weight="700">GPIO 0–6</tspan>). 6 og 7 bruges af I²C og 18 og 19 af vægten, så brug 0 og 1.</text>
+    <text x="50" y="526">• Ledningsfarverne er de mest almindelige (sort, rød, gul). Gå efter teksten GND, VCC og AOUT på sensorens print.</text>
+    <text x="50" y="550">• Stik ikke sensoren dybere end den hvide linje: elektronikken må ikke blive våd.</text>
+    <text x="50" y="572">• Har du kun én sensor, så udelad potte B. Skinnerne er breadboardets strømskinner.</text>
+  </g>
+</svg>
